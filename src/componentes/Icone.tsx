@@ -22,6 +22,7 @@ const DESENHOS = {
   escudo: <path fill="currentColor" d="M12 2 4 5v6c0 5.200 3.300 9.200 8 11 4.700-1.800 8-5.800 8-11V5l-8-3Z" />,
   seta: <path {...TRACO} d="m9 5 7 7-7 7" />,
   relogio: <g {...TRACO}><circle cx="12" cy="12" r="9" /><path d="M12 7v5.300l3.300 2" /></g>,
+  nuvem: <path fill="currentColor" fillRule="evenodd" d="M7 20a5.500 5.500 0 0 1-.8-10.900A6.500 6.500 0 0 1 18.700 10 5 5 0 0 1 18 20H7Zm3.900-2.600 5.700-5.700-1.700-1.700-4 4-1.900-1.900-1.700 1.700 3.600 3.600Z" />,
   aviso: <path fill="currentColor" fillRule="evenodd" d="M12 2.500 23 21H1L12 2.500Zm-1.200 7v5.500h2.400V9.500h-2.400Zm0 7.200V19h2.400v-2.300h-2.400Z" />,
 } satisfies Record<string, ReactNode>
 
