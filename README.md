@@ -72,6 +72,10 @@ Para atualizar os registros: `node scripts/gerar-registro.ts` e `npx vite-node s
 3. Escreva módulos, fases, lacunas, dicas e explicações em uma pasta nova, como `src/data/lei9099/`, com ids na próxima faixa (201 em diante) e prefixo próprio.
 4. Some a trilha em `src/data/trilhas.ts`, os totais em `src/data/validacao.ts` e as conquistas em `src/dominio/conquistas.ts`.
 
+### Telas pequenas
+
+O app é medido de 280 a 412 px de largura. O tamanho do texto (botão AA nos exercícios ou Ajustes) multiplica o `rem`, então use `rem` no texto de leitura. Com "Site para computador" ligado no Chrome do celular, `src/moldura.ts` devolve ao app a largura real do aparelho.
+
 ### O nome antigo
 
 Até 25/12/2026 o repositório se chamava `trilha-12153`. O nome continua, de propósito, nas chaves do navegador e no arquivo do gist: trocar faria o app perder o progresso já salvo. O repositório `hamadsales.github.io` guarda uma página que leva do endereço antigo para o novo.
