@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+// A chave de assinatura fica fora do repositório, que é público. Veja android/README.md.
+def assinatura = new Properties()
+def arquivoAssinatura = file(System.getenv('LEIS_ASSINATURA') ?: "${System.getProperty('user.home')}/.android/leis-assinatura.properties")
+if (arquivoAssinatura.exists()) arquivoAssinatura.withInputStream { assinatura.load(it) }
+
+android {
+    namespace 'io.github.hamadsales.leis'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.hamadsales.leis'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (assinatura) publicacao {
+            storeFile file(assinatura.arquivo)
+            storePassword assinatura.senha
+            keyAlias assinatura.apelido
+            keyPassword assinatura.senha
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (assinatura) signingConfig signingConfigs.publicacao
+        }
+    }
+    // Não grava no APK a lista de dependências cifrada para a Play Store.
+    dependenciesInfo { includeInApk false; includeInBundle false }
+}
+
+// Os ícones são os mesmos do site: vêm de public/icones na hora de compilar.
+def icones = layout.buildDirectory.dir('generated/icones')
+tasks.register('copiarIcones', Copy) {
+    from('../../public/icones') { include 'icone-192.png'; into 'mipmap-xxxhdpi'; rename { 'icone.png' } }
+    from('../../public/icones') { include 'mascara-512.png'; into 'drawable-nodpi'; rename { 'icone_frente.png' } }
+    from('../../public/icones') { include 'icone-512.png'; into 'drawable-xxhdpi'; rename { 'abertura.png' } }
+    into icones
+}
+android.sourceSets.main.res.srcDir icones
+tasks.named('preBuild') { dependsOn 'copiarIcones' }
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4' }

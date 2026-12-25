@@ -64,3 +64,11 @@ a.botao { text-decoration: none; }
 .grupo-conquistas { display: grid; gap: 8px; } .grupo-conquistas h3 { margin-top: 8px; font-size: 1rem; color: var(--apagado); }
 .opcoes-lei { display: flex; flex-wrap: wrap; gap: 8px; } .opcoes-lei a { padding: 9px 15px; border-radius: 12px; border: 1.5px solid var(--linha); color: var(--texto); font-weight: 700; text-decoration: none; } .opcoes-lei [aria-current] { background: var(--roxo); border-color: var(--roxo); color: #fff; }
 .conferencia { margin-top: 6px; } .alternativas-lidas { display: grid; gap: 6px; } .correcao summary { font-weight: 700; cursor: pointer; }
+.convite { padding: 0; cursor: default; background: #14332a; border-color: #1f6b4b; } .convite.nuvem .icone, .convite.nuvem b { color: var(--verde); }
+.convite > button:first-child { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 0 8px 12px; text-align: left; }
+.convite-fechar { display: grid; place-items: center; width: 42px; min-height: 40px; } .convite.nuvem .convite-fechar .icone { color: var(--apagado); }
+a.botao { text-decoration: none; }
+
+/* Troca de tela: só opacidade, que o aparelho anima sem redesenhar a página. */
+.pagina, .trilha { animation: entrar .18s ease-out; }
+@keyframes entrar { from { opacity: 0; } }

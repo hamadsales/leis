@@ -31,6 +31,7 @@ Se um teste falhar, a versão que está no ar continua valendo.
 
 ## Instalar no celular
 
+- **Android (APK):** abra o endereço publicado, menu ☰, "Aplicativo para Android", "Baixar o APK". O projeto dele e o passo a passo para gerar outro estão em [android/](android/README.md).
 - **Android (Chrome):** abra o endereço publicado, menu ⋮, "Instalar app".
 - **iPhone (Safari):** abra o endereço publicado, Compartilhar, "Adicionar à Tela de Início".
 

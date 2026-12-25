@@ -12,7 +12,7 @@ function serviceWorker(): Plugin {
     name: 'service-worker',
     apply: 'build',
     generateBundle(_, pacote) {
-      const publicos = listar('public').map((p) => relative('public', p)).filter((p) => !p.endsWith('.DS_Store'))
+      const publicos = listar('public').map((p) => relative('public', p)).filter((p) => !p.endsWith('.DS_Store') && !p.startsWith('baixar'))
       const arquivos = [...new Set(['./', ...Object.keys(pacote), ...publicos])].sort()
       const h = createHash('sha256')
       for (const [nome, a] of Object.entries(pacote)) h.update(nome).update(a.type === 'chunk' ? a.code : a.source)

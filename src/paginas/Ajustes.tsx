@@ -6,9 +6,11 @@ import { agir, armazenamentoOk, criarPerfil, importarPerfil, perfilAtual, remove
 import { diaLocal } from '../dominio/datas'
 import { irPara } from '../rotas'
 import { Avatar, AVATARES } from '../componentes/Avatar'
+import { Icone } from '../componentes/Icone'
 import { Janela } from '../componentes/Janela'
 import { useInstalacao } from '../pwa'
 import { Sincronizacao } from '../componentes/Sincronizacao'
+import { noApk } from '../estado/android'
 import { useSincronizacao } from '../estado/sincronizacao'
 import { Voltar } from '../componentes/Voltar'
 
@@ -102,6 +104,7 @@ export function Ajustes() {
         <h2>Instalar no aparelho</h2>
         {instalacao.instalado ? <p>O app já está instalado.</p> : instalacao.instalar ? <button className="botao" onClick={instalacao.instalar}>Instalar aplicativo</button>
           : <p>No iPhone, abra no Safari, toque em Compartilhar e em “Adicionar à Tela de Início”. No Android, abra o menu do Chrome e toque em “Instalar app”. A instalação exige que o app esteja publicado em um endereço https.</p>}
+        {!noApk && <button className="botao botao-discreto" onClick={() => irPara('/android')}><Icone nome="baixar" /> Aplicativo para Android</button>}
       </section>
 
       <button className="botao botao-discreto" onClick={() => irPara('/registro')}>Fontes e correções do conteúdo</button>
