@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
-import { MODULOS } from './data/modulos'
-import { intervaloDeArtigos } from './data/fases'
+import { lerArtigo } from './data/artigos'
+import { intervaloDeArtigos, numeroDe, trilhaPorId, type Trilha as DadosDaTrilha } from './data/trilhas'
 import { cartoesVencidos, percentualDoModulo } from './dominio/progresso'
 import { usePerfil } from './estado/loja'
 import { useSincronizacao } from './estado/sincronizacao'
+import { abrirTrilha, useTrilha } from './estado/trilha'
 import { irPara, useRota } from './rotas'
 import { Bandeira, Icone, type NomeIcone } from './componentes/Icone'
 import { Indicadores } from './componentes/Indicadores'
 import { Janela } from './componentes/Janela'
+import { SeletorTrilhas } from './componentes/SeletorTrilhas'
 import { EstadoNuvem } from './componentes/Sincronizacao'
 import { Ajustes } from './paginas/Ajustes'
 import { Atividade } from './paginas/Atividade'
@@ -25,13 +27,13 @@ const ABAS: { rota: string; nome: string; icone: NomeIcone }[] = [
   { rota: '/perfil', nome: 'Perfil', icone: 'usuario' },
 ]
 
-function ListaModulos({ atual, aoEscolher }: { atual: number | null; aoEscolher: (m: number) => void }) {
+function ListaModulos({ trilha, atual, aoEscolher }: { trilha: DadosDaTrilha; atual: number | null; aoEscolher: (m: number) => void }) {
   const e = usePerfil()
   return (
     <ul className="modulos">
-      {MODULOS.map((m) => (
+      {trilha.modulos.map((m) => (
         <li key={m.id}><button className={m.id === atual ? 'atual' : ''} onClick={() => aoEscolher(m.id)}>
-          <b>{m.id}</b><span>{m.titulo}<small>{intervaloDeArtigos(m.id)}</small></span><em>{percentualDoModulo(e, m.id)}%</em>
+          <b>{numeroDe(m.id)}</b><span>{m.titulo}<small>{intervaloDeArtigos(m.id)}</small></span><em>{percentualDoModulo(e, m.id)}%</em>
         </button></li>
       ))}
     </ul>
@@ -42,10 +44,13 @@ export function App() {
   const rota = useRota()
   const e = usePerfil()
   const { falha } = useSincronizacao()
-  const [modulo, definirModulo] = useState(1)
+  const trilha = useTrilha()
+  const [visto, definirModulo] = useState(1)
+  // Ao trocar de trilha, o cartão começa no primeiro módulo dela até a rolagem dizer outra coisa.
+  const modulo = trilha.modulos.some((m) => m.id === visto) ? visto : trilha.modulos[0].id
   const [menu, abrirMenu] = useState(false)
   const mudarModulo = useCallback((m: number) => definirModulo(m), [])
-  const [, base, parametro] = rota.split('/')
+  const [, base, parametro, segundo] = rota.split('/')
 
   useEffect(() => { document.documentElement.classList.toggle('sem-animacao', !e.config.animacoes) }, [e.config.animacoes])
   useEffect(() => { if (base !== '' && base !== 'lei') scrollTo({ top: 0, behavior: 'instant' }) }, [base])
@@ -53,9 +58,9 @@ export function App() {
   if (base === 'atividade' && parametro) return <Atividade key={parametro} chave={parametro} />
 
   const paginas: Record<string, React.ReactNode> = {
-    '': <Trilha key={e.id} aoMudarModulo={mudarModulo} />,
+    '': <Trilha key={`${e.id}/${trilha.id}`} trilha={trilha} aoMudarModulo={mudarModulo} />,
     revisao: <Revisao />, ranking: <Ranking />, perfil: <Perfil key={e.id} />, ajustes: <Ajustes />, registro: <Registro />,
-    lei: <Lei artigo={parametro ? Number(parametro) : undefined} />,
+    lei: <Lei trilha={trilhaPorId(parametro) ?? trilha} artigo={segundo ? lerArtigo(segundo) : undefined} />,
   }
   const naTrilha = !(base in paginas) || base === ''
   const vencidos = cartoesVencidos(e, Date.now()).length
@@ -64,6 +69,7 @@ export function App() {
     if (naTrilha) irAoModulo(m)
     else { irPara('/'); setTimeout(() => irAoModulo(m), 60) }
   }
+  const mudarTrilha = (t: DadosDaTrilha) => { abrirMenu(false); abrirTrilha(t); if (!naTrilha) irPara('/') }
   const abaDe: Record<string, string> = { ajustes: '/perfil', registro: '/perfil', lei: '/' }
   const ativa = abaDe[base] ?? `/${base}`
 
@@ -71,7 +77,7 @@ export function App() {
     <div className="app">
       <header className="topo">
         <button className="botao-icone com-borda" onClick={() => abrirMenu(true)} aria-label="Abrir menu"><Icone nome="menu" /></button>
-        <button className="bandeira" onClick={() => irPara('/lei')} aria-label="Ler a lei federal"><Bandeira /></button>
+        <button className="bandeira" onClick={() => irPara('/lei')} aria-label={`Ler a ${trilha.lei}`}><Bandeira /></button>
         <span className="espaco" />
         <Indicadores />
       </header>
@@ -86,10 +92,12 @@ export function App() {
         {naTrilha && <div className="fixo"><CartaoModulo modulo={modulo} /><EstadoNuvem /></div>}
         {paginas[base] ?? paginas['']}
       </main>
-      <aside className="lateral"><h2>Módulos</h2><ListaModulos atual={naTrilha ? modulo : null} aoEscolher={escolher} /></aside>
+      <aside className="lateral"><h2>Trilhas</h2><SeletorTrilhas aoEscolher={mudarTrilha} /><h2>Módulos</h2><ListaModulos trilha={trilha} atual={naTrilha ? modulo : null} aoEscolher={escolher} /></aside>
       {menu && (
-        <Janela titulo="Módulos" tipo="gaveta" aoFechar={() => abrirMenu(false)}>
-          <ListaModulos atual={naTrilha ? modulo : null} aoEscolher={escolher} />
+        <Janela titulo="Trilhas" tipo="gaveta" aoFechar={() => abrirMenu(false)}>
+          <SeletorTrilhas aoEscolher={mudarTrilha} />
+          <h2>Módulos da {trilha.lei}</h2>
+          <ListaModulos trilha={trilha} atual={naTrilha ? modulo : null} aoEscolher={escolher} />
           <div className="menu-extra">
             <button onClick={() => { abrirMenu(false); irPara('/lei') }}><Icone nome="livro" /> Texto da lei</button>
             <button onClick={() => { abrirMenu(false); irPara('/registro') }}><Icone nome="escudo" /> Fontes e correções</button>
