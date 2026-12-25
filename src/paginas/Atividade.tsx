@@ -8,6 +8,7 @@ import type { Sessao } from '../dominio/estado'
 import { itemDe } from '../dominio/itens'
 import { chaveDaFase, CHAVE_REVISAO, continuar, descartarSessao, iniciarFase, marcar, pular, respostasCertas, usaVidas, verificar } from '../dominio/sessao'
 import { agir, perfilAtual, usePerfil, useVidas } from '../estado/loja'
+import { mudarTamanhoTexto, TAMANHOS, useTamanhoTexto } from '../estado/texto'
 import { abrirTrilha } from '../estado/trilha'
 import { irPara, substituirPor } from '../rotas'
 import { tocar } from '../sons'
@@ -76,6 +77,7 @@ function Resumo({ s }: { s: Sessao }) {
 export function Atividade({ chave }: { chave: string }) {
   const e = usePerfil()
   const vidas = useVidas()
+  const texto = useTamanhoTexto()
   const s = e.sessoes[chave]
   const [dialogo, abrir] = useState<'sair' | 'pular' | null>(null)
   const corpo = useRef<HTMLElement>(null)
@@ -113,13 +115,14 @@ export function Atividade({ chave }: { chave: string }) {
       <header className="atividade-topo">
         <button className="botao-icone" onClick={() => abrir('sair')} aria-label="Sair da atividade"><Icone nome="fechar" tamanho={26} /></button>
         <Barra valor={(100 * (s.resolvidos.length + (c?.certo ? 1 : 0))) / s.total} rotulo="Progresso da atividade" marcador />
+        <button className="botao-icone botao-texto-tamanho" onClick={() => mudarTamanhoTexto(texto + 1)} aria-label={`Tamanho do texto: ${TAMANHOS[texto].nome}. Toque para mudar`}><small>A</small>A</button>
         <span className="contador ind-vida" aria-label={comVidas ? `${vidas.quantidade} corações` : 'Sem custo de corações'}><Icone nome="coracao" tamanho={24} /> {comVidas ? vidas.quantidade : '∞'}</span>
         <span className="contador ind-chama" aria-label="Dias seguidos"><Icone nome="chama" tamanho={24} /> {sequenciaDeDias(e.diasDeEstudo, Date.now())}</span>
       </header>
       <main className="atividade-corpo" ref={corpo}>
         <div className="atividade-titulo">
           <h1>{lacuna ? 'COMPLETE AS LACUNAS' : 'RESOLVA A QUESTÃO'}</h1>
-          <p className="apagado">{etapa && <span className="etapa">{etapa}</span>}{lacuna ? 'Arraste ou toque nas palavras corretas para preencher a lei:' : 'Marque uma alternativa e confirme.'}</p>
+          <p className="apagado">{etapa && <span className="etapa">{etapa}</span>}<span className="instrucao">{lacuna ? 'Arraste ou toque nas palavras corretas para preencher a lei:' : 'Marque uma alternativa e confirme.'}</span></p>
         </div>
         <div className="fala"><Balao lado="direita">{fala}</Balao><Coruja humor={c ? (c.certo ? 'feliz' : 'triste') : 'normal'} tamanho={80} /></div>
         {lacuna

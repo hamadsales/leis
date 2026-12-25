@@ -11,6 +11,7 @@ import { Janela } from '../componentes/Janela'
 import { useInstalacao } from '../pwa'
 import { Sincronizacao } from '../componentes/Sincronizacao'
 import { noApk } from '../estado/android'
+import { mudarTamanhoTexto, TAMANHOS, useTamanhoTexto } from '../estado/texto'
 import { useSincronizacao } from '../estado/sincronizacao'
 import { Voltar } from '../componentes/Voltar'
 
@@ -40,6 +41,7 @@ export function Ajustes() {
   const banco = useBanco()
   const instalacao = useInstalacao()
   const nuvem = useSincronizacao()
+  const texto = useTamanhoTexto()
   const [confirmar, pedir] = useState<Confirmacao | null>(null)
   const [mensagem, avisar] = useState('')
   const [novo, definirNovo] = useState('')
@@ -65,6 +67,13 @@ export function Ajustes() {
       <Voltar para="/perfil" /><h1>Ajustes</h1>
       <p role="status" className={mensagem ? 'aviso-local' : ''}>{mensagem}</p>
       <Sincronizacao />
+
+      <section className="secao cartao">
+        <h2>Tela</h2>
+        <label className="chave"><span><b>Tamanho do texto</b><small>Vale para este aparelho. Nos exercícios, o botão AA também muda.</small></span>
+          <select value={texto} onChange={(ev) => mudarTamanhoTexto(Number(ev.target.value))}>{TAMANHOS.map((t, i) => <option key={t.nome} value={i}>{t.nome}</option>)}</select>
+        </label>
+      </section>
 
       <section className="secao cartao">
         <h2>Jogo</h2>
