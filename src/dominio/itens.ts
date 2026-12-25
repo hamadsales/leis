@@ -1,30 +1,25 @@
-import { COMENTARIOS } from '../data/comentarios'
-import { FASES } from '../data/fases'
-import gabaritoJson from '../data/gabarito.json'
-import { LACUNAS } from '../data/lacunas'
-import questoesJson from '../data/questoes.json'
-import type { ExercicioLacuna, LetraAlternativa, Questao } from '../data/tipos'
-
-export const QUESTOES = questoesJson as Questao[]
-export const GABARITO = gabaritoJson as Record<string, LetraAlternativa>
+import { FASES, trilhaDe, type Trilha } from '../data/trilhas'
+import type { ExercicioLacuna, Questao } from '../data/tipos'
 
 /** Unidade praticável do app: um exercício de lacunas ou uma questão original. */
-export type Item =
-  | { tipo: 'lacuna'; id: string; fase: number; artigos: number[]; exercicio: ExercicioLacuna }
-  | { tipo: 'questao'; id: string; fase: number; artigos: number[]; questao: Questao }
+export type Item = { id: string; fase: number; trilha: Trilha; artigos: number[] } & (
+  | { tipo: 'lacuna'; exercicio: ExercicioLacuna }
+  | { tipo: 'questao'; questao: Questao }
+)
 
-export const idQuestao = (n: number) => `q${String(n).padStart(2, '0')}`
+export const idQuestao = (n: number, trilha: Trilha) => `${trilha.prefixo}q${String(n).padStart(2, '0')}`
 
 export const ITENS = new Map<string, Item>()
 for (const f of FASES) {
+  const trilha = trilhaDe(f.id)
   if (f.tipo === 'artigo') {
-    for (const exercicio of LACUNAS) {
-      if (exercicio.artigo === f.artigo) ITENS.set(exercicio.id, { tipo: 'lacuna', id: exercicio.id, fase: f.id, artigos: [f.artigo], exercicio })
+    for (const exercicio of trilha.lacunas) {
+      if (exercicio.artigo === f.artigo) ITENS.set(exercicio.id, { tipo: 'lacuna', id: exercicio.id, fase: f.id, trilha, artigos: [f.artigo], exercicio })
     }
   } else {
     for (const n of f.questoes) {
-      const questao = QUESTOES.find((q) => q.numero === n)!
-      ITENS.set(idQuestao(n), { tipo: 'questao', id: idQuestao(n), fase: f.id, artigos: COMENTARIOS[n].artigos, questao })
+      const id = idQuestao(n, trilha)
+      ITENS.set(id, { tipo: 'questao', id, fase: f.id, trilha, artigos: trilha.comentarios[n].artigos, questao: trilha.questoes.find((q) => q.numero === n)! })
     }
   }
 }

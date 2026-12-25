@@ -1,4 +1,4 @@
-import { FASES } from '../data/fases'
+import { FASES, numeroDe, type Trilha } from '../data/trilhas'
 import { REGRAS } from './config'
 import { DIA } from './datas'
 import type { EstadoPerfil } from './estado'
@@ -8,26 +8,28 @@ import { porPrioridade, venceu, type CartaoRevisao } from './revisao'
 export type SituacaoFase = 'concluida' | 'atual' | 'bloqueada'
 
 export const faseConcluida = (e: EstadoPerfil, id: number) => Boolean(e.fases[id]?.concluidaEm)
-export const faseLiberada = (e: EstadoPerfil, id: number) => id === 1 || faseConcluida(e, id) || faseConcluida(e, id - 1)
+export const faseLiberada = (e: EstadoPerfil, id: number) => numeroDe(id) === 1 || faseConcluida(e, id) || faseConcluida(e, id - 1)
 
 export function situacaoDaFase(e: EstadoPerfil, id: number): SituacaoFase {
   if (faseConcluida(e, id)) return 'concluida'
   return faseLiberada(e, id) ? 'atual' : 'bloqueada'
 }
 
-export const faseAtual = (e: EstadoPerfil) => FASES.find((f) => situacaoDaFase(e, f.id) === 'atual') ?? null
+export const faseAtual = (e: EstadoPerfil, trilha: Trilha) => trilha.fases.find((f) => situacaoDaFase(e, f.id) === 'atual') ?? null
 
 export function percentualDoModulo(e: EstadoPerfil, modulo: number): number {
   const fs = FASES.filter((f) => f.modulo === modulo)
   return Math.floor((100 * fs.filter((f) => faseConcluida(e, f.id)).length) / fs.length)
 }
 export const moduloConcluido = (e: EstadoPerfil, modulo: number) => percentualDoModulo(e, modulo) === 100
-export const fasesConcluidas = (e: EstadoPerfil) => FASES.filter((f) => faseConcluida(e, f.id)).length
-export const percentualGeral = (e: EstadoPerfil) => Math.floor((100 * fasesConcluidas(e)) / FASES.length)
+/** Sem trilha, conta todas. */
+export const fasesConcluidas = (e: EstadoPerfil, trilha?: Trilha) => (trilha?.fases ?? FASES).filter((f) => faseConcluida(e, f.id)).length
+export const percentualGeral = (e: EstadoPerfil, trilha?: Trilha) => Math.floor((100 * fasesConcluidas(e, trilha)) / (trilha?.fases ?? FASES).length)
 
-export function estatisticas(e: EstadoPerfil) {
+export function estatisticas(e: EstadoPerfil, trilha?: Trilha) {
   let tentativas = 0, acertos = 0, questoesCertas = 0, questoesErradas = 0
   for (const [id, r] of Object.entries(e.respostas)) {
+    if (trilha && ITENS.get(id)?.trilha !== trilha) continue
     tentativas += r.tentativas
     acertos += r.acertos
     if (ITENS.get(id)?.tipo === 'questao') r.ultimaCerta ? questoesCertas++ : questoesErradas++
@@ -35,21 +37,22 @@ export function estatisticas(e: EstadoPerfil) {
   return { tentativas, acertos, questoesCertas, questoesErradas, aproveitamento: tentativas ? Math.floor((100 * acertos) / tentativas) : null }
 }
 
-export interface Dificuldade { artigo: number; tentativas: number; erros: number; taxa: number }
+export interface Dificuldade { trilha: Trilha; artigo: number; tentativas: number; erros: number; taxa: number }
 
 /** Taxa de erro por artigo; cada questão conta para o artigo principal da sua fundamentação. */
 export function dificuldades(e: EstadoPerfil): Dificuldade[] {
-  const mapa = new Map<number, { tentativas: number; erros: number }>()
+  const mapa = new Map<string, { trilha: Trilha; artigo: number; tentativas: number; erros: number }>()
   for (const [id, r] of Object.entries(e.respostas)) {
     const item = ITENS.get(id)
     if (!item) continue
-    const a = mapa.get(item.artigos[0]) ?? { tentativas: 0, erros: 0 }
+    const chave = `${item.trilha.id}/${item.artigos[0]}`
+    const a = mapa.get(chave) ?? { trilha: item.trilha, artigo: item.artigos[0], tentativas: 0, erros: 0 }
     a.tentativas += r.tentativas
     a.erros += r.tentativas - r.acertos
-    mapa.set(item.artigos[0], a)
+    mapa.set(chave, a)
   }
-  return [...mapa].filter(([, a]) => a.erros > 0)
-    .map(([artigo, a]) => ({ artigo, ...a, taxa: a.erros / a.tentativas }))
+  return [...mapa.values()].filter((a) => a.erros > 0)
+    .map((a) => ({ ...a, taxa: a.erros / a.tentativas }))
     .sort((x, y) => y.taxa - x.taxa || y.erros - x.erros)
 }
 
@@ -74,15 +77,15 @@ export function fasesParaRever(e: EstadoPerfil, agora: number): FaseParaRever[] 
 }
 
 export const palavrasPendentes = (e: EstadoPerfil) =>
-  Object.values(e.palavras).filter((p) => p.acertosSeguidos < 2).sort((a, b) => b.erros - a.erros || b.em - a.em)
+  Object.values(e.palavras).filter((p) => p.acertosSeguidos < 2 && ITENS.has(p.item)).sort((a, b) => b.erros - a.erros || b.em - a.em)
 
-/** Itens para uma revisão geral: vencidos por prioridade; depois os mais frágeis; por fim, conteúdo já visto. */
-export function montarRevisao(e: EstadoPerfil, agora: number): string[] {
+/** Itens para uma revisão geral: vencidos por prioridade; depois os mais frágeis; por fim, conteúdo já visto. A fase de reserva completa a lista de quem ainda não estudou. */
+export function montarRevisao(e: EstadoPerfil, agora: number, reserva = 1): string[] {
   const ordem = [
     ...cartoesVencidos(e, agora).map((c) => c.id),
     ...cartoes(e).map((c) => c.id),
     ...Object.entries(e.respostas).sort((a, b) => a[1].em - b[1].em).map(([id]) => id),
-    ...[...ITENS.values()].filter((i) => i.fase === 1).map((i) => i.id),
+    ...[...ITENS.values()].filter((i) => i.fase === reserva).map((i) => i.id),
   ].filter((id) => ITENS.has(id))
   return [...new Set(ordem)].slice(0, REGRAS.tamanhoRevisao)
 }
