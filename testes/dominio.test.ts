@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { FASES } from '../src/data/fases'
+import { FASES, TRILHAS } from '../src/data/trilhas'
 import { REGRAS } from '../src/dominio/config'
 import { DIA, MINUTO, diaLocal, sequenciaDeDias } from '../src/dominio/datas'
 import { embaralhar } from '../src/dominio/embaralhar'
@@ -148,12 +148,24 @@ describe('sessão', () => {
       expect(e.sessoes.revisao.resumo!.xp - soma).toBe(pago)
     }
   })
-  it('percorre as 33 fases, com todos os itens, e conquista tudo que depende da trilha', () => {
-    for (const f of FASES) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
+  it('percorre as duas trilhas inteiras, uma sem depender da outra', () => {
+    const [a, b] = TRILHAS
+    for (const f of b.fases) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
+    expect([percentualGeral(e, a), percentualGeral(e, b)]).toEqual([0, 100])
+    expect(estatisticas(e, b)).toMatchObject({ questoesCertas: 71, questoesErradas: 0, aproveitamento: 100 })
+    for (const c of ['9099-lei-completa', 'modulo-109', '9099-questoes-71', '9099-artigos-34', 'perfeitas-10']) expect(e.conquistas[c], c).toBeTruthy()
+    for (const c of ['lei-completa', 'questoes-68', 'artigos-28', 'modulo-1']) expect(e.conquistas[c], c).toBeFalsy()
+    for (const f of a.fases) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
     expect(percentualGeral(e)).toBe(100)
     expect(Object.keys(e.respostas)).toHaveLength(ITENS.size)
-    expect(estatisticas(e)).toMatchObject({ questoesCertas: 68, questoesErradas: 0, aproveitamento: 100 })
-    for (const c of ['lei-completa', 'modulo-8', 'questoes-68', 'artigos-28', 'perfeitas-10']) expect(e.conquistas[c], c).toBeTruthy()
+    expect(estatisticas(e, a)).toMatchObject({ questoesCertas: 68, questoesErradas: 0, aproveitamento: 100 })
+    for (const c of ['lei-completa', 'modulo-8', 'questoes-68', 'artigos-28']) expect(e.conquistas[c], c).toBeTruthy()
+  })
+  it('a segunda trilha abre na primeira fase dela e bloqueia as demais', () => {
+    expect([101, 102].map((f) => situacaoDaFase(e, f))).toEqual(['atual', 'bloqueada'])
+    jogar(101)
+    expect([2, 102, 103].map((f) => situacaoDaFase(e, f))).toEqual(['bloqueada', 'atual', 'bloqueada'])
+    expect(S.abrirBau(e, 101, t)).toBe(e)
   })
 })
 
