@@ -12,12 +12,12 @@ const sequencia = (de: number, ate: number) => Array.from({ length: ate - de + 1
 /** O que cada trilha precisa ter. Serve de trava: se um arquivo de dados perder algo, o teste acusa. */
 export const ESPERADO: Record<string, { modulos: number; fases: number; artigos: number[]; deQuestoes: number; questoes: number }> = {
   12153: { modulos: 8, fases: 33, artigos: sequencia(1, 28), deQuestoes: 5, questoes: 68 },
-  9099: { modulos: 9, fases: 42, artigos: [...sequencia(60, 90), 90.1, 91, 92], deQuestoes: 8, questoes: 72 },
+  9099: { modulos: 11, fases: 62, artigos: [...sequencia(3, 12), 12.1, ...sequencia(13, 19), ...sequencia(60, 83), 88, 89], deQuestoes: 18, questoes: 72 },
 }
 
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-/** Cada questão do caderno deve estar em exatamente uma fase; as anuladas, em nenhuma. */
+/** Cada questão do caderno deve estar em exatamente uma fase; as anuladas e as fora do recorte, em nenhuma. */
 export function conferirQuestoes(t: Trilha): string[] {
   const erros: string[] = []
   const { questoes: total } = ESPERADO[t.id]
@@ -29,11 +29,12 @@ export function conferirQuestoes(t: Trilha): string[] {
   for (const n of sequencia(1, total)) {
     const onde = fasesPorQuestao.get(n) ?? []
     const anulada = t.anuladas.includes(n)
-    if (onde.length !== (anulada ? 0 : 1)) erros.push(`Questão ${n} está em ${onde.length} fases`)
+    if (onde.length !== (anulada || t.foraDoRecorte.includes(n) ? 0 : 1)) erros.push(`Questão ${n} está em ${onde.length} fases`)
     const q = t.questoes.find((x) => x.numero === n)
     if (!q) { erros.push(`Questão ${n} ausente do banco`); continue }
     if (anulada) { if (t.gabarito[n]) erros.push(`Questão ${n} é anulada e tem gabarito`); continue }
     if (!q.alternativas.some((a) => a.letra === t.gabarito[n])) erros.push(`Questão ${n} sem gabarito válido`)
+    if (t.foraDoRecorte.includes(n)) continue
     if (!t.comentarios[n]) erros.push(`Questão ${n} sem explicação`)
     else for (const a of t.comentarios[n].artigos) if (!t.texto.some((x) => x.artigo === a)) erros.push(`Questão ${n} cita o art. ${a}, que não está na trilha`)
   }
@@ -45,14 +46,33 @@ export function conferirQuestoes(t: Trilha): string[] {
 export function conferirEstrutura(t: Trilha): string[] {
   const erros: string[] = []
   const x = ESPERADO[t.id]
-  if (t.modulos.map((m) => m.id).join() !== sequencia(t.base + 1, t.base + x.modulos).join()) erros.push(`${t.modulos.length} módulos`)
-  if (t.fases.map((f) => f.id).join() !== sequencia(t.base + 1, t.base + x.fases).join()) erros.push('Fases fora de ordem')
-  if (t.fases.some((f, i) => i > 0 && f.modulo < t.fases[i - 1].modulo)) erros.push('Módulos fora de ordem')
+  const naFaixa = (ids: number[], total: number) => new Set(ids).size === total && ids.length === total && ids.every((id) => id > t.base && id < t.base + 100)
+  if (!naFaixa(t.modulos.map((m) => m.id), x.modulos)) erros.push(`${t.modulos.length} módulos`)
+  if (!naFaixa(t.fases.map((f) => f.id), x.fases)) erros.push(`${t.fases.length} fases`)
+  if (t.fases.filter((f, i) => f.modulo !== t.fases[i - 1]?.modulo).map((f) => f.modulo).join() !== t.modulos.map((m) => m.id).join()) erros.push('Módulos fora de ordem')
   const artigos = t.fases.flatMap((f) => (f.tipo === 'artigo' ? [f.artigo] : []))
   if (artigos.join() !== x.artigos.join()) erros.push('Artigos incompletos')
   if (t.texto.map((a) => a.artigo).join() !== x.artigos.join()) erros.push('Texto da lei incompleto')
   if (t.fases.length - artigos.length !== x.deQuestoes) erros.push(`Deveria haver ${x.deQuestoes} fases de questões`)
   for (const f of t.fases) if (!t.dicas[f.id]?.length) erros.push(`Fase ${f.id} sem dica`)
+  return erros
+}
+
+const NIVEIS = ['Fácil', 'Médio', 'Difícil']
+
+/** Nas fases com nível, a questão só cobra artigo já estudado e a dificuldade não cai dentro do módulo. */
+export function conferirProgressao(t: Trilha): string[] {
+  const erros: string[] = []
+  const estudados = new Set<number>()
+  let anterior = { modulo: 0, nivel: 0 }
+  for (const f of t.fases) {
+    if (f.tipo === 'artigo') { estudados.add(f.artigo); continue }
+    if (!f.nivel) continue
+    for (const q of f.questoes) for (const a of t.comentarios[q].artigos) if (!estudados.has(a)) erros.push(`Questão ${q} cobra o art. ${a} antes de ele ser estudado`)
+    const nivel = NIVEIS.indexOf(f.nivel)
+    if (f.modulo === anterior.modulo && nivel < anterior.nivel) erros.push(`Fase ${f.id} é mais fácil que a anterior`)
+    anterior = { modulo: f.modulo, nivel }
+  }
   return erros
 }
 
@@ -88,4 +108,4 @@ export function conferirLacunas(t: Trilha): string[] {
   return erros
 }
 
-export const conferirTudo = () => TRILHAS.flatMap((t) => [conferirEstrutura(t), conferirQuestoes(t), conferirLacunas(t)].flat().map((e) => `${t.leiCurta}: ${e}`))
+export const conferirTudo = () => TRILHAS.flatMap((t) => [conferirEstrutura(t), conferirQuestoes(t), conferirProgressao(t), conferirLacunas(t)].flat().map((e) => `${t.leiCurta}: ${e}`))
