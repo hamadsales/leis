@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FASES, nomeDaFase } from '../data/fases'
+import { FASES, nomeDaFase, trilhaDe } from '../data/trilhas'
 import { CONSOLOS, ELOGIOS } from '../data/mensagens'
 import { REGRAS } from '../dominio/config'
 import { CONQUISTAS } from '../dominio/conquistas'
@@ -8,6 +8,7 @@ import type { Sessao } from '../dominio/estado'
 import { itemDe } from '../dominio/itens'
 import { chaveDaFase, CHAVE_REVISAO, continuar, descartarSessao, iniciarFase, marcar, pular, respostasCertas, usaVidas, verificar } from '../dominio/sessao'
 import { agir, perfilAtual, usePerfil, useVidas } from '../estado/loja'
+import { abrirTrilha } from '../estado/trilha'
 import { irPara, substituirPor } from '../rotas'
 import { tocar } from '../sons'
 import { Barra } from '../componentes/Barra'
@@ -20,7 +21,9 @@ import { EstadoNuvem } from '../componentes/Sincronizacao'
 import { Janela } from '../componentes/Janela'
 import { dicaDaFase } from './Trilha'
 
-const sair = (s: Sessao) => irPara(s.modo === 'revisao' ? '/revisao' : '/')
+/** Quem veio da Revisão pode ter aberto uma fase de outra trilha: volta para a trilha certa. */
+const mostrarTrilhaDe = (s: Sessao) => { if (s.fase !== null) abrirTrilha(trilhaDe(s.fase)) }
+const sair = (s: Sessao) => { mostrarTrilhaDe(s); irPara(s.modo === 'revisao' ? '/revisao' : '/') }
 
 function SemVidas({ s }: { s: Sessao }) {
   return (
@@ -43,7 +46,7 @@ function SemVidas({ s }: { s: Sessao }) {
 function Resumo({ s }: { s: Sessao }) {
   const r = s.resumo!
   const e = usePerfil()
-  const fechar = (rota: string) => { substituirPor(rota); agir((x) => descartarSessao(x, s.chave)) }
+  const fechar = (rota: string) => { mostrarTrilhaDe(s); substituirPor(rota); agir((x) => descartarSessao(x, s.chave)) }
   const proxima = r.primeiraConclusao ? FASES.find((f) => f.id === s.fase! + 1) : undefined
   const abrirFase = (id: number) => {
     agir((x, t) => iniciarFase(descartarSessao(x, s.chave), id, t))
@@ -120,8 +123,8 @@ export function Atividade({ chave }: { chave: string }) {
         </div>
         <div className="fala"><Balao lado="direita">{fala}</Balao><Coruja humor={c ? (c.certo ? 'feliz' : 'triste') : 'normal'} tamanho={80} /></div>
         {lacuna
-          ? <ExercicioLacunas key={`${id}-${numero}`} exercicio={item.exercicio} semente={`${s.semente}-${id in s.primeira && !c ? 'r' : ''}`} marcacao={s.marcacao} correcao={c} aoMarcar={(m) => agir((x) => marcar(x, chave, m))} />
-          : <ExercicioQuestao key={id} questao={item.questao} marcacao={s.marcacao} correcao={c} aoMarcar={(m) => agir((x) => marcar(x, chave, m))} />}
+          ? <ExercicioLacunas key={`${id}-${numero}`} lei={item.trilha.lei} exercicio={item.exercicio} semente={`${s.semente}-${id in s.primeira && !c ? 'r' : ''}`} marcacao={s.marcacao} correcao={c} aoMarcar={(m) => agir((x) => marcar(x, chave, m))} />
+          : <ExercicioQuestao key={id} trilha={item.trilha} questao={item.questao} marcacao={s.marcacao} correcao={c} aoMarcar={(m) => agir((x) => marcar(x, chave, m))} />}
       </main>
       <footer className={`atividade-rodape ${c ? (c.certo ? 'certo' : 'errado') : ''}`}>
         <div className="rodape-conteudo">
