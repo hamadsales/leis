@@ -7,7 +7,7 @@ const quest = (id: number, modulo: number, titulo: string, rotulo: string, quest
   tipo: 'questoes', id, modulo, titulo, rotulo, questoes,
 })
 
-export const FASES: Fase[] = [
+export const FASES_12153: Fase[] = [
   art(1, 1, 1, 'Disposições gerais'),
   art(2, 1, 2, 'Competência'),
   quest(3, 1, 'Competência e partes', 'Competência e partes', [
@@ -53,21 +53,3 @@ export const FASES: Fase[] = [
     3, 8, 13, 14, 18, 26, 31, 35, 38, 40, 42, 43, 45, 47, 50, 51, 55, 64,
   ]),
 ]
-
-export const ordinal = (n: number) => (n < 10 ? `${n}º` : `${n}`)
-
-export const faseDe = (id: number): Fase => {
-  const f = FASES.find((x) => x.id === id)
-  if (!f) throw new Error(`Fase ${id} inexistente`)
-  return f
-}
-
-export const nomeDaFase = (f: Fase) => (f.tipo === 'artigo' ? `Art. ${ordinal(f.artigo)} — ${f.titulo}` : `Questões — ${f.titulo}`)
-
-/** Intervalo de artigos do módulo, calculado a partir das fases cadastradas. */
-export function intervaloDeArtigos(modulo: number): string {
-  const arts = FASES.flatMap((f) => (f.modulo === modulo && f.tipo === 'artigo' ? [f.artigo] : []))
-  if (!arts.length) return 'Art.\u00a01º\u00a0a\u00a028'
-  const [a, b] = [Math.min(...arts), Math.max(...arts)]
-  return b - a === 1 ? `Art.\u00a0${ordinal(a)}\u00a0e\u00a0${ordinal(b)}` : `Art.\u00a0${ordinal(a)}\u00a0a\u00a0${ordinal(b)}`
-}

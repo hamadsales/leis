@@ -1,6 +1,6 @@
 import type { Modulo } from './tipos'
 
-export const MODULOS: Modulo[] = [
+export const MODULOS_12153: Modulo[] = [
   { id: 1, titulo: 'Estrutura e competência dos Juizados', tituloCurto: 'Estrutura e Competência' },
   { id: 2, titulo: 'Tutelas, recursos e partes', tituloCurto: 'Tutelas, Recursos e Partes' },
   { id: 3, titulo: 'Procedimento e produção de provas', tituloCurto: 'Procedimento e Provas' },
