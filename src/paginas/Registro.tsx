@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { CORRECOES } from '../data/correcoes'
 import { faseDe, nomeDaFase, TRILHAS } from '../data/trilhas'
-import { conferirEstrutura, conferirLacunas, conferirQuestoes, ESPERADO } from '../data/validacao'
+import { conferirEstrutura, conferirLacunas, conferirProgressao, conferirQuestoes, ESPERADO } from '../data/validacao'
 import { Voltar } from '../componentes/Voltar'
 
 const marcar = (t: string) => t.split(/(\[.+?\])/).map((p, i) => (p.startsWith('[') ? <mark key={i}>{p.slice(1, -1)}</mark> : p))
@@ -13,12 +13,13 @@ export function Registro() {
       trilha: t,
       itens: [
         [`${x.modulos} módulos, ${x.fases} fases e ${x.artigos.length} artigos`, conferirEstrutura(t)],
-        [`${x.questoes - t.anuladas.length} questões, cada uma em uma única fase e com gabarito`, conferirQuestoes(t)],
+        [`${x.questoes - t.anuladas.length - t.foraDoRecorte.length} questões, cada uma em uma única fase e com gabarito`, conferirQuestoes(t)],
+        ...(t.fases.some((f) => f.tipo === 'questoes' && f.nivel) ? [['Cada questão vem depois dos artigos que cobra, da mais fácil para a mais difícil', conferirProgressao(t)]] : []),
         [`${t.lacunas.length} exercícios de lacunas fiéis à lei, sem resposta exposta`, conferirLacunas(t)],
       ] as [string, string[]][],
     }
   }), [])
-  const anuladas = TRILHAS.flatMap((t) => t.anuladas.map((n) => ({ trilha: t, q: t.questoes.find((x) => x.numero === n)! })))
+  const fora = TRILHAS.flatMap((t) => [...t.anuladas, ...t.foraDoRecorte].sort((a, b) => a - b).map((n) => ({ trilha: t, anulada: t.anuladas.includes(n), q: t.questoes.find((x) => x.numero === n)! })))
   return (
     <div className="pagina">
       <Voltar para="/ajustes" />
@@ -38,17 +39,18 @@ export function Registro() {
         <h3>Lei nº 12.153/2009</h3>
         <p>Lei nº 12.153/2009 no Portal do Planalto; Lei nº 9.099/1995; Súmula 376 do STJ; caderno TEC Concursos com 68 questões da VUNESP e gabarito; PDF de planejamento da trilha.</p>
         <p className="apagado">As questões 67 e 68 têm quatro alternativas no original.</p>
-        <h3>Lei nº 9.099/1995, arts. 60 a 92</h3>
-        <p>Texto em vigor no Portal do Planalto, igual ao da Câmara dos Deputados; Código Penal, Código de Processo Penal, ECA e Lei nº 11.340/2006 no Planalto; súmulas e decisões do STF e do STJ citadas nas explicações; caderno TEC Concursos com 72 questões da VUNESP e gabarito.</p>
-        <p className="apagado">Para esta lei não houve PDF de planejamento: a divisão em módulos e fases e os exercícios de fixação foram feitos para o app, com base na lei. O título impresso no caderno diz “Lei 9.099/15”; a lei é de 1995.</p>
+        <h3>Lei nº 9.099/1995, arts. 3º a 19, 60 a 83, 88 e 89</h3>
+        <p>Texto em vigor no Portal do Planalto, igual ao da Câmara dos Deputados; Código Penal, Código de Processo Penal, Código de Processo Civil, ECA e Lei nº 11.340/2006 no Planalto; súmulas e decisões do STF e do STJ citadas nas explicações; caderno TEC Concursos com 72 questões da VUNESP e gabarito.</p>
+        <p className="apagado">Para esta lei não houve PDF de planejamento: a divisão em módulos e fases, os níveis de dificuldade e os exercícios de fixação foram feitos para o app, com base na lei. O título impresso no caderno diz “Lei 9.099/15”; a lei é de 1995.</p>
+        <p className="apagado">O caderno só tem questões da parte criminal. Por isso os arts. 3º a 19 têm exercícios de lacunas, mas não têm fases de questões.</p>
         <p className="apagado">Erros de digitação dos cadernos foram mantidos. As explicações não são comentários da banca.</p>
       </section>
       <section className="secao">
-        <h2>Questões fora das fases <span className="contagem">{anuladas.length}</span></h2>
-        {anuladas.map(({ trilha, q }) => (
+        <h2>Questões fora das fases <span className="contagem">{fora.length}</span></h2>
+        {fora.map(({ trilha, anulada, q }) => (
           <details key={q.tecId} className="cartao correcao">
-            <summary>Questão {q.numero} da {trilha.lei}: anulada</summary>
-            <p className="apagado">O gabarito do caderno diz “Anulada”. Sem resposta oficial, ela não pode valer nota.</p>
+            <summary>Questão {q.numero} da {trilha.lei}: {anulada ? 'anulada' : 'fora do recorte'}</summary>
+            <p className="apagado">{anulada ? 'O gabarito do caderno diz “Anulada”. Sem resposta oficial, ela não pode valer nota.' : 'Trata só do art. 90-A, que não faz parte desta trilha.'}</p>
             <p className="apagado">{q.banca} · {q.prova}</p>
             {q.enunciado.map((p) => <p key={p}>{p}</p>)}
             <ul className="alternativas-lidas">{q.alternativas.map((a) => <li key={a.letra}><b>{a.letra})</b> {a.texto}</li>)}</ul>

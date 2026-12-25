@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FASES, nomeDaFase, trilhaDe } from '../data/trilhas'
+import { faseVizinha, nomeDaFase, trilhaDe } from '../data/trilhas'
 import { CONSOLOS, ELOGIOS } from '../data/mensagens'
 import { REGRAS } from '../dominio/config'
 import { CONQUISTAS } from '../dominio/conquistas'
@@ -47,7 +47,7 @@ function Resumo({ s }: { s: Sessao }) {
   const r = s.resumo!
   const e = usePerfil()
   const fechar = (rota: string) => { mostrarTrilhaDe(s); substituirPor(rota); agir((x) => descartarSessao(x, s.chave)) }
-  const proxima = r.primeiraConclusao ? FASES.find((f) => f.id === s.fase! + 1) : undefined
+  const proxima = r.primeiraConclusao ? faseVizinha(s.fase!, 1) : undefined
   const abrirFase = (id: number) => {
     agir((x, t) => iniciarFase(descartarSessao(x, s.chave), id, t))
     substituirPor(`/atividade/${chaveDaFase(id)}`)
