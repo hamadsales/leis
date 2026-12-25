@@ -8,6 +8,8 @@ import { irPara } from '../rotas'
 import { Avatar, AVATARES } from '../componentes/Avatar'
 import { Janela } from '../componentes/Janela'
 import { useInstalacao } from '../pwa'
+import { Sincronizacao } from '../componentes/Sincronizacao'
+import { useSincronizacao } from '../estado/sincronizacao'
 import { Voltar } from '../componentes/Voltar'
 
 function Chave({ rotulo, ajuda, campo }: { rotulo: string; ajuda: string; campo: 'vidasAtivas' | 'sons' | 'animacoes' }) {
@@ -35,6 +37,7 @@ export function Ajustes() {
   const p = usePerfil()
   const banco = useBanco()
   const instalacao = useInstalacao()
+  const nuvem = useSincronizacao()
   const [confirmar, pedir] = useState<Confirmacao | null>(null)
   const [mensagem, avisar] = useState('')
   const [novo, definirNovo] = useState('')
@@ -84,10 +87,12 @@ export function Ajustes() {
         </form>
       </section>
 
+      <Sincronizacao />
+
       <section className="secao cartao">
         <h2>Seus dados</h2>
         {!armazenamentoOk() && <p className="erro" role="alert">O navegador recusou a gravação. Seu progresso pode se perder ao fechar. Saia do modo anônimo ou libere espaço.</p>}
-        <p>O progresso fica gravado <b>só neste navegador</b>. Não há sincronização automática entre celular e computador, e limpar os dados do site apaga tudo. Para mudar de aparelho, baixe uma cópia e importe lá.</p>
+        <p>O progresso fica gravado neste navegador, e limpar os dados do site apaga o que está aqui. Com a sincronização ligada, basta conectar de novo para recuperar. Sem ela, baixe uma cópia de vez em quando.</p>
         <button className="botao" onClick={baixarCopia}>Baixar cópia do progresso</button>
         <label className="botao botao-discreto">Importar cópia<input type="file" accept="application/json,.json" className="escondido" onChange={(ev) => { const f = ev.target.files?.[0]; ev.target.value = ''; if (f) void importar(f) }} /></label>
         <button className="botao botao-perigo" onClick={() => pedir({ tipo: 'zerar' })}>Zerar progresso deste perfil</button>
@@ -103,7 +108,7 @@ export function Ajustes() {
 
       {confirmar && (
         <Janela titulo={confirmar.tipo === 'zerar' ? 'Zerar o progresso?' : confirmar.tipo === 'remover' ? `Remover ${confirmar.nome}?` : 'Substituir o progresso?'} aoFechar={() => pedir(null)}>
-          <p>{confirmar.tipo === 'importar' ? `Já existe um perfil ${confirmar.perfil.nome} aqui. A cópia vai substituir o progresso atual dele.` : 'XP, fases, conquistas e histórico de erros serão apagados. Não dá para desfazer sem uma cópia baixada antes.'}</p>
+          <p>{confirmar.tipo === 'importar' ? `Já existe um perfil ${confirmar.perfil.nome} aqui. A cópia vai substituir o progresso atual dele.` : 'XP, fases, conquistas e histórico de erros serão apagados. Não dá para desfazer sem uma cópia baixada antes.'}{nuvem.perfil === (confirmar.tipo === 'zerar' ? p.id : confirmar.tipo === 'remover' ? confirmar.id : confirmar.perfil.id) && (confirmar.tipo === 'remover' ? ' A sincronização será desligada neste aparelho; o que está no GitHub continua lá.' : ' Isso vale também para os outros aparelhos sincronizados.')}</p>
           <button className="botao botao-perigo" onClick={executar}>{confirmar.tipo === 'importar' ? 'Substituir' : 'Apagar'}</button>
           <button className="botao botao-discreto" onClick={() => pedir(null)}>Cancelar</button>
         </Janela>

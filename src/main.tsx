@@ -7,7 +7,9 @@ import './estilos/paginas.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
+import { iniciarSincronizacao } from './estado/sincronizacao'
 import { registrarServiceWorker } from './pwa'
 
 registrarServiceWorker()
+iniciarSincronizacao()
 createRoot(document.getElementById('raiz')!).render(<StrictMode><App /></StrictMode>)
