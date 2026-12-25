@@ -16,6 +16,7 @@ import { ExercicioLacunas } from '../componentes/ExercicioLacunas'
 import { ExercicioQuestao } from '../componentes/ExercicioQuestao'
 import { Icone } from '../componentes/Icone'
 import { abrirRevisao, ContagemVida } from '../componentes/Indicadores'
+import { EstadoNuvem } from '../componentes/Sincronizacao'
 import { Janela } from '../componentes/Janela'
 import { dicaDaFase } from './Trilha'
 
@@ -61,6 +62,7 @@ function Resumo({ s }: { s: Sessao }) {
       </dl>
       {r.vidasGanhas > 0 && <p className="ganho"><Icone nome="coracao" /> Você recuperou {r.vidasGanhas} {r.vidasGanhas === 1 ? 'coração' : 'corações'}.</p>}
       {r.conquistas.map((id) => <p key={id} className="ganho"><Icone nome="coroa" /> Nova conquista: {CONQUISTAS.find((c) => c.id === id)?.titulo}</p>)}
+      <EstadoNuvem />
       {proxima && <button className="botao" onClick={() => abrirFase(proxima.id)}>Próxima: {proxima.tipo === 'artigo' ? nomeDaFase(proxima).split(' — ')[0] : 'questões'}</button>}
       {!r.aprovado && <button className="botao" onClick={() => abrirFase(s.fase!)}>Tentar de novo</button>}
       <button className={`botao ${proxima || !r.aprovado ? 'botao-discreto' : ''}`} onClick={() => fechar(s.modo === 'revisao' ? '/revisao' : '/')}>{s.modo === 'revisao' ? 'Voltar à Revisão' : 'Voltar à trilha'}</button>
