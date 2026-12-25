@@ -1,8 +1,8 @@
-.pagina { padding: 22px 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.pagina { padding: 22px 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
 .secao { display: grid; gap: 11px; margin-top: 6px; grid-template-columns: minmax(0, 1fr); }
 .contagem { margin-left: 4px; padding: 1px 9px; border-radius: 9px; background: var(--cartao-2); color: var(--apagado); font-size: .86rem; }
 .lista { display: grid; gap: 8px; }
-.linha { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 14px; background: var(--cartao); }
+.linha { display: flex; align-items: center; gap: min(12px, 3vw); padding: 11px min(13px, 3.4vw); border-radius: 14px; background: var(--cartao); }
 .cartao .linha { background: var(--cartao-2); }
 .linha-corpo { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
 .linha-corpo small { color: var(--apagado); }
@@ -26,7 +26,7 @@
 .perfil-topo > .botao-icone { align-self: flex-start; }
 .perfil-foto { border-radius: 50%; }
 .pagina .cartao-progresso { margin: 0; }
-.estatisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+.estatisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.6rem, 100%), 1fr)); gap: 10px; }
 .estatisticas div { padding: 13px 15px; border-radius: 15px; background: var(--cartao); } .estatisticas dd { font-size: 1.45rem; font-weight: 800; } .estatisticas dt { color: var(--apagado); font-size: .9rem; }
 .conquistas { display: grid; gap: 8px; }
 .conquistas li { display: flex; align-items: center; gap: 13px; padding: 11px 13px; border-radius: 14px; background: var(--painel); border: 1.5px solid var(--linha); }
@@ -35,7 +35,7 @@
 .mini-progresso { display: flex; align-items: center; gap: 9px; } .mini-progresso .barra { height: 7px; }
 
 .formulario { display: grid; gap: 14px; } .formulario fieldset { border: 0; padding: 0; } .formulario legend { padding-bottom: 6px; }
-input:not([type]), input[type=password], select { min-height: 46px; padding: 8px 13px; border-radius: 12px; border: 1.5px solid var(--linha); background: var(--fundo); font-size: 16px; }
+input:not([type]), input[type=password], select { min-height: 46px; padding: 8px 13px; border-radius: 12px; border: 1.5px solid var(--linha); background: var(--fundo); font-size: max(16px, 1rem); }
 .formulario label:first-child { display: grid; gap: 6px; }
 .avatares { display: flex; flex-wrap: wrap; gap: 9px; } .avatares button { padding: 3px; border-radius: 50%; border: 3px solid transparent; } .avatares [aria-pressed=true] { border-color: var(--verde); }
 .chave { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; cursor: pointer; } .chave span { display: grid; } .chave small { color: var(--apagado); }
@@ -56,10 +56,10 @@ input:not([type]), input[type=password], select { min-height: 46px; padding: 8px
 a.botao { text-decoration: none; }
 .estado-nuvem .icone { display: inline-block; vertical-align: -2px; color: var(--verde); }
 
-.nuvem { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 4px 0; color: var(--apagado); font-size: .84rem; text-align: left; } .nuvem .icone { flex: none; color: var(--verde); } .nuvem span { flex: 1; min-width: 0; }
+.nuvem { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 4px 0; color: var(--apagado); font-size: .84rem; text-align: left; } .nuvem .icone { flex: none; color: var(--verde); } .nuvem span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .nuvem-alerta { margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #3a2f16; border: 1.5px solid #8a6d24; color: var(--texto); cursor: pointer; } .nuvem-alerta .icone, .nuvem-alerta b { color: var(--amarelo); }
 
-.da-lei { margin-left: 4px; padding: 1px 7px; border-radius: 7px; background: var(--cartao-2); color: var(--apagado); font-size: .76rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+.da-lei { margin-left: 4px; padding: 1px 7px; border-radius: 7px; background: var(--cartao-2); color: var(--apagado); font-size: .82rem; font-style: normal; font-weight: 700; white-space: nowrap; }
 .progresso-trilhas { display: grid; gap: 14px; } .progresso-trilhas p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-bottom: 5px; font-weight: 700; } .progresso-trilhas small { color: var(--apagado); }
 .grupo-conquistas { display: grid; gap: 8px; } .grupo-conquistas h3 { margin-top: 8px; font-size: 1rem; color: var(--apagado); }
 .opcoes-lei { display: flex; flex-wrap: wrap; gap: 8px; } .opcoes-lei a { padding: 9px 15px; border-radius: 12px; border: 1.5px solid var(--linha); color: var(--texto); font-weight: 700; text-decoration: none; } .opcoes-lei [aria-current] { background: var(--roxo); border-color: var(--roxo); color: #fff; }

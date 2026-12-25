@@ -1,7 +1,7 @@
 .fixo { position: sticky; top: calc(var(--topo) + env(safe-area-inset-top)); z-index: 10; padding: 14px 16px 0; background: linear-gradient(var(--fundo) 88%, transparent); }
 .cartao-modulo { padding: 13px 16px 14px; }
-.cartao-modulo h1 { font-size: clamp(.98rem, 4.65vw, 1.2rem); margin: 2px 0; letter-spacing: -.01em; }
-.cartao-modulo p { font-size: clamp(.8rem, 3.6vw, .92rem); }
+.cartao-modulo h1 { font-size: clamp(16px, 4.65vw, 1.2rem); margin: 2px 0; letter-spacing: -.01em; }
+.cartao-modulo p { font-size: clamp(13px, 3.65vw, .95rem); }
 .cartao-progresso { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 .cartao-progresso strong { color: var(--verde); font-size: .92rem; white-space: nowrap; }
 
@@ -9,7 +9,7 @@
 .trilha section { scroll-margin-top: 215px; position: relative; background-image:
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='420' fill='%23232a37'%3E%3Cpath d='M318 40l4 13 13 4-13 4-4 13-4-13-13-4 13-4zM40 190l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM322 300l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM70 370l4 13 13 4-13 4-4 13-4-13-13-4 13-4z'/%3E%3C/svg%3E"); background-size: 360px 420px; background-position: top center; }
 .divisor { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; padding: 24px 10px 32px; font-size: 1rem; text-align: center; }
-.divisor span { padding: 3px 10px; border-radius: 8px; background: var(--roxo); color: #fff; font-size: .82rem; font-weight: 800; }
+.divisor span { padding: 3px 10px; border-radius: 8px; background: var(--roxo); color: #fff; font-size: .85rem; font-weight: 800; }
 
 .paradas { position: relative; }
 .caminho { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - 96px); }
@@ -37,8 +37,8 @@
 .comecar::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; margin-left: -5px; background: inherit; border: solid var(--linha); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
 @keyframes flutuar { 50% { transform: translateY(-4px); } }
 
-.rotulo { position: absolute; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; font-size: .92rem; line-height: 1.22; hyphens: auto; }
-.rotulo small { color: var(--apagado); font-size: .76rem; }
+.rotulo { position: absolute; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; font-size: clamp(13px, 4.2vw, .95rem); line-height: 1.22; hyphens: auto; }
+.rotulo small { color: var(--apagado); font-size: max(12px, .86em); }
 .rotulo strong { font-weight: 800; }
 .rotulo-esquerda .rotulo { right: calc(100% - var(--x) + 55px); left: 0; text-align: right; }
 .rotulo-direita .rotulo { left: calc(var(--x) + 55px); right: 0; }
@@ -50,7 +50,7 @@
 .companhia { position: absolute; top: 50%; translate: 0 -50%; display: flex; align-items: center; gap: 9px; }
 .rotulo-esquerda .companhia { left: calc(var(--x) + 50px); right: 0; }
 .rotulo-direita .companhia { right: calc(100% - var(--x) + 50px); left: 0; flex-direction: row-reverse; }
-.companhia .balao { padding: 7px 9px; font-size: .8rem; line-height: 1.25; min-width: 0; }
+.companhia .balao { padding: 7px 9px; font-size: min(.84rem, 4vw); line-height: 1.25; min-width: 0; }
 .rotulo-direita .companhia .balao::after { left: auto; right: -7px; rotate: 225deg; }
 @media (max-width: 420px) { .companhia { flex-direction: column-reverse; gap: 8px; justify-content: center; } .rotulo-direita .companhia { flex-direction: column-reverse; } .companhia .coruja { width: 62px; height: auto; } .companhia .balao::after, .rotulo-direita .companhia .balao::after { left: 50%; right: auto; top: auto; bottom: -7px; margin: 0 0 0 -6px; rotate: 315deg; } }
 
@@ -62,5 +62,5 @@
 @media (min-width: 421px) { .rotulo-esquerda .companhia { left: calc(var(--x) + 60px); } .rotulo-direita .companhia { right: calc(100% - var(--x) + 60px); } }
 
 .linha-lei { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.trocar-trilha { display: inline-flex; align-items: center; gap: 4px; flex: none; margin: -7px -6px -5px 0; padding: 7px 8px; border-radius: 9px; color: var(--verde); font-weight: 700; font-size: inherit; white-space: nowrap; }
+.trocar-trilha { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 40px; margin: -11px -6px -9px 0; padding: 7px 8px; border-radius: 9px; color: var(--verde); font-weight: 700; font-size: inherit; white-space: nowrap; }
 .trocar-trilha:hover { background: var(--cartao-2); }
