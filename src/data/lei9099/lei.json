@@ -1,5 +1,156 @@
 [
  {
+  "artigo": 3,
+  "dispositivos": [
+   "Art. 3º O Juizado Especial Cível tem competência para conciliação, processo e julgamento das causas cíveis de menor complexidade, assim consideradas:",
+   "I – as causas cujo valor não exceda a quarenta vezes o salário mínimo;",
+   "II – as enumeradas no art. 275, inciso II, do Código de Processo Civil;",
+   "III – a ação de despejo para uso próprio;",
+   "IV – as ações possessórias sobre bens imóveis de valor não excedente ao fixado no inciso I deste artigo.",
+   "§ 1º Compete ao Juizado Especial promover a execução:",
+   "I – dos seus julgados;",
+   "II – dos títulos executivos extrajudiciais, no valor de até quarenta vezes o salário mínimo, observado o disposto no § 1º do art. 8º desta Lei.",
+   "§ 2º Ficam excluídas da competência do Juizado Especial as causas de natureza alimentar, falimentar, fiscal e de interesse da Fazenda Pública, e também as relativas a acidentes de trabalho, a resíduos e ao estado e capacidade das pessoas, ainda que de cunho patrimonial.",
+   "§ 3º A opção pelo procedimento previsto nesta Lei importará em renúncia ao crédito excedente ao limite estabelecido neste artigo, excetuada a hipótese de conciliação."
+  ]
+ },
+ {
+  "artigo": 4,
+  "dispositivos": [
+   "Art. 4º É competente, para as causas previstas nesta Lei, o Juizado do foro:",
+   "I – do domicílio do réu ou, a critério do autor, do local onde aquele exerça atividades profissionais ou econômicas ou mantenha estabelecimento, filial, agência, sucursal ou escritório;",
+   "II – do lugar onde a obrigação deva ser satisfeita;",
+   "III – do domicílio do autor ou do local do ato ou fato, nas ações para reparação de dano de qualquer natureza.",
+   "Parágrafo único. Em qualquer hipótese, poderá a ação ser proposta no foro previsto no inciso I deste artigo."
+  ]
+ },
+ {
+  "artigo": 5,
+  "dispositivos": [
+   "Art. 5º O Juiz dirigirá o processo com liberdade para determinar as provas a serem produzidas, para apreciá-las e para dar especial valor às regras de experiência comum ou técnica."
+  ]
+ },
+ {
+  "artigo": 6,
+  "dispositivos": [
+   "Art. 6º O Juiz adotará em cada caso a decisão que reputar mais justa e equânime, atendendo aos fins sociais da lei e às exigências do bem comum."
+  ]
+ },
+ {
+  "artigo": 7,
+  "dispositivos": [
+   "Art. 7º Os conciliadores e Juízes leigos são auxiliares da Justiça, recrutados, os primeiros, preferentemente, entre os bacharéis em Direito, e os segundos, entre advogados com mais de cinco anos de experiência.",
+   "Parágrafo único. Os Juízes leigos ficarão impedidos de exercer a advocacia perante os Juizados Especiais, enquanto no desempenho de suas funções."
+  ]
+ },
+ {
+  "artigo": 8,
+  "dispositivos": [
+   "Art. 8º Não poderão ser partes, no processo instituído por esta Lei, o incapaz, o preso, as pessoas jurídicas de direito público, as empresas públicas da União, a massa falida e o insolvente civil.",
+   "§ 1º Somente serão admitidas a propor ação perante o Juizado Especial:",
+   "I – as pessoas físicas capazes, excluídos os cessionários de direito de pessoas jurídicas;",
+   "II – as pessoas enquadradas como microempreendedores individuais, microempresas e empresas de pequeno porte na forma da Lei Complementar nº 123, de 14 de dezembro de 2006;",
+   "III – as pessoas jurídicas qualificadas como Organização da Sociedade Civil de Interesse Público, nos termos da Lei nº 9.790, de 23 de março de 1999;",
+   "IV – as sociedades de crédito ao microempreendedor, nos termos do art. 1º da Lei nº 10.194, de 14 de fevereiro de 2001.",
+   "§ 2º O maior de dezoito anos poderá ser autor, independentemente de assistência, inclusive para fins de conciliação."
+  ]
+ },
+ {
+  "artigo": 9,
+  "dispositivos": [
+   "Art. 9º Nas causas de valor até vinte salários mínimos, as partes comparecerão pessoalmente, podendo ser assistidas por advogado; nas de valor superior, a assistência é obrigatória.",
+   "§ 1º Sendo facultativa a assistência, se uma das partes comparecer assistida por advogado, ou se o réu for pessoa jurídica ou firma individual, terá a outra parte, se quiser, assistência judiciária prestada por órgão instituído junto ao Juizado Especial, na forma da lei local.",
+   "§ 2º O Juiz alertará as partes da conveniência do patrocínio por advogado, quando a causa o recomendar.",
+   "§ 3º O mandato ao advogado poderá ser verbal, salvo quanto aos poderes especiais.",
+   "§ 4º O réu, sendo pessoa jurídica ou titular de firma individual, poderá ser representado por preposto credenciado, munido de carta de preposição com poderes para transigir, sem haver necessidade de vínculo empregatício."
+  ]
+ },
+ {
+  "artigo": 10,
+  "dispositivos": [
+   "Art. 10. Não se admitirá, no processo, qualquer forma de intervenção de terceiro nem de assistência. Admitir-se-á o litisconsórcio."
+  ]
+ },
+ {
+  "artigo": 11,
+  "dispositivos": [
+   "Art. 11. O Ministério Público intervirá nos casos previstos em lei."
+  ]
+ },
+ {
+  "artigo": 12,
+  "dispositivos": [
+   "Art. 12. Os atos processuais serão públicos e poderão realizar-se em horário noturno, conforme dispuserem as normas de organização judiciária."
+  ]
+ },
+ {
+  "artigo": 12.1,
+  "dispositivos": [
+   "Art. 12-A. Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, para a prática de qualquer ato processual, inclusive para a interposição de recursos, computar-se-ão somente os dias úteis."
+  ]
+ },
+ {
+  "artigo": 13,
+  "dispositivos": [
+   "Art. 13. Os atos processuais serão válidos sempre que preencherem as finalidades para as quais forem realizados, atendidos os critérios indicados no art. 2º desta Lei.",
+   "§ 1º Não se pronunciará qualquer nulidade sem que tenha havido prejuízo.",
+   "§ 2º A prática de atos processuais em outras comarcas poderá ser solicitada por qualquer meio idôneo de comunicação.",
+   "§ 3º Apenas os atos considerados essenciais serão registrados resumidamente, em notas manuscritas, datilografadas, taquigrafadas ou estenotipadas. Os demais atos poderão ser gravados em fita magnética ou equivalente, que será inutilizada após o trânsito em julgado da decisão.",
+   "§ 4º As normas locais disporão sobre a conservação das peças do processo e demais documentos que o instruem."
+  ]
+ },
+ {
+  "artigo": 14,
+  "dispositivos": [
+   "Art. 14. O processo instaurar-se-á com a apresentação do pedido, escrito ou oral, à Secretaria do Juizado.",
+   "§ 1º Do pedido constarão, de forma simples e em linguagem acessível:",
+   "I – o nome, a qualificação e o endereço das partes;",
+   "II – os fatos e os fundamentos, de forma sucinta;",
+   "III – o objeto e seu valor.",
+   "§ 2º É lícito formular pedido genérico quando não for possível determinar, desde logo, a extensão da obrigação.",
+   "§ 3º O pedido oral será reduzido a escrito pela Secretaria do Juizado, podendo ser utilizado o sistema de fichas ou formulários impressos."
+  ]
+ },
+ {
+  "artigo": 15,
+  "dispositivos": [
+   "Art. 15. Os pedidos mencionados no art. 3º desta Lei poderão ser alternativos ou cumulados; nesta última hipótese, desde que conexos e a soma não ultrapasse o limite fixado naquele dispositivo."
+  ]
+ },
+ {
+  "artigo": 16,
+  "dispositivos": [
+   "Art. 16. Registrado o pedido, independentemente de distribuição e autuação, a Secretaria do Juizado designará a sessão de conciliação, a realizar-se no prazo de quinze dias."
+  ]
+ },
+ {
+  "artigo": 17,
+  "dispositivos": [
+   "Art. 17. Comparecendo inicialmente ambas as partes, instaurar-se-á, desde logo, a sessão de conciliação, dispensados o registro prévio de pedido e a citação.",
+   "Parágrafo único. Havendo pedidos contrapostos, poderá ser dispensada a contestação formal e ambos serão apreciados na mesma sentença."
+  ]
+ },
+ {
+  "artigo": 18,
+  "dispositivos": [
+   "Art. 18. A citação far-se-á:",
+   "I – por correspondência, com aviso de recebimento em mão própria;",
+   "II – tratando-se de pessoa jurídica ou firma individual, mediante entrega ao encarregado da recepção, que será obrigatoriamente identificado;",
+   "III – sendo necessário, por oficial de justiça, independentemente de mandado ou carta precatória.",
+   "§ 1º A citação conterá cópia do pedido inicial, dia e hora para comparecimento do citando e advertência de que, não comparecendo este, considerar-se-ão verdadeiras as alegações iniciais, e será proferido julgamento, de plano.",
+   "§ 2º Não se fará citação por edital.",
+   "§ 3º O comparecimento espontâneo suprirá a falta ou nulidade da citação."
+  ]
+ },
+ {
+  "artigo": 19,
+  "dispositivos": [
+   "Art. 19. As intimações serão feitas na forma prevista para citação, ou por qualquer outro meio idôneo de comunicação.",
+   "§ 1º Dos atos praticados na audiência, considerar-se-ão desde logo cientes as partes.",
+   "§ 2º As partes comunicarão ao juízo as mudanças de endereço ocorridas no curso do processo, reputando-se eficazes as intimações enviadas ao local anteriormente indicado, na ausência da comunicação."
+  ]
+ },
+ {
   "artigo": 60,
   "dispositivos": [
    "Art. 60. O Juizado Especial Criminal, provido por juízes togados ou togados e leigos, tem competência para a conciliação, o julgamento e a execução das infrações penais de menor potencial ofensivo, respeitadas as regras de conexão e continência.",
@@ -183,31 +334,6 @@
   ]
  },
  {
-  "artigo": 84,
-  "dispositivos": [
-   "Art. 84. Aplicada exclusivamente pena de multa, seu cumprimento far-se-á mediante pagamento na Secretaria do Juizado.",
-   "Parágrafo único. Efetuado o pagamento, o Juiz declarará extinta a punibilidade, determinando que a condenação não fique constando dos registros criminais, exceto para fins de requisição judicial."
-  ]
- },
- {
-  "artigo": 85,
-  "dispositivos": [
-   "Art. 85. Não efetuado o pagamento de multa, será feita a conversão em pena privativa da liberdade, ou restritiva de direitos, nos termos previstos em lei."
-  ]
- },
- {
-  "artigo": 86,
-  "dispositivos": [
-   "Art. 86. A execução das penas privativas de liberdade e restritivas de direitos, ou de multa cumulada com estas, será processada perante o órgão competente, nos termos da lei."
-  ]
- },
- {
-  "artigo": 87,
-  "dispositivos": [
-   "Art. 87. Nos casos de homologação do acordo civil e aplicação de pena restritiva de direitos ou multa (arts. 74 e 76, § 4º), as despesas processuais serão reduzidas, conforme dispuser lei estadual."
-  ]
- },
- {
   "artigo": 88,
   "dispositivos": [
    "Art. 88. Além das hipóteses do Código Penal e da legislação especial, dependerá de representação a ação penal relativa aos crimes de lesões corporais leves e lesões culposas."
@@ -228,30 +354,6 @@
    "§ 5º Expirado o prazo sem revogação, o Juiz declarará extinta a punibilidade.",
    "§ 6º Não correrá a prescrição durante o prazo de suspensão do processo.",
    "§ 7º Se o acusado não aceitar a proposta prevista neste artigo, o processo prosseguirá em seus ulteriores termos."
-  ]
- },
- {
-  "artigo": 90,
-  "dispositivos": [
-   "Art. 90. As disposições desta Lei não se aplicam aos processos penais cuja instrução já estiver iniciada."
-  ]
- },
- {
-  "artigo": 90.1,
-  "dispositivos": [
-   "Art. 90-A. As disposições desta Lei não se aplicam no âmbito da Justiça Militar."
-  ]
- },
- {
-  "artigo": 91,
-  "dispositivos": [
-   "Art. 91. Nos casos em que esta Lei passa a exigir representação para a propositura da ação penal pública, o ofendido ou seu representante legal será intimado para oferecê-la no prazo de trinta dias, sob pena de decadência."
-  ]
- },
- {
-  "artigo": 92,
-  "dispositivos": [
-   "Art. 92. Aplicam-se subsidiariamente as disposições dos Códigos Penal e de Processo Penal, no que não forem incompatíveis com esta Lei."
   ]
  }
 ]
