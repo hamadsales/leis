@@ -26,7 +26,7 @@ function baixarCopia() {
   const p = perfilAtual()
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: 'application/json' }))
-  a.download = `trilha-12153-${diaLocal(Date.now())}.json`
+  a.download = `leis-${diaLocal(Date.now())}.json`
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
 }
