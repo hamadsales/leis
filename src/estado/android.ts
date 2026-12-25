@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { naMoldura } from '../moldura'
 
 const guardar = (onde: () => Storage, chave: string) => { try { onde().setItem(chave, '1') } catch { /* sem gravação, vale até fechar */ } }
 const tem = (onde: () => Storage, chave: string) => { try { return onde().getItem(chave) === '1' } catch { return false } }
@@ -9,7 +10,8 @@ const DISPENSADO = 'trilha-12153:apk-dispensado'
 /** O navegador informa o app de origem só na primeira página aberta; por isso a resposta fica guardada na sessão. */
 if (document.referrer.startsWith('android-app://io.github.hamadsales.leis')) guardar(() => sessionStorage, DENTRO)
 export const noApk = tem(() => sessionStorage, DENTRO)
-export const ehAndroid = /Android/i.test(navigator.userAgent)
+/** Em "Site para computador", o Chrome do Android se apresenta como Linux. */
+export const ehAndroid = /Android/i.test(navigator.userAgent) || (naMoldura && /Linux/i.test(navigator.userAgent))
 
 let dispensado = tem(() => localStorage, DISPENSADO)
 const ouvintes = new Set<() => void>()
