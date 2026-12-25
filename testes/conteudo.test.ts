@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { APK } from '../src/data/apk'
 import { lerArtigo, ordinal } from '../src/data/artigos'
 import { FASES, intervaloDeArtigos, numeroDaFase, numeroDoModulo, TRILHAS, trilhaPorId } from '../src/data/trilhas'
 import { conferirEstrutura, conferirLacunas, conferirProgressao, conferirQuestoes } from '../src/data/validacao'
@@ -39,5 +40,13 @@ describe('trilhas juntas', () => {
     expect([ordinal(7), ordinal(13), ordinal(90.1)]).toEqual(['7º', '13', '90-A'])
     expect([lerArtigo('90-A'), lerArtigo('13')]).toEqual([90.1, 13])
     expect([119, 120].map(intervaloDeArtigos)).toEqual(['Art.\u00a088\u00a0e\u00a089', 'Arts. 3º a 19, 60 a 83, 88 e 89'])
+  })
+})
+
+describe('APK', () => {
+  it('é o mesmo que a página de download anuncia', () => {
+    const gradle = readFileSync('android/app/build.gradle', 'utf8')
+    expect(statSync(`public/${APK.arquivo}`).size).toBe(APK.bytes)
+    expect(gradle).toContain(`versionName '${APK.versao}'`)
   })
 })
