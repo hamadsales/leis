@@ -23,7 +23,7 @@ const objeto = (v: unknown): v is Record<string, unknown> => typeof v === 'objec
 export function lerPerfil(v: unknown, agora: number): EstadoPerfil | null {
   if (!objeto(v) || v.versao !== 1 || typeof v.id !== 'string' || typeof v.nome !== 'string' || typeof v.xp !== 'number') return null
   const base = novoPerfil(v.id, v.nome, 'coruja', agora)
-  const campos: (keyof EstadoPerfil)[] = ['fases', 'respostas', 'revisao', 'palavras', 'conquistas', 'baus', 'sessoes', 'config', 'vidas']
+  const campos: (keyof EstadoPerfil)[] = ['fases', 'respostas', 'revisao', 'palavras', 'conquistas', 'baus', 'sessoes', 'config', 'vidas', 'marcas', 'porAparelho']
   if (campos.some((c) => v[c] !== undefined && !objeto(v[c]))) return null
   if (v.diasDeEstudo !== undefined && !Array.isArray(v.diasDeEstudo)) return null
   const p = { ...base, ...v } as EstadoPerfil
