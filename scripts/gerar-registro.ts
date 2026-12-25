@@ -2,10 +2,10 @@
 import { writeFileSync } from 'node:fs'
 import { COMENTARIOS } from '../src/data/comentarios.ts'
 import { CORRECOES } from '../src/data/correcoes.ts'
-import { FASES } from '../src/data/fases.ts'
+import { FASES_12153 } from '../src/data/fases.ts'
 import { NOTAS_ARTIGO } from '../src/data/mensagens.ts'
 
-const artigo = (fase: number) => FASES.find((f) => f.id === fase)!.artigo
+const artigo = (fase: number) => FASES_12153.find((f) => f.id === fase)!.artigo
 const celula = (t: string) => t.replace(/\|/g, '\\|').replace(/\[(.+?)\]/g, '**[$1]**')
 const lista = (base: string) => Object.entries(COMENTARIOS).filter(([, c]) => c.base === base).map(([n]) => n).join(', ')
 

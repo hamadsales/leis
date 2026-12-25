@@ -1,14 +1,14 @@
-import lei from '../data/lei.json'
-import { NOTAS_ARTIGO } from '../data/mensagens'
+import type { Trilha } from '../data/trilhas'
 
-export function TextoArtigo({ artigo }: { artigo: number }) {
+export function TextoArtigo({ trilha, artigo }: { trilha: Trilha; artigo: number }) {
+  const nota = trilha.notas[artigo]
   return (
     <div className="artigo-lei">
-      {lei[artigo - 1].dispositivos.map((d, i) => {
-        const m = /^(Art\. \d+[º.]|§ \d+º|Parágrafo único\.|[IVX]+ –)\s?/.exec(d)
+      {trilha.texto.find((a) => a.artigo === artigo)!.dispositivos.map((d, i) => {
+        const m = /^(Art\. \d+(?:º|-[A-Z]\.|\.)|§ \d+º(?:-[A-Z]\.)?|Parágrafo único\.|[IVX]+ –)\s?/.exec(d)
         return <p key={i} className={/^[IVX]+ –/.test(d) ? 'inciso' : ''}>{m && <b>{m[0]}</b>}{d.slice(m?.[0].length ?? 0)}</p>
       })}
-      {NOTAS_ARTIGO[artigo] && <p className="nota-artigo"><b>Nota do app:</b> {NOTAS_ARTIGO[artigo]}</p>}
+      {nota && <p className="nota-artigo"><b>Nota do app:</b> {nota}</p>}
     </div>
   )
 }

@@ -1,6 +1,13 @@
-# Trilha Lei nº 12.153/2009
+# Trilha dos Juizados
 
-Aplicativo de estudos gamificado sobre os Juizados Especiais da Fazenda Pública: 8 módulos, 33 fases, 145 exercícios de lacunas e 68 questões.
+Aplicativo de estudos gamificado, com duas trilhas:
+
+| Trilha | Módulos | Fases | Lacunas | Questões |
+|---|---|---|---|---|
+| Lei nº 12.153/2009, Juizados Especiais da Fazenda Pública | 8 | 33 | 145 | 68 |
+| Lei nº 9.099/1995, Juizados Especiais Criminais (arts. 60 a 92) | 9 | 42 | 135 | 71 |
+
+O progresso de cada trilha é separado. XP, corações, dias seguidos e revisão valem para as duas.
 
 ## Rodar
 
@@ -45,21 +52,30 @@ Em **Perfil → Ajustes → Salvar no GitHub**, crie um token do GitHub (o botã
 | O quê | Onde |
 |---|---|
 | Corações, XP, percentual mínimo, intervalos de revisão | `src/dominio/config.ts` |
-| Módulos e fases | `src/data/modulos.ts`, `src/data/fases.ts` |
-| Texto da lei | `src/data/lei.json` |
-| Lacunas (`[[resposta]]` marca a palavra oculta) | `src/data/lacunas/` |
-| Questões, gabarito e explicações | `src/data/questoes.json`, `gabarito.json`, `comentarios.ts` |
+| Lista de trilhas | `src/data/trilhas.ts` |
+| Conteúdo da Lei nº 12.153/2009 | `src/data/`: `modulos.ts`, `fases.ts`, `lei.json`, `lacunas/`, `questoes.json`, `gabarito.json`, `comentarios.ts`, `mensagens.ts` |
+| Conteúdo da Lei nº 9.099/1995 | `src/data/lei9099/`, com os mesmos arquivos |
+| Lacunas | `[[resposta]]` marca a palavra oculta |
 | Regras do jogo, sem interface | `src/dominio/` |
 | Gravação no aparelho | `src/estado/` |
 | Sincronização | `src/estado/sincronizacao.ts`, `src/estado/gist.ts`; junção em `src/dominio/mesclar.ts` |
 | Telas e componentes | `src/paginas/`, `src/componentes/`, `src/estilos/` |
 
 Rode `npm test` depois de mexer no conteúdo: ele acusa questão repetida ou faltando, lacuna diferente da lei e resposta exposta.
-Para atualizar o registro de correções: `node scripts/gerar-registro.ts`.
+Para atualizar os registros: `node scripts/gerar-registro.ts` e `npx vite-node scripts/gerar-registro-9099.ts`.
+
+### Criar outra trilha
+
+1. `python3 scripts/extrair-questoes.py <caderno.pdf> <pasta>` gera `questoes.json` e `gabarito.json`.
+2. `python3 scripts/extrair-lei-planalto.py` gera o `lei.json` a partir das páginas do Planalto e da Câmara.
+3. Escreva módulos, fases, lacunas, dicas e explicações em uma pasta nova, como `src/data/lei9099/`, com ids na próxima faixa (201 em diante) e prefixo próprio.
+4. Some a trilha em `src/data/trilhas.ts`, os totais em `src/data/validacao.ts` e as conquistas em `src/dominio/conquistas.ts`.
+
+Os ids ficam gravados no progresso de quem estuda. Não mude nem reaproveite os que já foram publicados.
 
 ## Limites
 
 - Não há servidor próprio. O progresso só vai para o GitHub depois que a pessoa conecta a conta; antes disso, fica só no navegador. Cada aparelho sincroniza um perfil.
 - A foto, os sons e as animações são de cada aparelho.
 - O ranking compara só os perfis do mesmo aparelho. Um servidor entraria pela interface `FonteRanking`, em `src/estado/ranking.ts`.
-- As fontes e correções jurídicas estão em [docs/REGISTRO_JURIDICO.md](docs/REGISTRO_JURIDICO.md).
+- As fontes e correções jurídicas estão em [docs/REGISTRO_JURIDICO.md](docs/REGISTRO_JURIDICO.md) e [docs/REGISTRO_JURIDICO_9099.md](docs/REGISTRO_JURIDICO_9099.md).

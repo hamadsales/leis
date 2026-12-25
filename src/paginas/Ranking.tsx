@@ -16,7 +16,7 @@ export function Ranking() {
           <li key={l.id} className={`linha ${l.voce ? 'voce' : ''}`} aria-current={l.voce || undefined}>
             <b className={`posicao posicao-${i + 1}`}>{i + 1}</b>
             <Avatar valor={l.avatar} />
-            <span className="linha-corpo"><b>{l.nome}{l.voce && <em> você</em>}</b><small className="linha-dados"><span><Icone nome="chama" tamanho={14} /> {l.chamas} {l.chamas === 1 ? 'dia' : 'dias'}</span><span>{l.progresso}% da trilha</span></small></span>
+            <span className="linha-corpo"><b>{l.nome}{l.voce && <em> você</em>}</b><small className="linha-dados"><span><Icone nome="chama" tamanho={14} /> {l.chamas} {l.chamas === 1 ? 'dia' : 'dias'}</span><span>{l.progresso}% das trilhas</span></small></span>
             <strong className="linha-xp">{numero(l.xp)} XP</strong>
           </li>
         ))}

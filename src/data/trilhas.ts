@@ -1,0 +1,96 @@
+import { ordinal } from './artigos'
+import { COMENTARIOS } from './comentarios'
+import { FASES_12153 } from './fases'
+import gabarito12153 from './gabarito.json'
+import { LACUNAS_12153 } from './lacunas'
+import { COMENTARIOS_9099 } from './lei9099/comentarios'
+import { ANULADAS_9099, FASES_9099 } from './lei9099/fases'
+import gabarito9099 from './lei9099/gabarito.json'
+import { ARTIGOS_60_A_76 } from './lei9099/lacunas60a76'
+import { ARTIGOS_77_A_92 } from './lei9099/lacunas77a92'
+import lei9099 from './lei9099/lei.json'
+import { DICAS_9099, NOTAS_9099 } from './lei9099/mensagens'
+import { MODULOS_9099 } from './lei9099/modulos'
+import questoes9099 from './lei9099/questoes.json'
+import lei12153 from './lei.json'
+import { DICAS, NOTAS_ARTIGO } from './mensagens'
+import { MODULOS_12153 } from './modulos'
+import questoes12153 from './questoes.json'
+import type { Comentario, ExercicioLacuna, Fase, LetraAlternativa, Modulo, Questao } from './tipos'
+
+export interface Trilha {
+  id: string
+  /** Primeiro id da faixa de fases e módulos: 0 → 1 a 99, 100 → 101 a 199. */
+  base: number
+  lei: string
+  leiCurta: string
+  nome: string
+  /** O que da lei entra na trilha, quando não é a lei inteira. */
+  recorte?: string
+  modulos: Modulo[]
+  fases: Fase[]
+  lacunas: ExercicioLacuna[]
+  texto: { artigo: number; dispositivos: string[] }[]
+  fonte: { url: string; nota: string }
+  questoes: Questao[]
+  gabarito: Record<string, LetraAlternativa>
+  /** Questões anuladas pela banca: ficam no Registro, fora das fases. */
+  anuladas: number[]
+  comentarios: Record<number, Comentario>
+  dicas: Record<number, string[]>
+  notas: Record<number, string>
+  /** Prefixo dos ids das questões. Os ids estão gravados no progresso: não mude. */
+  prefixo: string
+}
+
+/**
+ * Para criar outra trilha: some uma entrada aqui, com base e prefixo próprios.
+ * Os ids da primeira não têm prefixo porque já existiam no progresso salvo.
+ */
+export const TRILHAS: Trilha[] = [
+  {
+    id: '12153', base: 0, prefixo: '', lei: 'Lei nº 12.153/2009', leiCurta: 'Lei 12.153', nome: 'Juizados Especiais da Fazenda Pública',
+    modulos: MODULOS_12153, fases: FASES_12153, lacunas: LACUNAS_12153, texto: lei12153,
+    fonte: { url: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12153.htm', nota: 'A página não registra alterações desde a publicação, só dois vetos.' },
+    questoes: questoes12153 as Questao[], gabarito: gabarito12153 as Record<string, LetraAlternativa>, anuladas: [],
+    comentarios: COMENTARIOS, dicas: DICAS, notas: NOTAS_ARTIGO,
+  },
+  {
+    id: '9099', base: 100, prefixo: '9099-', lei: 'Lei nº 9.099/1995', leiCurta: 'Lei 9.099', nome: 'Juizados Especiais Criminais', recorte: 'Parte criminal: arts. 60 a 92',
+    modulos: MODULOS_9099, fases: FASES_9099, lacunas: [...ARTIGOS_60_A_76, ...ARTIGOS_77_A_92], texto: lei9099,
+    fonte: { url: 'https://www.planalto.gov.br/ccivil_03/leis/l9099.htm', nota: 'É o texto em vigor, já com as alterações até essa data. As mudanças importantes estão nas notas de cada artigo.' },
+    questoes: questoes9099 as Questao[], gabarito: gabarito9099 as Record<string, LetraAlternativa>, anuladas: ANULADAS_9099,
+    comentarios: COMENTARIOS_9099, dicas: DICAS_9099, notas: NOTAS_9099,
+  },
+]
+
+export const FASES: Fase[] = TRILHAS.flatMap((t) => t.fases)
+
+export const trilhaPorId = (id: string | null | undefined): Trilha | undefined => TRILHAS.find((t) => t.id === id)
+/** Trilha dona de uma fase ou de um módulo, pela faixa do id. */
+export function trilhaDe(id: number): Trilha {
+  const t = TRILHAS.find((x) => x.base === Math.floor(id / 100) * 100)
+  if (!t) throw new Error(`Nenhuma trilha tem o id ${id}`)
+  return t
+}
+/** Número mostrado na tela: a fase 101 é a fase 1 da trilha dela. */
+export const numeroDe = (id: number) => id % 100
+
+export const faseDe = (id: number): Fase => {
+  const f = FASES.find((x) => x.id === id)
+  if (!f) throw new Error(`Fase ${id} inexistente`)
+  return f
+}
+export const moduloDe = (id: number): Modulo => trilhaDe(id).modulos.find((m) => m.id === id)!
+
+export const nomeDaFase = (f: Fase) => (f.tipo === 'artigo' ? `Art. ${ordinal(f.artigo)} — ${f.titulo}` : `Questões — ${f.titulo}`)
+
+/** Intervalo de artigos do módulo, calculado a partir das fases cadastradas. */
+export function intervaloDeArtigos(modulo: number): string {
+  const { fases } = trilhaDe(modulo)
+  const doModulo = fases.flatMap((f) => (f.modulo === modulo && f.tipo === 'artigo' ? [f.artigo] : []))
+  const arts = doModulo.length ? doModulo : fases.flatMap((f) => (f.tipo === 'artigo' ? [f.artigo] : []))
+  const [a, b] = [Math.min(...arts), Math.max(...arts)]
+  if (a === b) return `Art.\u00a0${ordinal(a)}`
+  return arts.length === 2 ? `Art.\u00a0${ordinal(a)}\u00a0e\u00a0${ordinal(b)}` : `Art.\u00a0${ordinal(a)}\u00a0a\u00a0${ordinal(b)}`
+}

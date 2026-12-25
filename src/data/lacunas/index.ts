@@ -3,7 +3,7 @@ import { ARTIGOS_01_A_08 } from './artigos01a08'
 import { ARTIGOS_09_A_17 } from './artigos09a17'
 import { ARTIGOS_18_A_28 } from './artigos18a28'
 
-export const LACUNAS: ExercicioLacuna[] = [...ARTIGOS_01_A_08, ...ARTIGOS_09_A_17, ...ARTIGOS_18_A_28]
+export const LACUNAS_12153: ExercicioLacuna[] = [...ARTIGOS_01_A_08, ...ARTIGOS_09_A_17, ...ARTIGOS_18_A_28]
 
 const MARCA = /\[\[(.+?)\]\]/g
 

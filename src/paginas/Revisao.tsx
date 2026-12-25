@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { faseDe, nomeDaFase, ordinal } from '../data/fases'
+import { ordinal } from '../data/artigos'
+import { faseDe, nomeDaFase, numeroDe, trilhaDe, type Trilha } from '../data/trilhas'
 import { REGRAS } from '../dominio/config'
 import { DIA } from '../dominio/datas'
 import { itemDe } from '../dominio/itens'
@@ -36,7 +37,7 @@ export function Revisao() {
   const todos = cartoes(e)
   const questoes = todos.filter((c) => itemDe(c.id).tipo === 'questao')
   const treinarFase = (id: number) => { agir((x, t) => iniciarFase(x, id, t, false)); irPara(`/atividade/${chaveDaFase(id)}`) }
-  const doArtigo = (a: number) => todos.filter((c) => itemDe(c.id).artigos[0] === a).slice(0, REGRAS.tamanhoRevisao).map((c) => c.id)
+  const doArtigo = (t: Trilha, a: number) => todos.filter((c) => { const i = itemDe(c.id); return i.trilha === t && i.artigos[0] === a }).slice(0, REGRAS.tamanhoRevisao).map((c) => c.id)
   return (
     <div className="pagina">
       <h1>Revisão</h1>
@@ -53,11 +54,11 @@ export function Revisao() {
 
       <Lista titulo="Artigos com mais dificuldade" itens={dificuldades(e)} vazio="Os artigos em que você errar aparecem aqui.">
         {(d) => {
-          const ids = doArtigo(d.artigo)
+          const ids = doArtigo(d.trilha, d.artigo)
           return (
-            <li key={d.artigo} className="linha">
-              <span className="linha-corpo"><b>Art. {ordinal(d.artigo)}</b><small>{Math.round(d.taxa * 100)}% de erro · {d.erros} em {d.tentativas} respostas</small></span>
-              {ids.length > 0 && <button className="botao-mini" onClick={() => abrirRevisao(ids, `Art. ${ordinal(d.artigo)}`)}>Revisar</button>}
+            <li key={`${d.trilha.id}/${d.artigo}`} className="linha">
+              <span className="linha-corpo"><b>Art. {ordinal(d.artigo)} <em className="da-lei">{d.trilha.leiCurta}</em></b><small>{Math.round(d.taxa * 100)}% de erro · {d.erros} em {d.tentativas} respostas</small></span>
+              {ids.length > 0 && <button className="botao-mini" onClick={() => abrirRevisao(ids, `Art. ${ordinal(d.artigo)} · ${d.trilha.leiCurta}`)}>Revisar</button>}
             </li>
           )
         }}
@@ -65,7 +66,7 @@ export function Revisao() {
       <Lista titulo="Palavras que você errou" itens={palavrasPendentes(e)} vazio="As palavras trocadas nas lacunas aparecem aqui até você acertá-las duas vezes seguidas.">
         {(p) => (
           <li key={`${p.item}-${p.lacuna}`} className="linha">
-            <span className="linha-corpo"><small>Art. {ordinal(p.artigo)} · {p.erros} {p.erros === 1 ? 'erro' : 'erros'}</small><span><s>{Object.entries(p.marcadas).sort((a, b) => b[1] - a[1])[0][0]}</s> → <b className="verde">{p.correta}</b></span></span>
+            <span className="linha-corpo"><small>Art. {ordinal(p.artigo)} · {itemDe(p.item).trilha.leiCurta} · {p.erros} {p.erros === 1 ? 'erro' : 'erros'}</small><span><s>{Object.entries(p.marcadas).sort((a, b) => b[1] - a[1])[0][0]}</s> → <b className="verde">{p.correta}</b></span></span>
             <button className="botao-mini" onClick={() => abrirRevisao([p.item], `Art. ${ordinal(p.artigo)}`)}>Praticar</button>
           </li>
         )}
@@ -76,7 +77,7 @@ export function Revisao() {
           if (i.tipo !== 'questao') return null
           return (
             <li key={c.id} className="linha">
-              <span className="linha-corpo"><b>Questão {String(i.questao.numero).padStart(2, '0')}</b><small className="uma-linha">{i.questao.enunciado.at(-1)}</small><small>{c.erros} {c.erros === 1 ? 'erro' : 'erros'} · {quando(c, agora)}</small></span>
+              <span className="linha-corpo"><b>Questão {String(i.questao.numero).padStart(2, '0')} <em className="da-lei">{i.trilha.leiCurta}</em></b><small className="uma-linha">{i.questao.enunciado.at(-1)}</small><small>{c.erros} {c.erros === 1 ? 'erro' : 'erros'} · {quando(c, agora)}</small></span>
               <button className="botao-mini" onClick={() => abrirRevisao([c.id], `Questão ${i.questao.numero}`)}>Refazer</button>
             </li>
           )
@@ -85,7 +86,7 @@ export function Revisao() {
       <Lista titulo="Fases que pedem revisão" itens={fasesParaRever(e, agora)} vazio="Fases com erros vencidos ou sem prática há duas semanas aparecem aqui.">
         {(f) => (
           <li key={f.fase} className="linha">
-            <span className="linha-corpo"><b>Fase {f.fase}</b><small>{nomeDaFase(faseDe(f.fase))}</small><small>{f.pendentes ? `${f.pendentes} ${f.pendentes === 1 ? 'item vencido' : 'itens vencidos'}` : `${f.diasSemPraticar} dias sem praticar`}</small></span>
+            <span className="linha-corpo"><b>Fase {numeroDe(f.fase)} <em className="da-lei">{trilhaDe(f.fase).leiCurta}</em></b><small>{nomeDaFase(faseDe(f.fase))}</small><small>{f.pendentes ? `${f.pendentes} ${f.pendentes === 1 ? 'item vencido' : 'itens vencidos'}` : `${f.diasSemPraticar} dias sem praticar`}</small></span>
             <button className="botao-mini" onClick={() => treinarFase(f.fase)}>{e.fases[f.fase]?.concluidaEm ? 'Refazer' : 'Abrir'}</button>
           </li>
         )}

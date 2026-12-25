@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react'
-import { COMENTARIOS } from '../data/comentarios'
-import { ordinal } from '../data/fases'
+import { ordinal } from '../data/artigos'
 import type { Questao } from '../data/tipos'
+import type { Trilha } from '../data/trilhas'
 import type { Correcao, Marcacao } from '../dominio/estado'
-import { GABARITO } from '../dominio/itens'
 import { Icone } from './Icone'
 import { TextoArtigo } from './TextoArtigo'
 
@@ -18,13 +17,13 @@ function realcar(texto: string, destaques: Questao['destaques'], estilo: 'b' | '
 
 const BASES = {
   lei: null,
-  integracao: 'Exige outra norma ou interpretação: não está literal na Lei nº 12.153/2009.',
-  jurisprudencia: 'Depende de jurisprudência: não está na Lei nº 12.153/2009.',
+  integracao: 'Exige outra norma ou interpretação: não está literal na',
+  jurisprudencia: 'Depende de jurisprudência: não está na',
 }
 
-export function ExercicioQuestao({ questao, marcacao, correcao, aoMarcar }: { questao: Questao; marcacao: Marcacao; correcao: Correcao | null; aoMarcar: (m: Marcacao) => void }) {
-  const certa = correcao ? GABARITO[questao.numero] : null
-  const c = COMENTARIOS[questao.numero]
+export function ExercicioQuestao({ trilha, questao, marcacao, correcao, aoMarcar }: { trilha: Trilha; questao: Questao; marcacao: Marcacao; correcao: Correcao | null; aoMarcar: (m: Marcacao) => void }) {
+  const certa = correcao ? trilha.gabarito[questao.numero] : null
+  const c = trilha.comentarios[questao.numero]
   return (
     <>
       <article className="cartao cartao-questao">
@@ -47,10 +46,10 @@ export function ExercicioQuestao({ questao, marcacao, correcao, aoMarcar }: { qu
       {correcao && (
         <section className="cartao explicacao">
           <h3>Por que é a letra {certa}</h3>
-          {BASES[c.base] && <p className="selo-base"><Icone nome="aviso" tamanho={18} /> <span>{BASES[c.base]}</span></p>}
+          {BASES[c.base] && <p className="selo-base"><Icone nome="aviso" tamanho={18} /> <span>{BASES[c.base]} {trilha.lei}.</span></p>}
           <p>{c.texto}</p>
           {c.observacao && <p className="apagado">{c.observacao}</p>}
-          {c.artigos.map((a) => <details key={a}><summary>Texto do art. {ordinal(a)}</summary><TextoArtigo artigo={a} /></details>)}
+          {c.artigos.map((a) => <details key={a}><summary>Texto do art. {ordinal(a)}</summary><TextoArtigo trilha={trilha} artigo={a} /></details>)}
           <p className="nota-fonte">Gabarito do caderno TEC Concursos. A explicação foi escrita para este app com base na lei; não é comentário da banca.</p>
         </section>
       )}

@@ -1,10 +1,10 @@
-import { FASES, faseDe, nomeDaFase } from '../data/fases'
+import { FASES, faseDe, nomeDaFase, numeroDe, trilhaDe } from '../data/trilhas'
 import { respostasDe } from '../data/lacunas'
 import { REGRAS } from './config'
 import { aplicarConquistas } from './conquistas'
 import { diaLocal } from './datas'
 import type { Correcao, EstadoPerfil, Marcacao, Sessao } from './estado'
-import { GABARITO, itemDe, itensDaFase } from './itens'
+import { itemDe, itensDaFase } from './itens'
 import { faseConcluida, faseLiberada, moduloConcluido, montarRevisao } from './progresso'
 import { registrarNaRevisao } from './revisao'
 import { atualizarVidas, ganharVida, perderVida } from './vidas'
@@ -20,7 +20,7 @@ const marcacaoVazia = (id: string): Marcacao => {
 /** Respostas certas do item, na ordem das lacunas. Usada só na correção e depois dela. */
 export const respostasCertas = (id: string): string[] => {
   const i = itemDe(id)
-  return i.tipo === 'lacuna' ? respostasDe(i.exercicio) : [GABARITO[i.questao.numero]]
+  return i.tipo === 'lacuna' ? respostasDe(i.exercicio) : [i.trilha.gabarito[i.questao.numero]]
 }
 
 /** Só a primeira conclusão de uma fase põe corações em jogo; treinos e revisões, não. */
@@ -57,7 +57,7 @@ export function abrirBau(e: EstadoPerfil, modulo: number, agora: number): Estado
   const ids = FASES.filter((f) => f.modulo === modulo).flatMap((f) => itensDaFase(f.id).map((i) => i.id))
     .sort((a, b) => fracos(b) - fracos(a) || (e.respostas[a]?.em ?? 0) - (e.respostas[b]?.em ?? 0))
     .slice(0, REGRAS.tamanhoRevisao)
-  return novaSessao(e, CHAVE_REVISAO, 'revisao', null, `Baú do módulo ${modulo}`, ids, agora, modulo)
+  return novaSessao(e, CHAVE_REVISAO, 'revisao', null, `Baú do módulo ${numeroDe(modulo)} · ${trilhaDe(modulo).leiCurta}`, ids, agora, modulo)
 }
 
 const trocar = (e: EstadoPerfil, s: Sessao): EstadoPerfil => ({ ...e, sessoes: { ...e.sessoes, [s.chave]: s } })

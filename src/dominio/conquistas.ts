@@ -1,5 +1,4 @@
-import { FASES } from '../data/fases'
-import { MODULOS } from '../data/modulos'
+import { FASES, numeroDe, trilhaPorId, TRILHAS, type Trilha } from '../data/trilhas'
 import { maiorSequencia } from './datas'
 import type { EstadoPerfil } from './estado'
 import { estatisticas, faseConcluida, fasesConcluidas, moduloConcluido } from './progresso'
@@ -10,27 +9,34 @@ export interface Conquista {
   descricao: string
   icone: 'livro' | 'alvo' | 'chama' | 'escudo' | 'trofeu' | 'estrela'
   meta: number
+  /** Trilha a que pertence; sem ela, vale para o app todo. */
+  trilha?: string
   valor: (e: EstadoPerfil) => number
 }
 
-const artigos = (e: EstadoPerfil) => FASES.filter((f) => f.tipo === 'artigo' && faseConcluida(e, f.id)).length
-const questoes = (e: EstadoPerfil) => estatisticas(e).questoesCertas
+const artigos = (e: EstadoPerfil, trilha?: Trilha) => (trilha?.fases ?? FASES).filter((f) => f.tipo === 'artigo' && faseConcluida(e, f.id)).length
+const questoes = (e: EstadoPerfil, trilha?: Trilha) => estatisticas(e, trilha).questoesCertas
 const dias = (e: EstadoPerfil) => maiorSequencia(e.diasDeEstudo)
 const perfeitas = (e: EstadoPerfil) => Object.values(e.fases).filter((f) => f.concluidaEm && f.melhorPercentual === 100).length
 
 const nivel = (id: string, icone: Conquista['icone'], valor: Conquista['valor'], itens: [meta: number, titulo: string, descricao: string][]): Conquista[] =>
   itens.map(([meta, titulo, descricao]) => ({ id: `${id}-${meta}`, titulo, descricao, icone, meta, valor }))
 
+const [L12153, L9099] = [trilhaPorId('12153')!, trilhaPorId('9099')!]
+const da = (t: Trilha, cs: Conquista[]): Conquista[] => cs.map((c) => ({ ...c, trilha: t.id }))
+const modulos = (t: Trilha): Conquista[] => t.modulos.map((m) => ({
+  id: `modulo-${m.id}`, titulo: `Módulo ${numeroDe(m.id)}`, descricao: `Conclua o módulo ${m.titulo.toLowerCase()}`,
+  icone: 'trofeu', meta: 1, valor: (e) => (moduloConcluido(e, m.id) ? 1 : 0),
+}))
+
+/** Os ids ficam gravados no progresso de quem já ganhou: não mude nem reaproveite. */
 export const CONQUISTAS: Conquista[] = [
-  ...nivel('artigos', 'livro', artigos, [
+  ...nivel('artigos', 'livro', (e) => artigos(e), [
     [1, 'Primeiro artigo', 'Conclua uma fase de artigo'],
     [10, 'Dez artigos', 'Conclua 10 artigos'],
-    [28, 'Lei seca completa', 'Conclua os 28 artigos'],
   ]),
-  ...nivel('questoes', 'alvo', questoes, [
+  ...nivel('questoes', 'alvo', (e) => questoes(e), [
     [10, 'Mira afiada', 'Tenha 10 questões certas'],
-    [34, 'Meio caderno', 'Tenha 34 questões certas'],
-    [68, 'Caderno fechado', 'Tenha as 68 questões certas'],
   ]),
   ...nivel('dias', 'chama', dias, [
     [3, 'Aquecendo', 'Estude 3 dias seguidos'],
@@ -45,11 +51,30 @@ export const CONQUISTAS: Conquista[] = [
     [1, 'Fase perfeita', 'Conclua uma fase com 100%'],
     [10, 'Colecionador de estrelas', 'Conclua 10 fases com 100%'],
   ]),
-  ...MODULOS.map((m): Conquista => ({
-    id: `modulo-${m.id}`, titulo: `Módulo ${m.id}`, descricao: `Conclua o módulo ${m.titulo.toLowerCase()}`,
-    icone: 'trofeu', meta: 1, valor: (e) => (moduloConcluido(e, m.id) ? 1 : 0),
-  })),
-  { id: 'lei-completa', titulo: 'Guardião da Lei', descricao: 'Conclua as 33 fases da trilha', icone: 'trofeu', meta: FASES.length, valor: fasesConcluidas },
+  ...da(L12153, [
+    ...nivel('artigos', 'livro', (e) => artigos(e, L12153), [[28, 'Lei seca completa', 'Conclua os 28 artigos']]),
+    ...nivel('questoes', 'alvo', (e) => questoes(e, L12153), [
+      [34, 'Meio caderno', 'Tenha 34 questões certas'],
+      [68, 'Caderno fechado', 'Tenha as 68 questões certas'],
+    ]),
+    ...modulos(L12153),
+    { id: 'lei-completa', titulo: 'Guardião da Lei', descricao: 'Conclua as 33 fases da trilha', icone: 'trofeu', meta: L12153.fases.length, valor: (e) => fasesConcluidas(e, L12153) },
+  ]),
+  ...da(L9099, [
+    ...nivel('9099-artigos', 'livro', (e) => artigos(e, L9099), [[34, 'Lei seca criminal', 'Conclua os 34 artigos']]),
+    ...nivel('9099-questoes', 'alvo', (e) => questoes(e, L9099), [
+      [36, 'Meio caderno', 'Tenha 36 questões certas'],
+      [71, 'Caderno fechado', 'Tenha as 71 questões certas'],
+    ]),
+    ...modulos(L9099),
+    { id: '9099-lei-completa', titulo: 'Guardião do Juizado Criminal', descricao: 'Conclua as 42 fases da trilha', icone: 'trofeu', meta: L9099.fases.length, valor: (e) => fasesConcluidas(e, L9099) },
+  ]),
+]
+
+/** Conquistas gerais e, depois, as de cada trilha. */
+export const GRUPOS_DE_CONQUISTAS = [
+  { titulo: 'Gerais', itens: CONQUISTAS.filter((c) => !c.trilha) },
+  ...TRILHAS.map((t) => ({ titulo: t.lei, itens: CONQUISTAS.filter((c) => c.trilha === t.id) })),
 ]
 
 /** Registra as conquistas recém-atingidas. Uma conquista ganha não é retirada depois. */

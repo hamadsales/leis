@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { FASES } from '../data/fases'
-import { CONQUISTAS } from '../dominio/conquistas'
+import { FASES, TRILHAS } from '../data/trilhas'
+import { CONQUISTAS, GRUPOS_DE_CONQUISTAS } from '../dominio/conquistas'
 import { sequenciaDeDias } from '../dominio/datas'
 import { estatisticas, fasesConcluidas, percentualGeral } from '../dominio/progresso'
 import { agir, usePerfil } from '../estado/loja'
@@ -61,7 +61,6 @@ export function Perfil() {
   const p = usePerfil()
   const [editando, editar] = useState(false)
   const s = estatisticas(p)
-  const pct = percentualGeral(p)
   const ganhas = CONQUISTAS.filter((c) => p.conquistas[c.id]).length
   const dados: [string, string][] = [
     ['XP total', numero(p.xp)],
@@ -78,14 +77,17 @@ export function Perfil() {
         <div><h1>{p.nome}</h1><p className="apagado">Estudando desde {new Date(p.criadoEm).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</p><button className="botao-texto" onClick={() => editar(true)}>Editar perfil</button></div>
         <button className="botao-icone" onClick={() => irPara('/ajustes')} aria-label="Ajustes"><Icone nome="engrenagem" tamanho={26} /></button>
       </header>
-      <section className="cartao"><div className="cartao-progresso"><strong>{pct}% da lei concluída</strong><Barra valor={pct} rotulo="Conclusão geral" /></div></section>
+      <section className="cartao progresso-trilhas">{TRILHAS.map((t) => {
+        const pct = percentualGeral(p, t)
+        return <div key={t.id}><p>{t.lei}<small>{fasesConcluidas(p, t)} de {t.fases.length} fases</small></p><div className="cartao-progresso"><strong>{pct}% concluído</strong><Barra valor={pct} rotulo={`Conclusão da ${t.lei}`} /></div></div>
+      })}</section>
       <EstadoNuvem />
       <dl className="estatisticas">{dados.map(([r, v]) => <div key={r}><dd>{v}</dd><dt>{r}</dt></div>)}</dl>
       <p className="nota-fonte">Questões certas e erradas contam a sua última resposta. O aproveitamento soma todas as respostas, inclusive lacunas.</p>
       <section className="secao">
         <h2>Conquistas <span className="contagem">{ganhas}/{CONQUISTAS.length}</span></h2>
-        <ul className="conquistas">
-          {CONQUISTAS.map((c) => {
+        {GRUPOS_DE_CONQUISTAS.map((g) => <div key={g.titulo} className="grupo-conquistas"><h3>{g.titulo}</h3><ul className="conquistas">
+          {g.itens.map((c) => {
             const em = p.conquistas[c.id]
             const v = Math.min(c.valor(p), c.meta)
             return (
@@ -97,7 +99,7 @@ export function Perfil() {
               </li>
             )
           })}
-        </ul>
+        </ul></div>)}
       </section>
       <button className="botao botao-discreto" onClick={() => irPara('/ajustes')}><Icone nome="engrenagem" /> Ajustes</button>
       {editando && <EditarPerfil aoFechar={() => editar(false)} />}

@@ -57,8 +57,8 @@ export interface Questao {
 }
 
 /**
- * lei: resolve-se pela Lei nº 12.153/2009.
- * integracao: exige outra lei ou interpretação; não está literal na Lei nº 12.153/2009.
+ * lei: resolve-se pela lei da trilha.
+ * integracao: exige outra lei ou interpretação; não está literal na lei da trilha.
  * jurisprudencia: depende de súmula ou entendimento de tribunal.
  */
 export type BaseComentario = 'lei' | 'integracao' | 'jurisprudencia'
