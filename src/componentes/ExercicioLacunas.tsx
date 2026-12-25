@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { paragrafosDe, respostasDe } from '../data/lacunas'
 import type { ExercicioLacuna } from '../data/tipos'
 import type { Correcao, Marcacao } from '../dominio/estado'
@@ -21,6 +21,20 @@ export function ExercicioLacunas({ lei, exercicio, semente, marcacao, correcao, 
   const arrastando = arrasto !== null
   const ponteiroY = useRef(0)
 
+  // O banco de palavras fica preso ao pé da tela enquanto o texto rola, desde que sobre espaço para ler.
+  const banco = useRef<HTMLDivElement>(null)
+  const [preso, prender] = useState(false)
+  useLayoutEffect(() => {
+    const b = banco.current, corpo = b?.closest('.atividade-corpo')
+    if (!b || !corpo) return
+    const medir = () => prender(b.offsetHeight < corpo.clientHeight * 0.5)
+    medir()
+    const o = new ResizeObserver(medir)
+    o.observe(b)
+    o.observe(corpo)
+    return () => o.disconnect()
+  }, [])
+
   // Em telas baixas, o texto rola quando a palavra chega perto da borda.
   useEffect(() => {
     if (!arrastando) return
@@ -28,13 +42,25 @@ export function ExercicioLacunas({ lei, exercicio, semente, marcacao, correcao, 
     const t = setInterval(() => {
       if (!corpo) return
       const r = corpo.getBoundingClientRect()
+      const base = Math.min(r.bottom, banco.current?.getBoundingClientRect().top ?? r.bottom)
       if (ponteiroY.current < r.top + 70) corpo.scrollBy({ top: -9, behavior: 'instant' })
-      else if (ponteiroY.current > r.bottom - 50) corpo.scrollBy({ top: 9, behavior: 'instant' })
+      else if (ponteiroY.current > base - 40 && ponteiroY.current < base) corpo.scrollBy({ top: 9, behavior: 'instant' })
     }, 16)
     return () => clearInterval(t)
   }, [arrastando])
 
   const alvoAtual = ativa !== null && marcacao[ativa] === null ? ativa : marcacao.indexOf(null)
+
+  // Depois de cada palavra, traz a próxima lacuna para a parte visível.
+  useEffect(() => {
+    if (travado || alvoAtual < 0 || !marcacao.some(Boolean)) return
+    const corpo = document.querySelector('.atividade-corpo'), l = corpo?.querySelector(`[data-lacuna="${alvoAtual}"]`)?.getBoundingClientRect()
+    if (!corpo || !l) return
+    const topo = corpo.getBoundingClientRect().top + 12
+    const base = Math.min(corpo.getBoundingClientRect().bottom, banco.current?.getBoundingClientRect().top ?? Infinity) - 12
+    if (l.bottom > base) corpo.scrollBy({ top: l.bottom - base + 24 })
+    else if (l.top < topo) corpo.scrollBy({ top: l.top - topo - 24 })
+  }, [alvoAtual, travado])
 
   const colocar = (valor: string, destino: number, origem: number | null) => {
     if (origem === destino) return
@@ -112,7 +138,7 @@ export function ExercicioLacunas({ lei, exercicio, semente, marcacao, correcao, 
           </p>
         ))}
       </article>
-      <div className="banco" role="group" aria-label="Banco de palavras">
+      <div ref={banco} className={`banco ${preso && !travado ? 'preso' : ''}`} role="group" aria-label="Banco de palavras">
         {opcoes.map((o) => {
           const usada = marcacao.includes(o)
           return (
