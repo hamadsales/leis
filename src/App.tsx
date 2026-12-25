@@ -8,6 +8,7 @@ import { irPara, useRota } from './rotas'
 import { Bandeira, Icone, type NomeIcone } from './componentes/Icone'
 import { Indicadores } from './componentes/Indicadores'
 import { Janela } from './componentes/Janela'
+import { EstadoNuvem } from './componentes/Sincronizacao'
 import { Ajustes } from './paginas/Ajustes'
 import { Atividade } from './paginas/Atividade'
 import { Lei } from './paginas/Lei'
@@ -77,12 +78,12 @@ export function App() {
       <nav className="abas" aria-label="Principal">
         {ABAS.map((a) => (
           <a key={a.rota} href={`#${a.rota}`} aria-current={ativa === a.rota ? 'page' : undefined}>
-            <span className="aba-icone"><Icone nome={a.icone} tamanho={28} />{a.rota === '/revisao' && vencidos > 0 && <i>{vencidos > 99 ? '99+' : vencidos}</i>}{a.rota === '/perfil' && (falha === 'token' || falha === 'permissao') && <i aria-label="A sincronização parou">!</i>}</span>{a.nome}
+            <span className="aba-icone"><Icone nome={a.icone} tamanho={28} />{a.rota === '/revisao' && vencidos > 0 && <i>{vencidos > 99 ? '99+' : vencidos}</i>}{a.rota === '/perfil' && (falha === 'token' || falha === 'permissao') && <i aria-label="O progresso parou de ser salvo no GitHub">!</i>}</span>{a.nome}
           </a>
         ))}
       </nav>
       <main className="conteudo">
-        {naTrilha && <div className="fixo"><CartaoModulo modulo={modulo} /></div>}
+        {naTrilha && <div className="fixo"><CartaoModulo modulo={modulo} /><EstadoNuvem /></div>}
         {paginas[base] ?? paginas['']}
       </main>
       <aside className="lateral"><h2>Módulos</h2><ListaModulos atual={naTrilha ? modulo : null} aoEscolher={escolher} /></aside>

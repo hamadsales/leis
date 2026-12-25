@@ -55,3 +55,6 @@ input:not([type]), input[type=password], select { min-height: 46px; padding: 8px
 .passos li::before { counter-increment: passo; content: counter(passo); position: absolute; left: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--roxo); color: #fff; font-weight: 800; }
 a.botao { text-decoration: none; }
 .estado-nuvem .icone { display: inline-block; vertical-align: -2px; color: var(--verde); }
+
+.nuvem { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 4px 0; color: var(--apagado); font-size: .84rem; text-align: left; } .nuvem .icone { flex: none; color: var(--verde); } .nuvem span { flex: 1; min-width: 0; }
+.nuvem-alerta { margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #3a2f16; border: 1.5px solid #8a6d24; color: var(--texto); cursor: pointer; } .nuvem-alerta .icone, .nuvem-alerta b { color: var(--amarelo); }

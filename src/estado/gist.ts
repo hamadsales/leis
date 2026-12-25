@@ -68,7 +68,7 @@ export async function ler(token: string, id: string): Promise<Documento | null> 
 const arquivos = (d: Documento) => ({ [ARQUIVO]: { content: JSON.stringify(d) } })
 
 export async function criar(token: string, d: Documento): Promise<string> {
-  const r = await chamar(token, '/gists', 'POST', { public: false, description: 'Progresso do app Trilha 12.153 (não apague: é usado na sincronização)', files: arquivos(d) })
+  const r = await chamar(token, '/gists', 'POST', { public: false, description: 'Progresso do app Trilha 12.153 (não apague: seu progresso fica salvo aqui)', files: arquivos(d) })
   if (r.status === 404) throw new FalhaNuvem('permissao')
   return ((await r.json()) as Gist).id
 }

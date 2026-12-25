@@ -62,6 +62,8 @@ export function Ajustes() {
     <div className="pagina">
       <Voltar para="/perfil" /><h1>Ajustes</h1>
       <p role="status" className={mensagem ? 'aviso-local' : ''}>{mensagem}</p>
+      <Sincronizacao />
+
       <section className="secao cartao">
         <h2>Jogo</h2>
         <Chave campo="vidasAtivas" rotulo="Corações" ajuda="Errar ou pular em fase nova custa um coração." />
@@ -87,12 +89,10 @@ export function Ajustes() {
         </form>
       </section>
 
-      <Sincronizacao />
-
       <section className="secao cartao">
         <h2>Seus dados</h2>
         {!armazenamentoOk() && <p className="erro" role="alert">O navegador recusou a gravação. Seu progresso pode se perder ao fechar. Saia do modo anônimo ou libere espaço.</p>}
-        <p>O progresso fica gravado neste navegador, e limpar os dados do site apaga o que está aqui. Com a sincronização ligada, basta conectar de novo para recuperar. Sem ela, baixe uma cópia de vez em quando.</p>
+        <p>{nuvem.ligada ? 'Seu progresso está neste navegador e na sua conta do GitHub. A cópia em arquivo é uma garantia a mais.' : 'Enquanto você não ligar “Salvar no GitHub”, o progresso fica só neste navegador, e limpar os dados do site apaga tudo.'}</p>
         <button className="botao" onClick={baixarCopia}>Baixar cópia do progresso</button>
         <label className="botao botao-discreto">Importar cópia<input type="file" accept="application/json,.json" className="escondido" onChange={(ev) => { const f = ev.target.files?.[0]; ev.target.value = ''; if (f) void importar(f) }} /></label>
         <button className="botao botao-perigo" onClick={() => pedir({ tipo: 'zerar' })}>Zerar progresso deste perfil</button>
@@ -108,7 +108,7 @@ export function Ajustes() {
 
       {confirmar && (
         <Janela titulo={confirmar.tipo === 'zerar' ? 'Zerar o progresso?' : confirmar.tipo === 'remover' ? `Remover ${confirmar.nome}?` : 'Substituir o progresso?'} aoFechar={() => pedir(null)}>
-          <p>{confirmar.tipo === 'importar' ? `Já existe um perfil ${confirmar.perfil.nome} aqui. A cópia vai substituir o progresso atual dele.` : 'XP, fases, conquistas e histórico de erros serão apagados. Não dá para desfazer sem uma cópia baixada antes.'}{nuvem.perfil === (confirmar.tipo === 'zerar' ? p.id : confirmar.tipo === 'remover' ? confirmar.id : confirmar.perfil.id) && (confirmar.tipo === 'remover' ? ' A sincronização será desligada neste aparelho; o que está no GitHub continua lá.' : ' Isso vale também para os outros aparelhos sincronizados.')}</p>
+          <p>{confirmar.tipo === 'importar' ? `Já existe um perfil ${confirmar.perfil.nome} aqui. A cópia vai substituir o progresso atual dele.` : 'XP, fases, conquistas e histórico de erros serão apagados. Não dá para desfazer sem uma cópia baixada antes.'}{nuvem.perfil === (confirmar.tipo === 'zerar' ? p.id : confirmar.tipo === 'remover' ? confirmar.id : confirmar.perfil.id) && (confirmar.tipo === 'remover' ? ' Este aparelho deixa de salvar no GitHub; o que já está lá continua.' : ' Isso vale também no GitHub e nos outros aparelhos conectados.')}</p>
           <button className="botao botao-perigo" onClick={executar}>{confirmar.tipo === 'importar' ? 'Substituir' : 'Apagar'}</button>
           <button className="botao botao-discreto" onClick={() => pedir(null)}>Cancelar</button>
         </Janela>

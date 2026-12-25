@@ -10,6 +10,7 @@ import { Barra } from '../componentes/Barra'
 import { Icone } from '../componentes/Icone'
 import { numero } from '../componentes/Indicadores'
 import { Janela } from '../componentes/Janela'
+import { EstadoNuvem } from '../componentes/Sincronizacao'
 
 /** Recorta ao centro e reduz a foto, para caber no armazenamento do navegador. */
 async function reduzirFoto(arquivo: File): Promise<string> {
@@ -78,6 +79,7 @@ export function Perfil() {
         <button className="botao-icone" onClick={() => irPara('/ajustes')} aria-label="Ajustes"><Icone nome="engrenagem" tamanho={26} /></button>
       </header>
       <section className="cartao"><div className="cartao-progresso"><strong>{pct}% da lei concluída</strong><Barra valor={pct} rotulo="Conclusão geral" /></div></section>
+      <EstadoNuvem />
       <dl className="estatisticas">{dados.map(([r, v]) => <div key={r}><dd>{v}</dd><dt>{r}</dt></div>)}</dl>
       <p className="nota-fonte">Questões certas e erradas contam a sua última resposta. O aproveitamento soma todas as respostas, inclusive lacunas.</p>
       <section className="secao">
