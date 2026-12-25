@@ -28,7 +28,7 @@
 .palavra.usada { color: transparent; background: #181e28; border-color: #2a3240; }
 .fantasma { position: fixed; z-index: 50; translate: -50% -65%; rotate: -2deg; pointer-events: none; border-color: var(--verde); box-shadow: 0 12px 26px #0009; max-width: 80vw; }
 
-.origem { margin: 8px 0 2px; color: var(--apagado); font-size: .88rem; }
+.origem { overflow-wrap: anywhere; margin: 8px 0 2px; color: var(--apagado); font-size: .88rem; }
 .enunciado { margin-top: 10px; font-size: 1.05rem; line-height: 1.55; }
 .alternativas { display: grid; gap: 10px; margin-top: 16px; }
 .alternativa { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 54px; padding: 12px 14px; border: 2px solid #3b4557; border-bottom-width: 4px; border-radius: 15px; background: #1e2733; text-align: left; line-height: 1.45; }
@@ -52,7 +52,7 @@ summary { cursor: pointer; font-weight: 700; color: var(--verde); padding: 5px 0
 .atividade-rodape.certo { background: #123a2b; border-color: #1c7a50; }
 .atividade-rodape.errado { background: #42222a; border-color: #8c3a41; }
 .rodape-conteudo { max-width: 684px; margin: 0 auto; }
-.rodape-botoes { display: flex; gap: 10px; align-items: center; } .rodape-botoes .botao { flex: 1; } .rodape-botoes .botao-texto { min-width: 76px; }
+.rodape-botoes { display: flex; gap: 10px; align-items: center; } .rodape-botoes .botao { flex: 1; min-width: 0; padding-inline: 10px; } .rodape-botoes .botao-texto { min-width: 76px; }
 .retorno:not(:empty) { margin-bottom: 12px; animation: subir .2s ease-out; max-height: 32dvh; overflow-y: auto; }
 .retorno strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 1.2rem; }
 .certo .retorno strong { color: #6ff0b2; } .errado .retorno strong { color: #ff9d9d; }
@@ -83,4 +83,26 @@ summary { cursor: pointer; font-weight: 700; color: var(--verde); padding: 5px 0
   .atividade-rodape:is(.certo, .errado) .rodape-conteudo { display: flex; align-items: center; gap: 20px; }
   .atividade-rodape:is(.certo, .errado) .retorno { flex: 1; max-height: 130px; overflow: auto; }
   .atividade-rodape:is(.certo, .errado) .botao { width: auto; min-width: 200px; margin: 0; }
+}
+
+.botao-texto-tamanho { display: flex; align-items: baseline; justify-content: center; gap: 1px; padding-top: 7px; font-weight: 800; font-size: 21px; line-height: 1; } .botao-texto-tamanho small { font-size: 14px; }
+/* O texto rola por trás; o banco de palavras continua à mão. */
+.banco.preso { position: sticky; bottom: -24px; z-index: 2; margin-inline: -18px; padding: 12px 14px 14px; background: #131a21; border-top: 1.5px solid #2c3846; box-shadow: 0 -14px 18px -8px #131a21; }
+
+/* Celular: título, coruja e margens encolhem para sobrar tela para o exercício. */
+@media (max-width: 600px) {
+  .atividade-topo { gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 6px 6px; }
+  .atividade-topo .barra { margin-right: 6px; }
+  .atividade-corpo { padding: 4px 12px 20px; }
+  .atividade-titulo h1 { font-size: 1.05rem; letter-spacing: .02em; }
+  .atividade-titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+  .instrucao { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .atividade .fala { gap: 12px; }
+  .atividade .fala .coruja { width: 58px; height: auto; }
+  .atividade .fala .balao { padding: 7px 11px; font-size: .9rem; }
+  .cartao-lei, .cartao-questao, .explicacao { padding: 12px 14px; }
+  .banco.preso { bottom: -20px; margin-inline: -12px; padding: 10px 10px 12px; }
+  .banco { gap: 6px; } .palavra { min-height: 42px; padding: 4px 10px; font-size: .98rem; border-bottom-width: 4px; }
+  .atividade-rodape { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .rodape-botoes .botao, .rodape-conteudo > .botao { min-height: 50px; }
 }
