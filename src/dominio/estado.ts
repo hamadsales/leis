@@ -97,7 +97,16 @@ export interface EstadoPerfil {
   baus: Record<number, number>
   sessoes: Record<string, Sessao>
   config: Configuracoes
+  /** Quando cada parte mudou por último neste perfil. Na sincronização vence a mudança mais recente. */
+  marcas?: Marcas
+  /** XP e revisões que vieram de cada um dos outros aparelhos, para somar sem contar em dobro. */
+  porAparelho?: Record<string, Contribuicao>
+  /** Muda ao zerar ou restaurar uma cópia: a geração maior substitui as anteriores em todos os aparelhos. */
+  geracao?: number
 }
+
+export interface Marcas { vidas?: number; config?: number; nome?: number; sessoes?: Record<string, number> }
+export interface Contribuicao { xp: number; revisoes: number }
 
 export function novoPerfil(id: string, nome: string, avatar: string, agora: number): EstadoPerfil {
   return {
