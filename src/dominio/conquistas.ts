@@ -1,4 +1,4 @@
-import { FASES, numeroDe, trilhaPorId, TRILHAS, type Trilha } from '../data/trilhas'
+import { FASES, numeroDoModulo, trilhaPorId, TRILHAS, type Trilha } from '../data/trilhas'
 import { maiorSequencia } from './datas'
 import type { EstadoPerfil } from './estado'
 import { estatisticas, faseConcluida, fasesConcluidas, moduloConcluido } from './progresso'
@@ -17,7 +17,7 @@ export interface Conquista {
 const artigos = (e: EstadoPerfil, trilha?: Trilha) => (trilha?.fases ?? FASES).filter((f) => f.tipo === 'artigo' && faseConcluida(e, f.id)).length
 const questoes = (e: EstadoPerfil, trilha?: Trilha) => estatisticas(e, trilha).questoesCertas
 const dias = (e: EstadoPerfil) => maiorSequencia(e.diasDeEstudo)
-const perfeitas = (e: EstadoPerfil) => Object.values(e.fases).filter((f) => f.concluidaEm && f.melhorPercentual === 100).length
+const perfeitas = (e: EstadoPerfil) => FASES.filter((f) => faseConcluida(e, f.id) && e.fases[f.id].melhorPercentual === 100).length
 
 const nivel = (id: string, icone: Conquista['icone'], valor: Conquista['valor'], itens: [meta: number, titulo: string, descricao: string][]): Conquista[] =>
   itens.map(([meta, titulo, descricao]) => ({ id: `${id}-${meta}`, titulo, descricao, icone, meta, valor }))
@@ -25,7 +25,7 @@ const nivel = (id: string, icone: Conquista['icone'], valor: Conquista['valor'],
 const [L12153, L9099] = [trilhaPorId('12153')!, trilhaPorId('9099')!]
 const da = (t: Trilha, cs: Conquista[]): Conquista[] => cs.map((c) => ({ ...c, trilha: t.id }))
 const modulos = (t: Trilha): Conquista[] => t.modulos.map((m) => ({
-  id: `modulo-${m.id}`, titulo: `Módulo ${numeroDe(m.id)}`, descricao: `Conclua o módulo ${m.titulo.toLowerCase()}`,
+  id: `modulo-${m.id}`, titulo: `Módulo ${numeroDoModulo(m.id)}`, descricao: `Conclua o módulo ${m.titulo.toLowerCase()}`,
   icone: 'trofeu', meta: 1, valor: (e) => (moduloConcluido(e, m.id) ? 1 : 0),
 }))
 
@@ -61,13 +61,13 @@ export const CONQUISTAS: Conquista[] = [
     { id: 'lei-completa', titulo: 'Guardião da Lei', descricao: 'Conclua as 33 fases da trilha', icone: 'trofeu', meta: L12153.fases.length, valor: (e) => fasesConcluidas(e, L12153) },
   ]),
   ...da(L9099, [
-    ...nivel('9099-artigos', 'livro', (e) => artigos(e, L9099), [[34, 'Lei seca criminal', 'Conclua os 34 artigos']]),
+    ...nivel('9099-artigos', 'livro', (e) => artigos(e, L9099), [[44, 'Lei seca dos Juizados', 'Conclua os 44 artigos']]),
     ...nivel('9099-questoes', 'alvo', (e) => questoes(e, L9099), [
       [36, 'Meio caderno', 'Tenha 36 questões certas'],
-      [71, 'Caderno fechado', 'Tenha as 71 questões certas'],
+      [70, 'Caderno fechado', 'Tenha as 70 questões certas'],
     ]),
     ...modulos(L9099),
-    { id: '9099-lei-completa', titulo: 'Guardião do Juizado Criminal', descricao: 'Conclua as 42 fases da trilha', icone: 'trofeu', meta: L9099.fases.length, valor: (e) => fasesConcluidas(e, L9099) },
+    { id: '9099-recorte-completo', titulo: 'Guardião dos Juizados', descricao: 'Conclua as 62 fases da trilha', icone: 'trofeu', meta: L9099.fases.length, valor: (e) => fasesConcluidas(e, L9099) },
   ]),
 ]
 

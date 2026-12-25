@@ -2,7 +2,7 @@ import { exerciciosDoArtigo, type Linha, type LinhaFixacao } from '../lacunas/co
 
 const artigo = (n: number, literais: Linha[], fixacao: LinhaFixacao[]) => exerciciosDoArtigo(n, literais, fixacao, '9099-')
 
-export const ARTIGOS_77_A_92 = [
+export const ARTIGOS_77_A_89 = [
   ...artigo(77, [
     ['caput', 'Na ação penal de iniciativa [[pública]], quando não houver aplicação de pena, pela [[ausência]] do autor do fato, ou pela não ocorrência da hipótese prevista no art. 76 desta Lei, o Ministério Público oferecerá ao Juiz, de imediato, denúncia [[oral]], se não houver necessidade de [[diligências imprescindíveis]].',
       ['privada', 'confissão', 'escrita', 'testemunhas de defesa']],
@@ -95,46 +95,6 @@ export const ARTIGOS_77_A_92 = [
       ['reduzir', 'dobrar', 'de onde parou']],
   ]),
 
-  ...artigo(84, [
-    ['caput', 'Aplicada [[exclusivamente]] pena de multa, seu cumprimento far-se-á mediante pagamento na [[Secretaria do Juizado]].',
-      ['cumulativamente', 'Fazenda Pública', 'Delegacia de Polícia']],
-    ['parágrafo único', 'Efetuado o pagamento, o Juiz declarará [[extinta a punibilidade]], determinando que a condenação não fique constando dos [[registros criminais]], exceto para fins de [[requisição judicial]].',
-      ['suspensa a pena', 'registros civis', 'consulta pública']],
-  ], [
-    [[], 'Paga a multa aplicada sozinha, o juiz declara extinta a [[punibilidade]].\nDepois disso, a condenação só consta dos registros criminais para fins de [[requisição judicial]].',
-      ['culpabilidade', 'pedido da vítima', 'concurso público']],
-  ]),
-
-  ...artigo(85, [
-    ['', '[[Não efetuado]] o pagamento de multa, será feita a [[conversão]] em pena privativa da liberdade, ou [[restritiva de direitos]], nos termos previstos em lei.',
-      ['Comprovado', 'redução', 'de advertência']],
-    ['', 'será feita a conversão em pena [[privativa da liberdade]], ou restritiva de direitos, nos termos [[previstos em lei]].',
-      ['de perda do cargo', 'fixados pela vítima', 'acordados pelas partes']],
-  ], [
-    [[], 'A letra deste artigo prevê a conversão da multa não paga em pena privativa da liberdade ou [[restritiva de direitos]].\nHoje, o art. 51 do Código Penal trata a multa como [[dívida de valor]].',
-      ['de advertência', 'crime autônomo', 'contravenção']],
-  ]),
-
-  ...artigo(86, [
-    ['', 'A execução das penas [[privativas de liberdade]] e restritivas de direitos, ou de [[multa cumulada]] com estas, será processada perante o [[órgão competente]], nos termos da lei.',
-      ['de advertência', 'multa isolada', 'próprio conciliador']],
-    ['', 'A [[execução]] das penas privativas de liberdade e [[restritivas de direitos]], ou de multa cumulada com estas, será processada perante o órgão competente, nos termos da [[lei]].',
-      ['conciliação', 'de advertência', 'denúncia']],
-  ], [
-    [[], 'A multa aplicada [[sozinha]] é paga na Secretaria do Juizado.\nJá a multa cumulada com outra pena é executada perante o [[órgão competente]].',
-      ['em dobro', 'com prisão', 'conciliador']],
-  ]),
-
-  ...artigo(87, [
-    ['', 'Nos casos de homologação do [[acordo civil]] e aplicação de pena [[restritiva de direitos ou multa]] (arts. 74 e 76, § 4º), as despesas processuais serão [[reduzidas]], conforme dispuser [[lei estadual]].',
-      ['recurso', 'privativa de liberdade', 'dobradas', 'lei federal']],
-    ['', 'as [[despesas processuais]] serão reduzidas, conforme dispuser lei [[estadual]].',
-      ['penas aplicadas', 'federal', 'municipal']],
-  ], [
-    [[], 'Quem faz acordo civil ou transação penal tem as despesas processuais [[reduzidas]], na forma da lei [[estadual]].',
-      ['dobradas', 'federal', 'municipal']],
-  ]),
-
   ...artigo(88, [
     ['', 'Além das hipóteses do Código Penal e da legislação especial, dependerá de [[representação]] a ação penal relativa aos crimes de lesões corporais [[leves]] e lesões [[culposas]].',
       ['queixa', 'graves', 'gravíssimas', 'dolosas']],
@@ -175,37 +135,4 @@ export const ARTIGOS_77_A_92 = [
       ['antes da denúncia', 'depois da extinção da punibilidade', 'em outra comarca']],
   ]),
 
-  ...artigo(90, [
-    ['', 'As disposições desta Lei [[não se aplicam]] aos processos penais cuja [[instrução]] já estiver [[iniciada]].',
-      ['aplicam-se', 'defesa', 'anulada']],
-  ], [
-    [[], 'O artigo trata dos processos que já estavam com a [[instrução]] iniciada.\nNa ADI 1.719, o STF decidiu que ele não impede a aplicação das normas penais [[mais favoráveis]] ao réu.',
-      ['execução', 'mais severas', 'apelação']],
-  ]),
-
-  ...artigo(90.1, [
-    ['', 'As disposições desta Lei [[não se aplicam]] no âmbito da [[Justiça Militar]].',
-      ['aplicam-se', 'Justiça Federal', 'Justiça Eleitoral']],
-  ], [
-    [[], 'Na Justiça Militar, a exclusão da Lei nº 9.099/1995 é [[total]]: alcança também a transação penal e a suspensão do processo.\nO artigo foi incluído pela Lei nº [[9.839/1999]].',
-      ['parcial', '10.259/2001', '11.313/2006']],
-  ]),
-
-  ...artigo(91, [
-    ['', 'Nos casos em que esta Lei passa a exigir [[representação]] para a propositura da ação penal pública, o ofendido ou seu [[representante legal]] será intimado para oferecê-la no prazo de [[trinta dias]], sob pena de [[decadência]].',
-      ['fiança', 'defensor público', 'dez dias', 'reincidência']],
-    ['', 'o [[ofendido]] ou seu representante legal será [[intimado]] para oferecê-la no prazo de trinta dias, sob pena de decadência.',
-      ['acusado', 'preso', 'multado']],
-  ], [
-    [[], 'A intimação prevista neste artigo dá ao ofendido [[trinta dias]] para representar.\nSe ele não se manifestar, ocorre a [[decadência]].',
-      ['dez dias', 'seis meses', 'reincidência']],
-  ]),
-
-  ...artigo(92, [
-    ['', 'Aplicam-se [[subsidiariamente]] as disposições dos Códigos [[Penal e de Processo Penal]], no que não forem [[incompatíveis]] com esta Lei.',
-      ['exclusivamente', 'Civil e de Processo Civil', 'semelhantes']],
-  ], [
-    [[], 'O Código de Processo Penal completa a Lei nº 9.099/1995 de forma [[subsidiária]].\nA regra do Código só entra se for [[compatível]] com a lei dos Juizados.',
-      ['exclusiva', 'prioritária', 'contrária']],
-  ]),
 ]

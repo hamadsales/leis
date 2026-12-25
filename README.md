@@ -5,7 +5,7 @@ Aplicativo de estudos gamificado, com duas trilhas:
 | Trilha | Módulos | Fases | Lacunas | Questões |
 |---|---|---|---|---|
 | Lei nº 12.153/2009, Juizados Especiais da Fazenda Pública | 8 | 33 | 145 | 68 |
-| Lei nº 9.099/1995, Juizados Especiais Criminais (arts. 60 a 92) | 9 | 42 | 135 | 71 |
+| Lei nº 9.099/1995, Juizados Especiais Cíveis e Criminais (arts. 3º a 19, 60 a 83, 88 e 89) | 11 | 62 | 179 | 70 |
 
 O progresso de cada trilha é separado. XP, corações, dias seguidos e revisão valem para as duas.
 
@@ -67,11 +67,11 @@ Para atualizar os registros: `node scripts/gerar-registro.ts` e `npx vite-node s
 ### Criar outra trilha
 
 1. `python3 scripts/extrair-questoes.py <caderno.pdf> <pasta>` gera `questoes.json` e `gabarito.json`.
-2. `python3 scripts/extrair-lei-planalto.py` gera o `lei.json` a partir das páginas do Planalto e da Câmara.
+2. `python3 scripts/extrair-lei-planalto.py <planalto.htm> <camara.htm> 3-19,60-83,88-89 <lei.json>` gera o texto da lei e compara as duas fontes.
 3. Escreva módulos, fases, lacunas, dicas e explicações em uma pasta nova, como `src/data/lei9099/`, com ids na próxima faixa (201 em diante) e prefixo próprio.
 4. Some a trilha em `src/data/trilhas.ts`, os totais em `src/data/validacao.ts` e as conquistas em `src/dominio/conquistas.ts`.
 
-Os ids ficam gravados no progresso de quem estuda. Não mude nem reaproveite os que já foram publicados.
+Os ids ficam gravados no progresso de quem estuda. Não mude nem reaproveite os que já foram publicados. A ordem da trilha é a da lista em `fases.ts`, não a dos ids. Se uma divisão já publicada mudar, anote as fases antigas em `antigas`, para `src/dominio/atualizar.ts` reconhecer o que foi concluído.
 
 ## Limites
 

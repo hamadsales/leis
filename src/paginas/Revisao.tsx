@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ordinal } from '../data/artigos'
-import { faseDe, nomeDaFase, numeroDe, trilhaDe, type Trilha } from '../data/trilhas'
+import { faseDe, nomeDaFase, numeroDaFase, trilhaDe, type Trilha } from '../data/trilhas'
 import { REGRAS } from '../dominio/config'
 import { DIA } from '../dominio/datas'
 import { itemDe } from '../dominio/itens'
@@ -86,7 +86,7 @@ export function Revisao() {
       <Lista titulo="Fases que pedem revisão" itens={fasesParaRever(e, agora)} vazio="Fases com erros vencidos ou sem prática há duas semanas aparecem aqui.">
         {(f) => (
           <li key={f.fase} className="linha">
-            <span className="linha-corpo"><b>Fase {numeroDe(f.fase)} <em className="da-lei">{trilhaDe(f.fase).leiCurta}</em></b><small>{nomeDaFase(faseDe(f.fase))}</small><small>{f.pendentes ? `${f.pendentes} ${f.pendentes === 1 ? 'item vencido' : 'itens vencidos'}` : `${f.diasSemPraticar} dias sem praticar`}</small></span>
+            <span className="linha-corpo"><b>Fase {numeroDaFase(f.fase)} <em className="da-lei">{trilhaDe(f.fase).leiCurta}</em></b><small>{nomeDaFase(faseDe(f.fase))}</small><small>{f.pendentes ? `${f.pendentes} ${f.pendentes === 1 ? 'item vencido' : 'itens vencidos'}` : `${f.diasSemPraticar} dias sem praticar`}</small></span>
             <button className="botao-mini" onClick={() => treinarFase(f.fase)}>{e.fases[f.fase]?.concluidaEm ? 'Refazer' : 'Abrir'}</button>
           </li>
         )}

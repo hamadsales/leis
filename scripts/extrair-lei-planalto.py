@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Gera o lei.json de um intervalo de artigos a partir da página compilada do Planalto,
+"""Gera o lei.json dos artigos escolhidos a partir da página compilada do Planalto,
 e confere cada artigo com a norma atualizada da Câmara dos Deputados.
 
-Uso: python3 scripts/extrair-lei-planalto.py <planalto.htm> <camara.htm> <primeiro> <último> <destino.json>
+Uso: python3 scripts/extrair-lei-planalto.py <planalto.htm> <camara.htm> <artigos> <destino.json>
+Exemplo de <artigos>: 3-19,60-83,88-89
 Redações revogadas vêm riscadas na página do Planalto e são descartadas.
 Artigo com letra vira casa decimal: 90-A → 90.1.
 """
 import html, json, re, sys
 
-planalto, camara, primeiro, ultimo, destino = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+planalto, camara, destino = sys.argv[1], sys.argv[2], sys.argv[4]
+intervalos = [[int(x) for x in (i + "-" + i).split("-")[:2]] for i in sys.argv[3].split(",")]
 
 def ler(caminho):
     b = open(caminho, "rb").read()
@@ -22,15 +24,17 @@ def ler(caminho):
     nota = r"(?:[“\"]?(?:Caput|Parágrafo|Artigo|Inciso)[^()]*|Redação|Incluíd|Vide|Vigência|Artigo incluído|Expressão)"
     t = re.sub(rf"\s*\({nota}[^()]*(?:\([^()]*\)[^()]*)*\)\)?", "", t)
     t = re.sub(r"(§ ?\d+)\s?(?:o|°|º)(?=[\s-])", r"\1º", t).replace("§1", "§ 1")
-    t = re.sub(r"(Art\. ?\d+)(?=-?[A-Z]?\.)", r"\1", t)
+    t = re.sub(r"\bn[o°] (?=\d)", "nº ", t)
+    t = re.sub(r"\b(arts?\. [1-9])[o°]\b", r"\1º", t)
+    t = re.sub(r"\bArt\. ?([1-9]) ?(?:o|°|º)\.?\s", r"Art. \1º ", t)  # arts. 1º a 9º levam ordinal
     return re.sub(r"((?:^|[\s;:.]))([IVX]+) ?[-–] ?", r"\1\2 – ", t)
 
 def artigos(t):
     achados = {}
-    partes = re.split(r"(?=Art\. \d+(?:-[A-Z])?\. )", t)
+    partes = re.split(r"(?=Art\. (?:\dº|\d+(?:-[A-Z])?\.) )", t)
     for p in partes:
-        m = re.match(r"Art\. (\d+)(-[A-Z])?\. ", p)
-        if not m or not primeiro <= int(m[1]) <= ultimo: continue
+        m = re.match(r"Art\. (\d+)(?:º|(-[A-Z])?\.) ", p)
+        if not m or not any(a <= int(m[1]) <= b for a, b in intervalos): continue
         n = int(m[1]) if not m[2] else int(m[1]) + (ord(m[2][1]) - 64) / 10
         p = re.split(r"\s(?=(?:Seção|Capítulo|CAPÍTULO|SEÇÃO) [IVX]+\b)", p)[0]
         achados.setdefault(n, p.strip())

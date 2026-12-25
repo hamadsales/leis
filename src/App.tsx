@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { lerArtigo } from './data/artigos'
-import { intervaloDeArtigos, numeroDe, trilhaPorId, type Trilha as DadosDaTrilha } from './data/trilhas'
+import { intervaloDeArtigos, numeroDoModulo, trilhaPorId, type Trilha as DadosDaTrilha } from './data/trilhas'
 import { cartoesVencidos, percentualDoModulo } from './dominio/progresso'
 import { usePerfil } from './estado/loja'
 import { useSincronizacao } from './estado/sincronizacao'
@@ -33,7 +33,7 @@ function ListaModulos({ trilha, atual, aoEscolher }: { trilha: DadosDaTrilha; at
     <ul className="modulos">
       {trilha.modulos.map((m) => (
         <li key={m.id}><button className={m.id === atual ? 'atual' : ''} onClick={() => aoEscolher(m.id)}>
-          <b>{numeroDe(m.id)}</b><span>{m.titulo}<small>{intervaloDeArtigos(m.id)}</small></span><em>{percentualDoModulo(e, m.id)}%</em>
+          <b>{numeroDoModulo(m.id)}</b><span>{m.titulo}<small>{intervaloDeArtigos(m.id)}</small></span><em>{percentualDoModulo(e, m.id)}%</em>
         </button></li>
       ))}
     </ul>

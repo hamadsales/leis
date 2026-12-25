@@ -152,8 +152,8 @@ describe('sessão', () => {
     const [a, b] = TRILHAS
     for (const f of b.fases) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
     expect([percentualGeral(e, a), percentualGeral(e, b)]).toEqual([0, 100])
-    expect(estatisticas(e, b)).toMatchObject({ questoesCertas: 71, questoesErradas: 0, aproveitamento: 100 })
-    for (const c of ['9099-lei-completa', 'modulo-109', '9099-questoes-71', '9099-artigos-34', 'perfeitas-10']) expect(e.conquistas[c], c).toBeTruthy()
+    expect(estatisticas(e, b)).toMatchObject({ questoesCertas: 70, questoesErradas: 0, aproveitamento: 100 })
+    for (const c of ['9099-recorte-completo', 'modulo-120', '9099-questoes-70', '9099-artigos-44', 'perfeitas-10']) expect(e.conquistas[c], c).toBeTruthy()
     for (const c of ['lei-completa', 'questoes-68', 'artigos-28', 'modulo-1']) expect(e.conquistas[c], c).toBeFalsy()
     for (const f of a.fases) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
     expect(percentualGeral(e)).toBe(100)
@@ -162,10 +162,10 @@ describe('sessão', () => {
     for (const c of ['lei-completa', 'modulo-8', 'questoes-68', 'artigos-28']) expect(e.conquistas[c], c).toBeTruthy()
   })
   it('a segunda trilha abre na primeira fase dela e bloqueia as demais', () => {
-    expect([101, 102].map((f) => situacaoDaFase(e, f))).toEqual(['atual', 'bloqueada'])
-    jogar(101)
-    expect([2, 102, 103].map((f) => situacaoDaFase(e, f))).toEqual(['bloqueada', 'atual', 'bloqueada'])
-    expect(S.abrirBau(e, 101, t)).toBe(e)
+    expect([143, 144].map((f) => situacaoDaFase(e, f))).toEqual(['atual', 'bloqueada'])
+    jogar(143)
+    expect([2, 144, 145].map((f) => situacaoDaFase(e, f))).toEqual(['bloqueada', 'atual', 'bloqueada'])
+    expect(S.abrirBau(e, 110, t)).toBe(e)
   })
 })
 
@@ -202,6 +202,21 @@ describe('armazenamento', () => {
     expect(lerPerfil({ versao: 1, id: 'x' }, t)).toBeNull()
     expect(lerPerfil({ ...e, fases: [] }, t)).toBeNull()
     expect(lerPerfil(JSON.parse(JSON.stringify(e)), t)).toEqual(e)
+  })
+  it('reconhece o que foi concluído na primeira divisão da Lei nº 9.099/1995', () => {
+    const feita = (melhorPercentual: number) => ({ concluidaEm: t, melhorPercentual, tentativas: 1, ultimaEm: t })
+    const sessao = (fase: number, fila: string[]) => ({ ...S.iniciarFase(e, 1, t).sessoes['fase-1'], chave: `fase-${fase}`, fase, fila })
+    const antigo = {
+      ...e, fases: { 1: feita(100), 101: feita(100), 102: feita(100), 103: feita(100), 104: feita(90), 118: feita(80) },
+      sessoes: { 'fase-111': sessao(111, ['9099-q21']), 'fase-112': sessao(112, ['9099-a69-l1']), revisao: { ...sessao(0, ['9099-q59']), fase: null } },
+    }
+    const novo = lerPerfil(JSON.parse(JSON.stringify(antigo)), t)!
+    expect([161, 162, 163].map((f) => novo.fases[f]?.melhorPercentual)).toEqual([90, 90, 90])
+    expect([143, 164, 165, 166].some((f) => faseConcluida(novo, f))).toBe(false)
+    expect([101, 118].every((f) => faseConcluida(novo, f)) && novo.conquistas['modulo-113']).toBeTruthy()
+    expect(Object.keys(novo.sessoes)).toEqual(['fase-112'])
+    expect(situacaoDaFase(novo, 143)).toBe('atual')
+    expect(lerPerfil(novo, t)).toEqual(novo)
   })
   it('ranking ordena só perfis reais do aparelho', () => {
     const b = { versao: 1 as const, ativo: 'a', perfis: { a: { ...e, id: 'a', xp: 5 }, b: { ...e, id: 'b', xp: 9 } } }

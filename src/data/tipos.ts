@@ -8,7 +8,7 @@ export interface Modulo {
 }
 
 interface FaseBase {
-  /** Número da fase na trilha (1 a 33). */
+  /** Identifica a fase no progresso salvo. O número mostrado na tela vem da posição na lista. */
   id: number
   modulo: number
   titulo: string
@@ -19,8 +19,11 @@ export interface FaseArtigo extends FaseBase {
   tipo: 'artigo'
   artigo: number
 }
+export type Nivel = 'Fácil' | 'Médio' | 'Difícil'
 export interface FaseQuestoes extends FaseBase {
   tipo: 'questoes'
+  /** Dificuldade avaliada para o app; não vem do caderno. */
+  nivel?: Nivel
   questoes: number[]
 }
 export type Fase = FaseArtigo | FaseQuestoes

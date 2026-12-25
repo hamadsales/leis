@@ -1,4 +1,4 @@
-import { FASES, faseDe, nomeDaFase, numeroDe, trilhaDe } from '../data/trilhas'
+import { FASES, faseDe, nomeDaFase, numeroDoModulo, trilhaDe } from '../data/trilhas'
 import { respostasDe } from '../data/lacunas'
 import { REGRAS } from './config'
 import { aplicarConquistas } from './conquistas'
@@ -57,7 +57,7 @@ export function abrirBau(e: EstadoPerfil, modulo: number, agora: number): Estado
   const ids = FASES.filter((f) => f.modulo === modulo).flatMap((f) => itensDaFase(f.id).map((i) => i.id))
     .sort((a, b) => fracos(b) - fracos(a) || (e.respostas[a]?.em ?? 0) - (e.respostas[b]?.em ?? 0))
     .slice(0, REGRAS.tamanhoRevisao)
-  return novaSessao(e, CHAVE_REVISAO, 'revisao', null, `Baú do módulo ${numeroDe(modulo)} · ${trilhaDe(modulo).leiCurta}`, ids, agora, modulo)
+  return novaSessao(e, CHAVE_REVISAO, 'revisao', null, `Baú do módulo ${numeroDoModulo(modulo)} · ${trilhaDe(modulo).leiCurta}`, ids, agora, modulo)
 }
 
 const trocar = (e: EstadoPerfil, s: Sessao): EstadoPerfil => ({ ...e, sessoes: { ...e.sessoes, [s.chave]: s } })

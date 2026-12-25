@@ -1,4 +1,4 @@
-import { FASES, numeroDe, type Trilha } from '../data/trilhas'
+import { FASES, faseVizinha, type Trilha } from '../data/trilhas'
 import { REGRAS } from './config'
 import { DIA } from './datas'
 import type { EstadoPerfil } from './estado'
@@ -8,7 +8,10 @@ import { porPrioridade, venceu, type CartaoRevisao } from './revisao'
 export type SituacaoFase = 'concluida' | 'atual' | 'bloqueada'
 
 export const faseConcluida = (e: EstadoPerfil, id: number) => Boolean(e.fases[id]?.concluidaEm)
-export const faseLiberada = (e: EstadoPerfil, id: number) => numeroDe(id) === 1 || faseConcluida(e, id) || faseConcluida(e, id - 1)
+export function faseLiberada(e: EstadoPerfil, id: number): boolean {
+  const anterior = faseVizinha(id, -1)
+  return !anterior || faseConcluida(e, id) || faseConcluida(e, anterior.id)
+}
 
 export function situacaoDaFase(e: EstadoPerfil, id: number): SituacaoFase {
   if (faseConcluida(e, id)) return 'concluida'
