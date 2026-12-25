@@ -59,3 +59,7 @@
 .parada-bau b { color: var(--amarelo); }
 .final-trilha { display: grid; justify-items: center; gap: 12px; padding: 30px 24px; text-align: center; font-weight: 600; }
 @media (min-width: 421px) { .rotulo-esquerda .companhia { left: calc(var(--x) + 60px); } .rotulo-direita .companhia { right: calc(100% - var(--x) + 60px); } }
+
+.linha-lei { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.trocar-trilha { display: inline-flex; align-items: center; gap: 4px; flex: none; margin: -7px -6px -5px 0; padding: 7px 8px; border-radius: 9px; color: var(--verde); font-weight: 700; font-size: inherit; white-space: nowrap; }
+.trocar-trilha:hover { background: var(--cartao-2); }
