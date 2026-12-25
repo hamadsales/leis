@@ -35,7 +35,7 @@
 .mini-progresso { display: flex; align-items: center; gap: 9px; } .mini-progresso .barra { height: 7px; }
 
 .formulario { display: grid; gap: 14px; } .formulario fieldset { border: 0; padding: 0; } .formulario legend { padding-bottom: 6px; }
-input:not([type]), select { min-height: 46px; padding: 8px 13px; border-radius: 12px; border: 1.5px solid var(--linha); background: var(--fundo); font-size: 16px; }
+input:not([type]), input[type=password], select { min-height: 46px; padding: 8px 13px; border-radius: 12px; border: 1.5px solid var(--linha); background: var(--fundo); font-size: 16px; }
 .formulario label:first-child { display: grid; gap: 6px; }
 .avatares { display: flex; flex-wrap: wrap; gap: 9px; } .avatares button { padding: 3px; border-radius: 50%; border: 3px solid transparent; } .avatares [aria-pressed=true] { border-color: var(--verde); }
 .chave { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; cursor: pointer; } .chave span { display: grid; } .chave small { color: var(--apagado); }
@@ -49,3 +49,9 @@ input:not([type]), select { min-height: 46px; padding: 8px 13px; border-radius: 
 .em-foco { border-color: var(--roxo); }
 .conferencia { display: grid; gap: 8px; font-weight: 600; }
 .correcao { display: grid; gap: 7px; } .correcao small { display: block; color: var(--apagado); font-weight: 600; } mark { background: #174b36; color: #b9ffdd; border-radius: 5px; padding: 1px 6px; }
+
+.passos { counter-reset: passo; display: grid; gap: 16px; }
+.passos li { position: relative; display: grid; gap: 10px; padding-left: 40px; grid-template-columns: minmax(0, 1fr); }
+.passos li::before { counter-increment: passo; content: counter(passo); position: absolute; left: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--roxo); color: #fff; font-weight: 800; }
+a.botao { text-decoration: none; }
+.estado-nuvem .icone { display: inline-block; vertical-align: -2px; color: var(--verde); }
