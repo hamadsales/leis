@@ -1,3 +1,4 @@
+import { atualizarProgresso } from '../dominio/atualizar'
 import { novoPerfil, type EstadoPerfil } from '../dominio/estado'
 
 /** Tudo o que fica gravado no aparelho: um ou mais perfis e qual está em uso. */
@@ -27,7 +28,7 @@ export function lerPerfil(v: unknown, agora: number): EstadoPerfil | null {
   if (campos.some((c) => v[c] !== undefined && !objeto(v[c]))) return null
   if (v.diasDeEstudo !== undefined && !Array.isArray(v.diasDeEstudo)) return null
   const p = { ...base, ...v } as EstadoPerfil
-  return { ...p, config: { ...base.config, ...p.config } }
+  return atualizarProgresso({ ...p, config: { ...base.config, ...p.config } }, agora)
 }
 
 function lerBanco(texto: string | null, agora: number): Banco | null {
