@@ -8,8 +8,8 @@ interface Arrasto { valor: string; origem: number | null; x: number; y: number; 
 
 const LIMIAR = 7
 
-export function ExercicioLacunas({ exercicio, semente, marcacao, correcao, aoMarcar }: {
-  exercicio: ExercicioLacuna; semente: string; marcacao: Marcacao; correcao: Correcao | null; aoMarcar: (m: Marcacao) => void
+export function ExercicioLacunas({ lei, exercicio, semente, marcacao, correcao, aoMarcar }: {
+  lei: string; exercicio: ExercicioLacuna; semente: string; marcacao: Marcacao; correcao: Correcao | null; aoMarcar: (m: Marcacao) => void
 }) {
   const paragrafos = useMemo(() => paragrafosDe(exercicio), [exercicio])
   const opcoes = useMemo(() => embaralhar([...respostasDe(exercicio), ...exercicio.distratores], semente + exercicio.id), [exercicio, semente])
@@ -92,7 +92,7 @@ export function ExercicioLacunas({ exercicio, semente, marcacao, correcao, aoMar
   return (
     <>
       <article className="cartao cartao-lei">
-        <h2 className="etiqueta">{exercicio.dispositivo}{exercicio.dispositivo.includes(',') ? ',' : ''} da Lei nº 12.153/2009</h2>
+        <h2 className="etiqueta">{exercicio.dispositivo}{exercicio.dispositivo.includes(',') ? ',' : ''} da {lei}</h2>
         {paragrafos.map((p, k) => (
           <p key={k} className="texto-lei">
             {p.map((t, j) => {

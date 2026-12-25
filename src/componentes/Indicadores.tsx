@@ -3,8 +3,10 @@ import { REGRAS } from '../dominio/config'
 import { DIA, diaLocal, maiorSequencia, sequenciaDeDias } from '../dominio/datas'
 import { CONQUISTAS } from '../dominio/conquistas'
 import { msParaProximaVida } from '../dominio/vidas'
+import { montarRevisao } from '../dominio/progresso'
 import { iniciarRevisao, CHAVE_REVISAO } from '../dominio/sessao'
 import { agir, useAgora, usePerfil, useVidas } from '../estado/loja'
+import { trilhaAberta } from '../estado/trilha'
 import { irPara } from '../rotas'
 import { Icone } from './Icone'
 import { Janela } from './Janela'
@@ -16,7 +18,7 @@ export const relogio = (ms: number) => {
 export const numero = (n: number) => n.toLocaleString('pt-BR')
 
 export function abrirRevisao(ids?: string[], titulo?: string) {
-  agir((e, t) => iniciarRevisao(e, t, ids, titulo))
+  agir((e, t) => iniciarRevisao(e, t, ids ?? montarRevisao(e, t, trilhaAberta().fases[0].id), titulo))
   irPara(`/atividade/${CHAVE_REVISAO}`)
 }
 
