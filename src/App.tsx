@@ -3,6 +3,7 @@ import { MODULOS } from './data/modulos'
 import { intervaloDeArtigos } from './data/fases'
 import { cartoesVencidos, percentualDoModulo } from './dominio/progresso'
 import { usePerfil } from './estado/loja'
+import { useSincronizacao } from './estado/sincronizacao'
 import { irPara, useRota } from './rotas'
 import { Bandeira, Icone, type NomeIcone } from './componentes/Icone'
 import { Indicadores } from './componentes/Indicadores'
@@ -39,6 +40,7 @@ function ListaModulos({ atual, aoEscolher }: { atual: number | null; aoEscolher:
 export function App() {
   const rota = useRota()
   const e = usePerfil()
+  const { falha } = useSincronizacao()
   const [modulo, definirModulo] = useState(1)
   const [menu, abrirMenu] = useState(false)
   const mudarModulo = useCallback((m: number) => definirModulo(m), [])
@@ -75,7 +77,7 @@ export function App() {
       <nav className="abas" aria-label="Principal">
         {ABAS.map((a) => (
           <a key={a.rota} href={`#${a.rota}`} aria-current={ativa === a.rota ? 'page' : undefined}>
-            <span className="aba-icone"><Icone nome={a.icone} tamanho={28} />{a.rota === '/revisao' && vencidos > 0 && <i>{vencidos > 99 ? '99+' : vencidos}</i>}</span>{a.nome}
+            <span className="aba-icone"><Icone nome={a.icone} tamanho={28} />{a.rota === '/revisao' && vencidos > 0 && <i>{vencidos > 99 ? '99+' : vencidos}</i>}{a.rota === '/perfil' && (falha === 'token' || falha === 'permissao') && <i aria-label="A sincronização parou">!</i>}</span>{a.nome}
           </a>
         ))}
       </nav>
