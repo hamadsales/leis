@@ -71,6 +71,12 @@ Para atualizar os registros: `node scripts/gerar-registro.ts` e `npx vite-node s
 3. Escreva módulos, fases, lacunas, dicas e explicações em uma pasta nova, como `src/data/lei9099/`, com ids na próxima faixa (201 em diante) e prefixo próprio.
 4. Some a trilha em `src/data/trilhas.ts`, os totais em `src/data/validacao.ts` e as conquistas em `src/dominio/conquistas.ts`.
 
+### O nome antigo
+
+Até 25/12/2026 o repositório se chamava `trilha-12153`. O nome continua, de propósito, nas chaves do navegador e no arquivo do gist: trocar faria o app perder o progresso já salvo. O repositório `hamadsales.github.io` guarda uma página que leva do endereço antigo para o novo.
+
+### Ids
+
 Os ids ficam gravados no progresso de quem estuda. Não mude nem reaproveite os que já foram publicados. A ordem da trilha é a da lista em `fases.ts`, não a dos ids. Se uma divisão já publicada mudar, anote as fases antigas em `antigas`, para `src/dominio/atualizar.ts` reconhecer o que foi concluído.
 
 ## Limites
