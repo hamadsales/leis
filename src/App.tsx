@@ -3,6 +3,7 @@ import { lerArtigo } from './data/artigos'
 import { intervaloDeArtigos, numeroDoModulo, trilhaPorId, type Trilha as DadosDaTrilha } from './data/trilhas'
 import { cartoesVencidos, percentualDoModulo } from './dominio/progresso'
 import { usePerfil } from './estado/loja'
+import { noApk, useConviteAndroid } from './estado/android'
 import { useSincronizacao } from './estado/sincronizacao'
 import { abrirTrilha, useTrilha } from './estado/trilha'
 import { irPara, useRota } from './rotas'
@@ -12,6 +13,7 @@ import { Janela } from './componentes/Janela'
 import { SeletorTrilhas } from './componentes/SeletorTrilhas'
 import { EstadoNuvem } from './componentes/Sincronizacao'
 import { Ajustes } from './paginas/Ajustes'
+import { Android, ConviteAndroid } from './paginas/Android'
 import { Atividade } from './paginas/Atividade'
 import { Lei } from './paginas/Lei'
 import { Perfil } from './paginas/Perfil'
@@ -45,6 +47,7 @@ export function App() {
   const e = usePerfil()
   const { falha } = useSincronizacao()
   const trilha = useTrilha()
+  const convidar = useConviteAndroid()
   const [visto, definirModulo] = useState(1)
   // Ao trocar de trilha, o cartão começa no primeiro módulo dela até a rolagem dizer outra coisa.
   const modulo = trilha.modulos.some((m) => m.id === visto) ? visto : trilha.modulos[0].id
@@ -59,7 +62,7 @@ export function App() {
 
   const paginas: Record<string, React.ReactNode> = {
     '': <Trilha key={`${e.id}/${trilha.id}`} trilha={trilha} aoMudarModulo={mudarModulo} />,
-    revisao: <Revisao />, ranking: <Ranking />, perfil: <Perfil key={e.id} />, ajustes: <Ajustes />, registro: <Registro />,
+    revisao: <Revisao />, ranking: <Ranking />, perfil: <Perfil key={e.id} />, ajustes: <Ajustes />, registro: <Registro />, android: <Android />,
     lei: <Lei trilha={trilhaPorId(parametro) ?? trilha} artigo={segundo ? lerArtigo(segundo) : undefined} />,
   }
   const naTrilha = !(base in paginas) || base === ''
@@ -70,7 +73,7 @@ export function App() {
     else { irPara('/'); setTimeout(() => irAoModulo(m), 60) }
   }
   const mudarTrilha = (t: DadosDaTrilha) => { abrirMenu(false); abrirTrilha(t); if (!naTrilha) irPara('/') }
-  const abaDe: Record<string, string> = { ajustes: '/perfil', registro: '/perfil', lei: '/' }
+  const abaDe: Record<string, string> = { ajustes: '/perfil', registro: '/perfil', lei: '/', android: '/' }
   const ativa = abaDe[base] ?? `/${base}`
 
   return (
@@ -89,7 +92,7 @@ export function App() {
         ))}
       </nav>
       <main className="conteudo">
-        {naTrilha && <div className="fixo"><CartaoModulo modulo={modulo} /><EstadoNuvem /></div>}
+        {naTrilha && <div className="fixo"><CartaoModulo modulo={modulo} /><EstadoNuvem />{convidar && <ConviteAndroid />}</div>}
         {paginas[base] ?? paginas['']}
       </main>
       <aside className="lateral"><h2>Trilhas</h2><SeletorTrilhas aoEscolher={mudarTrilha} /><h2>Módulos</h2><ListaModulos trilha={trilha} atual={naTrilha ? modulo : null} aoEscolher={escolher} /></aside>
@@ -102,6 +105,7 @@ export function App() {
             <button onClick={() => { abrirMenu(false); irPara('/lei') }}><Icone nome="livro" /> Texto da lei</button>
             <button onClick={() => { abrirMenu(false); irPara('/registro') }}><Icone nome="escudo" /> Fontes e correções</button>
             <button onClick={() => { abrirMenu(false); irPara('/ajustes') }}><Icone nome="engrenagem" /> Ajustes</button>
+            {!noApk && <button onClick={() => { abrirMenu(false); irPara('/android') }}><Icone nome="baixar" /> Aplicativo para Android</button>}
           </div>
         </Janela>
       )}
