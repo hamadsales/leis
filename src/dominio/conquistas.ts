@@ -22,12 +22,26 @@ const perfeitas = (e: EstadoPerfil) => FASES.filter((f) => faseConcluida(e, f.id
 const nivel = (id: string, icone: Conquista['icone'], valor: Conquista['valor'], itens: [meta: number, titulo: string, descricao: string][]): Conquista[] =>
   itens.map(([meta, titulo, descricao]) => ({ id: `${id}-${meta}`, titulo, descricao, icone, meta, valor }))
 
-const [L12153, L9099] = [trilhaPorId('12153')!, trilhaPorId('9099')!]
+const [L12153, L9099, L1111, R963, R850] = ['12153', '9099', '1111', '963', '850'].map((id) => trilhaPorId(id)!)
 const da = (t: Trilha, cs: Conquista[]): Conquista[] => cs.map((c) => ({ ...c, trilha: t.id }))
 const modulos = (t: Trilha): Conquista[] => t.modulos.map((m) => ({
   id: `modulo-${m.id}`, titulo: `Módulo ${numeroDoModulo(m.id)}`, descricao: `Conclua o módulo ${m.titulo.toLowerCase()}`,
   icone: 'trofeu', meta: 1, valor: (e) => (moduloConcluido(e, m.id) ? 1 : 0),
 }))
+
+/** Conjunto padrão de uma trilha: todos os artigos, metade e total das questões, módulos e trilha inteira. */
+const completa = (t: Trilha, leitor: string, guardiao: string): Conquista[] => {
+  const [arts, qs] = [t.fases.filter((f) => f.tipo === 'artigo').length, t.questoes.length - t.anuladas.length - t.foraDoRecorte.length]
+  return da(t, [
+    ...nivel(`${t.id}-artigos`, 'livro', (e) => artigos(e, t), [[arts, leitor, `Conclua os ${arts} artigos`]]),
+    ...nivel(`${t.id}-questoes`, 'alvo', (e) => questoes(e, t), [
+      [Math.floor(qs / 2), 'Meio caderno', `Tenha ${Math.floor(qs / 2)} questões certas`],
+      [qs, 'Caderno fechado', `Tenha as ${qs} questões certas`],
+    ]),
+    ...modulos(t),
+    { id: `${t.id}-completa`, titulo: guardiao, descricao: `Conclua as ${t.fases.length} fases da trilha`, icone: 'trofeu', meta: t.fases.length, valor: (e) => fasesConcluidas(e, t) },
+  ])
+}
 
 /** Os ids ficam gravados no progresso de quem já ganhou: não mude nem reaproveite. */
 export const CONQUISTAS: Conquista[] = [
@@ -69,6 +83,9 @@ export const CONQUISTAS: Conquista[] = [
     ...modulos(L9099),
     { id: '9099-recorte-completo', titulo: 'Guardião dos Juizados', descricao: 'Conclua as 62 fases da trilha', icone: 'trofeu', meta: L9099.fases.length, valor: (e) => fasesConcluidas(e, L9099) },
   ]),
+  ...completa(L1111, 'Letra da carreira', 'Guardião da Carreira'),
+  ...completa(R963, 'Leitor do eproc', 'Guardião do eproc'),
+  ...completa(R850, 'Leitor do teletrabalho', 'Guardião do Teletrabalho'),
 ]
 
 /** Conquistas gerais e, depois, as de cada trilha. */
