@@ -50,7 +50,7 @@ export function ExercicioQuestao({ trilha, questao, marcacao, correcao, aoMarcar
           <p>{c.texto}</p>
           {c.observacao && <p className="apagado">{c.observacao}</p>}
           {c.artigos.map((a) => <details key={a}><summary>Texto do art. {ordinal(a)}</summary><TextoArtigo trilha={trilha} artigo={a} /></details>)}
-          <p className="nota-fonte">Gabarito do caderno TEC Concursos. A explicação foi escrita para este app com base na lei; não é comentário da banca.</p>
+          <p className="nota-fonte">Gabarito do caderno {trilha.caderno}. A explicação foi escrita para este app com base na norma; não é comentário da banca.</p>
         </section>
       )}
     </>
