@@ -148,7 +148,7 @@ describe('sessão', () => {
       expect(e.sessoes.revisao.resumo!.xp - soma).toBe(pago)
     }
   })
-  it('percorre as duas trilhas inteiras, uma sem depender da outra', () => {
+  it('percorre as cinco trilhas inteiras, uma sem depender da outra', () => {
     const [a, b] = TRILHAS
     for (const f of b.fases) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
     expect([percentualGeral(e, a), percentualGeral(e, b)]).toEqual([0, 100])
@@ -156,6 +156,12 @@ describe('sessão', () => {
     for (const c of ['9099-recorte-completo', 'modulo-120', '9099-questoes-70', '9099-artigos-44', 'perfeitas-10']) expect(e.conquistas[c], c).toBeTruthy()
     for (const c of ['lei-completa', 'questoes-68', 'artigos-28', 'modulo-1']) expect(e.conquistas[c], c).toBeFalsy()
     for (const f of a.fases) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
+    for (const t of TRILHAS.slice(2)) {
+      expect(percentualGeral(e, t)).toBe(0)
+      for (const f of t.fases) expect(jogar(f.id).aprovado, `fase ${f.id}`).toBe(true)
+      expect(estatisticas(e, t)).toMatchObject({ questoesCertas: t.questoes.length, questoesErradas: 0, aproveitamento: 100 })
+      for (const c of [`${t.id}-completa`, `${t.id}-questoes-${t.questoes.length}`, `${t.id}-artigos-${t.texto.length}`, `modulo-${t.modulos.at(-1)!.id}`]) expect(e.conquistas[c], c).toBeTruthy()
+    }
     expect(percentualGeral(e)).toBe(100)
     expect(Object.keys(e.respostas)).toHaveLength(ITENS.size)
     expect(estatisticas(e, a)).toMatchObject({ questoesCertas: 68, questoesErradas: 0, aproveitamento: 100 })
