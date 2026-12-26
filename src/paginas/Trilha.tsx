@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ordinal } from '../data/artigos'
+import { codigoDoArtigo, ordinal } from '../data/artigos'
 import { intervaloDeArtigos, moduloDe, numeroDaFase, numeroDoModulo, trilhaDe, type Trilha as DadosDaTrilha } from '../data/trilhas'
 import type { Fase } from '../data/tipos'
 import { REGRAS } from '../dominio/config'
@@ -92,7 +92,7 @@ function DetalheFase({ fase, aoFechar }: { fase: Fase; aoFechar: () => void }) {
   }
   return (
     <Janela titulo={`${prefixo(fase)}: ${fase.titulo}`} aoFechar={aoFechar}>
-      <p className="apagado">Fase {numeroDaFase(fase.id)} · {n} {fase.tipo === 'artigo' ? 'exercícios de lacunas' : 'questões do caderno TEC Concursos'}{nivel(fase)}</p>
+      <p className="apagado">Fase {numeroDaFase(fase.id)} · {n} {fase.tipo === 'artigo' ? 'exercícios de lacunas' : `questões do caderno ${trilhaDe(fase.id).caderno}`}{nivel(fase)}</p>
       {s === 'bloqueada' ? <p>Conclua a fase {numeroDaFase(fase.id) - 1} para liberar esta.</p> : (
         <>
           <p>{s === 'concluida' ? <>Melhor resultado: <strong>{p.melhorPercentual}%</strong>. Refazer é treino: vale XP de revisão e não custa corações.</>
@@ -107,7 +107,7 @@ function DetalheFase({ fase, aoFechar }: { fase: Fase; aoFechar: () => void }) {
           {aberta && !travada && <button className="botao botao-discreto" onClick={() => abrir(true)}>Recomeçar do início</button>}
         </>
       )}
-      {fase.tipo === 'artigo' && <button className="botao botao-discreto" onClick={() => irPara(`/lei/${trilhaDe(fase.id).id}/${ordinal(fase.artigo).replace('º', '')}`)}>Ler o artigo na lei</button>}
+      {fase.tipo === 'artigo' && <button className="botao botao-discreto" onClick={() => irPara(`/lei/${trilhaDe(fase.id).id}/${codigoDoArtigo(fase.artigo)}`)}>Ler o texto do artigo</button>}
     </Janela>
   )
 }

@@ -43,6 +43,15 @@ export function Registro() {
         <p>Texto em vigor no Portal do Planalto, igual ao da Câmara dos Deputados; Código Penal, Código de Processo Penal, Código de Processo Civil, ECA e Lei nº 11.340/2006 no Planalto; súmulas e decisões do STF e do STJ citadas nas explicações; caderno TEC Concursos com 72 questões da VUNESP e gabarito.</p>
         <p className="apagado">Para esta lei não houve PDF de planejamento: a divisão em módulos e fases, os níveis de dificuldade e os exercícios de fixação foram feitos para o app, com base na lei. O título impresso no caderno diz “Lei 9.099/15”; a lei é de 1995.</p>
         <p className="apagado">O caderno só tem questões da parte criminal. Por isso os arts. 3º a 19 têm exercícios de lacunas, mas não têm fases de questões.</p>
+        <h3>Lei Complementar nº 1.111/2010 (Plano de Cargos e Carreiras)</h3>
+        <p>PDF da lei enviado para a trilha, conferido com o texto compilado do site da Assembleia Legislativa; caderno NEAF Questões com 25 questões e gabarito.</p>
+        <p className="apagado">Entraram todos os artigos, inclusive o 37-A, o 37-B e os três das Disposições Transitórias. Os anexos (tabelas de cargos e vencimentos) ficaram de fora.</p>
+        <h3>Resolução TJSP nº 963/2025 (eproc)</h3>
+        <p>Relatório de legislação enviado para a trilha, igual ao texto do portal de legislação do TJSP; caderno NEAF Questões com 44 questões e gabarito.</p>
+        <h3>Resolução TJSP nº 850/2021 (teletrabalho)</h3>
+        <p>Relatório de legislação enviado para a trilha, igual ao texto compilado do portal de legislação do TJSP; caderno NEAF Questões com 42 questões e gabarito.</p>
+        <p className="apagado">No caderno, a questão 14 repete a 1, e a 15 repete a 2. Todas foram mantidas, em fases diferentes.</p>
+        <p className="apagado">Nestas três trilhas também não houve PDF de planejamento: módulos, fases, níveis, exercícios de fixação e explicações foram feitos para o app.</p>
         <p className="apagado">Erros de digitação dos cadernos foram mantidos. As explicações não são comentários da banca.</p>
       </section>
       <section className="secao">
