@@ -1,7 +1,7 @@
 {
-  "name": "Trilha dos Juizados — Leis 12.153 e 9.099",
+  "name": "Trilha dos Juizados — Juizados e normas do TJSP",
   "short_name": "Trilha Juizados",
-  "description": "Estude as Leis nº 12.153/2009 e nº 9.099/1995 (arts. 3º a 19, 60 a 83, 88 e 89) artigo por artigo, com lacunas, questões de concurso e revisão espaçada.",
+  "description": "Estude as Leis nº 12.153/2009 e nº 9.099/1995, a Lei Complementar paulista nº 1.111/2010 e as Resoluções TJSP nº 963/2025 (eproc) e nº 850/2021 (teletrabalho), artigo por artigo, com lacunas, questões e revisão espaçada.",
   "lang": "pt-BR",
   "id": "./",
   "start_url": "./",
