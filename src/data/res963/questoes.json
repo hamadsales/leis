@@ -1,0 +1,1551 @@
+[
+ {
+  "numero": 1,
+  "tecId": "Q8255",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Em um processo criminal que tramita pelo eproc, o Ministério Público interpôs recurso em sentido estrito contra decisão do juízo de primeiro grau, recurso que será julgado pelo Tribunal de Justiça. De acordo com a Resolução TJSP nº 963/2025, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "O recurso em sentido estrito tramitará nos próprios autos do processo originário, que serão remetidos ao Tribunal."
+   },
+   {
+    "letra": "B",
+    "texto": "A distribuição do recurso por dependência ao processo originário deverá ser providenciada pela serventia do juízo de primeiro grau."
+   },
+   {
+    "letra": "C",
+    "texto": "O recurso em sentido estrito julgado em segundo grau deverá tramitar em autos próprios, cabendo ao interessado providenciar sua distribuição por dependência ao processo originário."
+   },
+   {
+    "letra": "D",
+    "texto": "Se houver necessidade de redistribuição em primeiro grau, ela será feita pela distribuição central, vedada sua realização pelo próprio juízo."
+   },
+   {
+    "letra": "E",
+    "texto": "Os recursos no eproc são distribuídos manualmente pela secretaria do Tribunal, conforme a ordem de chegada."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 2,
+  "tecId": "Q8254",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Em uma vara que já opera pelo eproc, o diretor de serviço orientou os servidores a lavrar certidões manuais de todos os eventos gerados automaticamente pelo sistema, como publicação de pauta e trânsito em julgado, e a enviar e-mail às partes informando cada evento. À luz da Resolução TJSP nº 963/2025, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A orientação está correta, pois os eventos registrados no sistema somente produzem efeitos após certificação manual pela unidade."
+   },
+   {
+    "letra": "B",
+    "texto": "A publicação de pauta e o trânsito em julgado são os únicos eventos que exigem certificação manual pela unidade judicial."
+   },
+   {
+    "letra": "C",
+    "texto": "Os eventos realizados pelo sistema devem ser comunicados por mensagem eletrônica às partes, sob pena de nulidade."
+   },
+   {
+    "letra": "D",
+    "texto": "A certificação manual de eventos automáticos é vedada em qualquer hipótese, ainda que haja interrupção na funcionalidade de geração automática."
+   },
+   {
+    "letra": "E",
+    "texto": "Os eventos registrados na movimentação do processo equivalem à certificação da prática do ato processual para todos os fins de direito, e a certificação manual dos eventos automáticos só ocorre durante eventual interrupção da funcionalidade de geração automática."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 3,
+  "tecId": "Q8253",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Durante correição em uma vara que utiliza o eproc, verificou-se que determinada juntada de documento havia sido feita indevidamente e que um servidor havia retificado um evento processual. Conforme a Resolução TJSP nº 963/2025, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Toda movimentação gerada no eproc é registrada com a data, o horário e a identificação do usuário que lhe deu causa, sendo de exclusiva responsabilidade do usuário identificado a movimentação processual registrada."
+   },
+   {
+    "letra": "B",
+    "texto": "As anulações e retificações de eventos realizadas por usuários internos dispensam registro no histórico do processo."
+   },
+   {
+    "letra": "C",
+    "texto": "Os documentos indevidamente anexados podem ser desentranhados pelo próprio servidor, independentemente de determinação judicial."
+   },
+   {
+    "letra": "D",
+    "texto": "A movimentação processual registrada no sistema é de responsabilidade solidária do usuário e do Tribunal de Justiça."
+   },
+   {
+    "letra": "E",
+    "texto": "O sistema registra apenas a data da movimentação, sem identificação do usuário, para preservar o sigilo funcional."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 4,
+  "tecId": "Q8252",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "A Resolução TJSP nº 963/2025 classifica os usuários do sistema eproc em internos e externos. Sobre essa classificação, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Estagiários e voluntários autorizados pelo Tribunal são usuários externos do sistema."
+   },
+   {
+    "letra": "B",
+    "texto": "Membros do Ministério Público e defensores públicos são usuários internos do sistema."
+   },
+   {
+    "letra": "C",
+    "texto": "Peritos e leiloeiros não são usuários do eproc, pois atuam apenas como auxiliares eventuais do juízo."
+   },
+   {
+    "letra": "D",
+    "texto": "São usuários internos, entre outros, magistrados, servidores, estagiários e voluntários; e externos, entre outros, partes, advogados, membros do Ministério Público, policiais, peritos e leiloeiros, com acesso às funcionalidades conforme o perfil atribuído."
+   },
+   {
+    "letra": "E",
+    "texto": "Todos os usuários, internos ou externos, têm acesso às mesmas funcionalidades do sistema, em respeito ao princípio da isonomia."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 5,
+  "tecId": "Q8251",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "O advogado Henrique, com prazo em curso, protocolou uma contestação no sistema processual antigo, embora o processo tramitasse no eproc. Ao perceber o equívoco, já encerrado o prazo, alegou que caberia ao cartório redirecionar a peça ao sistema correto. Considerando a Resolução TJSP nº 963/2025, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A unidade judicial deve redirecionar a petição ao sistema correto, preservando a data do protocolo original."
+   },
+   {
+    "letra": "B",
+    "texto": "A identificação do sistema processual correto e a prática do respectivo ato processual competem exclusivamente ao peticionante, sob pena de não produção dos respectivos efeitos jurídicos."
+   },
+   {
+    "letra": "C",
+    "texto": "O ato é válido, pois, pelo princípio da instrumentalidade das formas, o juiz deve aproveitar a peça protocolada no sistema equivocado."
+   },
+   {
+    "letra": "D",
+    "texto": "A responsabilidade pela identificação do sistema correto é compartilhada entre o peticionante e a Presidência do Tribunal."
+   },
+   {
+    "letra": "E",
+    "texto": "Protocolada a peça no sistema errado, o prazo é devolvido automaticamente ao advogado."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 6,
+  "tecId": "Q6697",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "No último dia do prazo recursal, cinco advogados praticaram atos processuais no sistema eproc. As seguintes situações foram registradas:",
+   "- Stuart iniciou o envio do recurso às 23h57, mas a transmissão integral ao sistema somente foi concluída às 00h02 do dia seguinte.",
+   "- Leslie transmitiu integralmente sua apelação às 23h59min58s, conforme horário oficial de Brasília registrado pelo sistema eproc.",
+   "- Wil Wheaton alegou que seu recurso deveria ser considerado tempestivo porque acessou o sistema às 23h40, embora a transmissão da petição tenha sido concluída apenas às 00h05.",
+   "- Prya protocolou uma petição intermediária e imprimiu a tela do processo em que constava a juntada do documento.",
+   "- Zack sustentou que o horário registrado pelo relógio de seu computador, que marcava 23h58, deveria prevalecer sobre o horário registrado pelo sistema eproc.",
+   "Nos termos da Resolução nº 963/2025 do TJSP, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Apenas as situações de Leslie e Prya estão de acordo com a Resolução."
+   },
+   {
+    "letra": "B",
+    "texto": "Apenas as situações de Stuart, Leslie e Prya estão de acordo com a Resolução."
+   },
+   {
+    "letra": "C",
+    "texto": "Apenas as situações de Wil Wheaton e Zack estão de acordo com a Resolução."
+   },
+   {
+    "letra": "D",
+    "texto": "Apenas a situação de Leslie está de acordo com a Resolução, pois a impressão da tela do processo não possui valor como comprovante da prática do ato."
+   },
+   {
+    "letra": "E",
+    "texto": "Todas as situações estão de acordo com a Resolução."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 7,
+  "tecId": "Q6696",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Nos termos da Resolução nº 963/2025 do Tribunal de Justiça do Estado de São Paulo, acerca da governança do sistema eproc, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Compete ao Núcleo de Gestão Técnica (NGT) atuar como órgão coordenador da governança do sistema eproc e como interlocutor das demandas locais a serem incorporadas à versão nacional, cabendo ao Comitê Gestor do eproc (CGe) apenas subsidiá-lo com informações de natureza tecnológica."
+   },
+   {
+    "letra": "B",
+    "texto": "Incumbe ao Núcleo de Gestão Negocial (NGN) subsidiar o Comitê Gestor do eproc (CGe) com informações necessárias sobre as demandas submetidas à sua decisão, pela ótica negocial do sistema, enquanto o Núcleo de Gestão Técnica (NGT) exerce idêntica função sob a ótica tecnológica."
+   },
+   {
+    "letra": "C",
+    "texto": "A interlocução com entidades externas e o recebimento de demandas apresentadas por usuários externos competem ao Comitê Gestor do eproc (CGe), que exerce o primeiro filtro de pertinência e relevância."
+   },
+   {
+    "letra": "D",
+    "texto": "O NGN é composto, no mínimo, por dois servidores da Secretaria de Tecnologia da Informação e um da Secretaria de Governança de Sistemas, ao passo que o NGT é integrado por representantes da Secretaria Judiciária, da Secretaria de Gestão de Pessoas e da Corregedoria."
+   },
+   {
+    "letra": "E",
+    "texto": "A composição, as atribuições e o funcionamento do CGe, do NGN e do NGT são disciplinados por Provimento do Conselho Superior da Magistratura."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 8,
+  "tecId": "Q6695",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "De acordo com a Resolução nº 963/2025 do Tribunal de Justiça do Estado de São Paulo, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Havendo necessidade de comprovação de evento ocorrido em processo eletrônico, a parte deverá requerer a expedição de certidão de objeto e pé, sendo vedada a utilização da funcionalidade \"certidão narratória\" para essa finalidade."
+   },
+   {
+    "letra": "B",
+    "texto": "A classificação de sigilo de processo ou documento somente poderá ser determinada pelo juiz, sendo vedada sua indicação pelo peticionante."
+   },
+   {
+    "letra": "C",
+    "texto": "Nos agravos de instrumento oriundos de processos que tramitam no eproc, o agravante deverá instruir obrigatoriamente o recurso com cópias de todas as peças essenciais do processo de primeiro grau, ainda que já estejam disponíveis no sistema eletrônico."
+   },
+   {
+    "letra": "D",
+    "texto": "Interposto agravo de instrumento contra decisão proferida em processo que tramita no eproc, o sistema registrará automaticamente sua interposição no processo de primeiro grau, servindo esse registro como comprovação da interposição do recurso."
+   },
+   {
+    "letra": "E",
+    "texto": "As apelações interpostas em processos eletrônicos que tramitam no eproc serão autuadas em autos apartados no tribunal, recebendo nova numeração para processamento em segundo grau."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 9,
+  "tecId": "Q6694",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Em uma terça-feira, considerada dia de expediente forense, diversos advogados tinham prazo final para protocolar petições no sistema eproc. Na mesma data, foram registradas as seguintes ocorrências:",
+   "I – Sheldon não conseguiu acessar o sistema entre 10h40 e 11h20, em razão de indisponibilidade decorrente de manutenção do eproc.",
+   "II - Amy foi impedida de protocolar sua petição porque o sistema permaneceu indisponível das 22h20 às 22h55.",
+   "III - Howard tentou protocolar sua manifestação às 23h40, mas o sistema permaneceu indisponível até as 23h55.",
+   "IV - Bernadete não conseguiu peticionar às 20h, porque sua conexão com a internet apresentou falha, embora o sistema eproc estivesse funcionando normalmente.",
+   "À luz da Resolução nº 963/2025 do TJSP, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Apenas os prazos de Amy e Howard serão prorrogados para o primeiro dia útil seguinte à retomada do funcionamento do sistema."
+   },
+   {
+    "letra": "B",
+    "texto": "Apenas o prazo de Howard será prorrogado, pois a indisponibilidade ocorrida entre 23h01 e 00h00, ainda que por poucos minutos, produz esse efeito."
+   },
+   {
+    "letra": "C",
+    "texto": "Os prazos de Sheldon, Amy e Howard serão prorrogados, mas o de Bernadete não."
+   },
+   {
+    "letra": "D",
+    "texto": "Apenas o prazo de Amy será prorrogado, pois a indisponibilidade superior a 30 minutos entre 12h e 23h é suficiente para a prorrogação."
+   },
+   {
+    "letra": "E",
+    "texto": "Todos os prazos serão prorrogados, pois qualquer indisponibilidade do sistema ou dificuldade técnica do usuário impede o transcurso do prazo processual."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 10,
+  "tecId": "Q6693",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Nos termos da Resolução nº 963/2025 do Tribunal de Justiça do Estado de São Paulo, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Implantado o sistema eproc em determinada competência de uma unidade judiciária, o ajuizamento de novos processos poderá ocorrer tanto no eproc quanto no sistema legado, durante o período de adaptação fixado pela Presidência."
+   },
+   {
+    "letra": "B",
+    "texto": "Os processos que tramitam no sistema legado admitem o protocolo de petições intermediárias, incidentes e recursos tanto no sistema legado quanto no eproc, a critério do peticionante."
+   },
+   {
+    "letra": "C",
+    "texto": "A identificação do sistema processual adequado para a prática do ato compete ao órgão judicial, não podendo eventual equívoco do peticionante impedir a produção de efeitos jurídicos."
+   },
+   {
+    "letra": "D",
+    "texto": "Os processos ajuizados antes da implantação do sistema eproc, bem como os recursos, incidentes e processos dependentes ou conexos, continuarão tramitando no sistema legado até seu encerramento, ressalvada a hipótese de migração."
+   },
+   {
+    "letra": "E",
+    "texto": "A migração de processos do sistema legado para o eproc será disciplinada por ato exclusivo da Presidência do Tribunal de Justiça."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 11,
+  "tecId": "Q6692",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Durante a implantação do sistema eproc em determinada comarca do Tribunal de Justiça de São Paulo, verificaram-se as seguintes situações:",
+   "I. Leonard, servidor com perfil de gestor do sistema, foi removido para outra unidade judiciária. Apesar disso, manteve acesso ao eproc da unidade anterior por vários dias, porque seu sucessor entendeu que a desabilitação do acesso poderia ser realizada a qualquer tempo.",
+   "II. Penny, diretora com perfil de gestora do sistema, foi substituída em razão de férias. Antes de se afastar, realizou o credenciamento e a habilitação de sua substituta nas funcionalidades de gerenciamento do eproc.",
+   "III. Emily, servidora do TJSP, afirmou que a atribuição de determinado perfil no eproc lhe assegurava, automaticamente, o exercício da função correspondente para todos os efeitos administrativos.",
+   "IV. Rajesh, advogado regularmente credenciado como usuário externo, solicitou a desabilitação de seu acesso ao sistema, sendo o pedido indeferido sob o fundamento de que apenas decisão judicial poderia determinar essa providência.",
+   "À luz da Resolução nº 963/2025 do TJSP, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Apenas as situações II e III estão em conformidade com a Resolução."
+   },
+   {
+    "letra": "B",
+    "texto": "Apenas as situações I e IV estão em desconformidade com a Resolução."
+   },
+   {
+    "letra": "C",
+    "texto": "Apenas as situações II e IV estão em conformidade com a Resolução."
+   },
+   {
+    "letra": "D",
+    "texto": "Apenas a situação II está em conformidade com a Resolução."
+   },
+   {
+    "letra": "E",
+    "texto": "Todas as situações estão em desconformidade com a Resolução."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 12,
+  "tecId": "Q6691",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Nos termos da Resolução nº 963/2025 do Tribunal de Justiça do Estado de São Paulo, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "As apelações interpostas em processos eletrônicos que tramitam no eproc serão processadas em autos apartados, com nova numeração no tribunal, cabendo ao recorrente instruí-las com todas as peças essenciais do processo de primeiro grau."
+   },
+   {
+    "letra": "B",
+    "texto": "Os agravos de instrumento oriundos de processos que tramitam no eproc serão interpostos diretamente no sistema do tribunal competente, em qualquer hipótese, dispensando-se o uso do sistema de primeiro grau."
+   },
+   {
+    "letra": "C",
+    "texto": "Compete ao peticionante classificar corretamente a petição quanto à classe, ao assunto e ao tipo processuais, bem como revisar todas as informações antes do envio, assumindo a responsabilidade por eventuais erros; além disso, a apelação será processada nos próprios autos, enquanto o agravo de instrumento será processado em autos apartados, com nova numeração."
+   },
+   {
+    "letra": "D",
+    "texto": "As petições iniciais, recursos e demais atos dependem de distribuição manual pela unidade judicial competente, cabendo ao magistrado verificar previamente eventual prevenção antes da distribuição."
+   },
+   {
+    "letra": "E",
+    "texto": "O agravante deverá instruir o agravo de instrumento com todas as peças constantes do processo de primeiro grau, sendo dispensada apenas a indicação da decisão agravada e do evento que gerou sua intimação."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 13,
+  "tecId": "Q5355",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Considerando os dispositivos da Resolução 963/2025, é correto afirmar:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Entre outros princípios, a utilização e implementação do sistema EPROC no TJSP deve observar o desenvolvimento colaborativo, o pragmatismo e a efetividade, além da adoção das estratégias necessárias para a sustentação do sistema."
+   },
+   {
+    "letra": "B",
+    "texto": "A governança do sistema é exercida pela Corregedoria-Geral do EPROC (CGE), pelo Núcleo de Gestão Negocial (NGN) e pelo Núcleo de Gestão Técnica (NGT)."
+   },
+   {
+    "letra": "C",
+    "texto": "Após implantado o sistema EPROC na competência da unidade judiciária, os processos anteriores, ajuizados através do sistema legado, serão gradativa e obrigatoriamente migrados ao EPROC."
+   },
+   {
+    "letra": "D",
+    "texto": "Regra de negócio do sistema EPROC que permita, de forma concomitante, a automação de rotinas que aumentem a produtividade e a eliminação daquelas que não agreguem valor ao fluxo processual atende aos princípios da Resolução."
+   },
+   {
+    "letra": "E",
+    "texto": "Ao priorizar a adoção de medidas para o desenvolvimento de soluções locais para o EPROC, o Núcleo de Gestão Técnica do TJSP está agindo conforme os princípios da Resolução."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 14,
+  "tecId": "Q5297",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Sobre os dispositivos da Resolução 963/2025, é incorreto afirmar:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "O sistema eproc será acessado por meio da rede mundial de computadores, e os atos só poderão ser assinados com certificado digital emitido pela própria instituição."
+   },
+   {
+    "letra": "B",
+    "texto": "A indisponibilidade do sistema EPROC estará caracterizada quando a interrupção de acesso ao sistema decorrer de falha ou manutenção nos equipamentos e programas do Tribunal de Justiça do Estado de São Paulo, e estiver devidamente certificada pelo administrador do sistema eproc."
+   },
+   {
+    "letra": "C",
+    "texto": "A pesquisa de informações e a inclusão ou exclusão de dados em cadastros, entre outras providências semelhantes, cujo cumprimento se realize via acesso a sistemas de terceiros, ocorrerão via integração destes ao sistema judicial."
+   },
+   {
+    "letra": "D",
+    "texto": "Será considerado tempestivo o ato processual transmitido, integralmente, até as 24 horas do último dia do prazo."
+   },
+   {
+    "letra": "E",
+    "texto": "Havendo necessidade de documento comprobatório de evento do processo eletrônico, deverá a parte utilizar a funcionalidade “certidão narratória”, que terá a mesma validade de certidão de objeto e pé."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 15,
+  "tecId": "Q5296",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Considere:",
+   "I. Garantir que os dispositivos utilizados atendam aos requisitos técnicos do sistema, incluindo conexão na rede mundial de computadores estável e funcional.",
+   "II. Comunicar, em até setenta e duas horas, falhas ou vulnerabilidades identificadas, contribuindo para a segurança e continuidade do sistema.",
+   "III. Adotar as estratégias necessárias para a sustentação e o desenvolvimento do sistema.",
+   "IV. abster-se de práticas que causem sobrecarga ao sistema, incluindo o uso não autorizado, por usuários externos, de robôs de consulta.",
+   "Nos termos da Resolução 963/2025, constituem diretrizes gerais a serem observadas pelos usuários do sistema EPROC aquelas contidas nos itens:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "I e IV."
+   },
+   {
+    "letra": "B",
+    "texto": "I, III e IV."
+   },
+   {
+    "letra": "C",
+    "texto": "I, II e IV."
+   },
+   {
+    "letra": "D",
+    "texto": "I, II e III."
+   },
+   {
+    "letra": "E",
+    "texto": "III."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 16,
+  "tecId": "Q5295",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Em um despacho interno, um diretor de secretaria afirmou que o Comitê Gestor do EPROC (CGE) é o órgão coordenador da governança do eproc no TJSP e interlocutor com entidades externas. Um colega complementou, dizendo que o Núcleo de Gestão Técnica - NGT irá subsidiar o CGe com informações sob a ótica tecnológica. Com base na Resolução TJSP nº 963/2025, conclui-se que:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Ambos estão certos em suas afirmações."
+   },
+   {
+    "letra": "B",
+    "texto": "O diretor está errado, pois o CGe é o órgão coordenador da governança e responsável pela interlocução das demandas locais a serem incorporadas à versão nacional."
+   },
+   {
+    "letra": "C",
+    "texto": "O colega está errado, já que tal mister cabe ao Núcleo de Gestão Negocial - NGN."
+   },
+   {
+    "letra": "D",
+    "texto": "O diretor está errado, pois a coordenação incumbe ao Comitê Interinstitucional."
+   },
+   {
+    "letra": "E",
+    "texto": "O colega está errado, pois o NGT apresentará as informações, sob a ótica tecnológica, diretamente à coordenação nacional do sistema."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 17,
+  "tecId": "Q5294",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Assinale a alternativa que está em conformidade com o disposto na Resolução 963/2025."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A indicação de sigilo a processo ou documento é de competência exclusiva do juízo onde tramita o processo."
+   },
+   {
+    "letra": "B",
+    "texto": "As apelações relativas a processos que tramitam no EPROC devem ser interpostas no sistema de primeiro grau, e serão processadas em autos apartados com nova numeração."
+   },
+   {
+    "letra": "C",
+    "texto": "Os agravos de instrumento tirados de processos que tramitam no EPROC serão processados nos próprios autos, que serão remetidos pelo juízo ao Tribunal competente."
+   },
+   {
+    "letra": "D",
+    "texto": "O recurso em sentido estrito, em processo criminal, tramitará em autos próprios distribuídos por dependência ao processo originário."
+   },
+   {
+    "letra": "E",
+    "texto": "Os eventos registrados na movimentação do processo eletrônico deverão ser acompanhados de certidão, especialmente aqueles que influem na contagem de prazos."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 18,
+  "tecId": "Q5293",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Rachel é advogada e não tem muita familiaridade com a operação do sistema EPROC do TJSP. Procurada por um cliente, precisa protocolar uma ação de cobrança. Diante dessa situação, de acordo com a Resolução 963/2025:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Para saber qual sistema está em uso na comarca, Rachel deve consultar o cronograma de implementação e migração do EPROC, divulgado pelo Comitê Gestor do sistema."
+   },
+   {
+    "letra": "B",
+    "texto": "Se o EPROC já estiver implantado, na competência cível, Rachel deve, obrigatoriamente, utilizar esse sistema."
+   },
+   {
+    "letra": "C",
+    "texto": "Se o EPROC for implantado na competência cível após o ajuizamento da ação, Rachel deverá providenciar o download das peças principais do processo e peticionar ao juízo requerendo que a tramitação passe a ocorrer através do EPROC."
+   },
+   {
+    "letra": "D",
+    "texto": "Para utilizar o EPROC, Rachel deve solicitar seu cadastramento, como usuária externa, ao Diretor da vara onde tramita o processo."
+   },
+   {
+    "letra": "E",
+    "texto": "Havendo indisponibilidade do EPROC, Rachel tem a faculdade de realizar o protocolo de sua inicial através de petição física."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 19,
+  "tecId": "Q5292",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "De acordo com a Resolução TJSP nº 963/2025, assinale a alternativa correta sobre a prorrogação de prazos em razão da indisponibilidade do sistema eproc."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A indisponibilidade ocorrida por 70 minutos, das 12h30 às 12h50 e das 15h00 às 15h50 de um dia útil, prorroga automaticamente todos os prazos que se venceriam nessa data."
+   },
+   {
+    "letra": "B",
+    "texto": "A indisponibilidade ocorrida no domingo, por qualquer período, acarreta prorrogação automática do prazo."
+   },
+   {
+    "letra": "C",
+    "texto": "Qualquer indisponibilidade ocorrida entre 12h00 e 23h00 de um dia útil acarreta prorrogação automática de prazo."
+   },
+   {
+    "letra": "D",
+    "texto": "A indisponibilidade decorrente de falta de internet do usuário ocorrida após as 23 horas, em um dia útil, prorroga automaticamente o prazo que venceria na mesma data."
+   },
+   {
+    "letra": "E",
+    "texto": "A indisponibilidade ocorrida por 20 minutos, às 23h10min de um dia útil, prorroga o prazo para o primeiro dia útil seguinte à ocorrência da interrupção."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 20,
+  "tecId": "Q5291",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Aponte a alternativa correta, em conformidade aos dispositivos da Res. 963/2025."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A indisponibilidade ocorrida às 17h00min, por 25 minutos, em um dia útil, prorroga automaticamente o prazo que venceria na mesma data."
+   },
+   {
+    "letra": "B",
+    "texto": "O credenciamento de servidores internos para uso do eproc será realizado, exclusivamente, pela Presidência do TJSP."
+   },
+   {
+    "letra": "C",
+    "texto": "A observância das diretrizes gerais do eproc é facultativa para servidores da Secretaria de Tecnologia da Informação."
+   },
+   {
+    "letra": "D",
+    "texto": "Incumbirá ao NGT subsidiar o CGE com as informações necessárias sobre as demandas levadas à decisão daquele, conforme a ótica negocial do sistema eproc."
+   },
+   {
+    "letra": "E",
+    "texto": "A migração de processos do sistema legado para o sistema EPROC acontecerá de forma gradativa, conforme cronograma divulgado pela Presidência."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 21,
+  "tecId": "Q5290",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "De acordo com a Resolução 963/2025, são princípios para utilização, implementação, sustentação, desenvolvimento e evolução do sistema eproc no Tribunal de Justiça do Estado de São Paulo:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "a necessária observância da versão nacional do sistema, devendo o TJSP realizar as adequações locais que forem necessárias no módulo base."
+   },
+   {
+    "letra": "B",
+    "texto": "a adoção de medidas para o desenvolvimento colaborativo, priorizando soluções que atendam às especificidades do TJSP."
+   },
+   {
+    "letra": "C",
+    "texto": "automação e simplificação de atividades, visando incremento de produtividade, bem como eliminação de rotinas que não agreguem valor ao fluxo processual."
+   },
+   {
+    "letra": "D",
+    "texto": "pragmatismo e efetividade, implementando soluções para questões específicas."
+   },
+   {
+    "letra": "E",
+    "texto": "instrumentalidade e autonomia, sendo que as normatizações devem priorizar a descrição detalhada das rotinas a serem seguidas pelos usuários."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 22,
+  "tecId": "Q5289",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Tom atua como estagiário em uma vara da Fazenda Pública do TJSP. Nesta situação, no que diz respeito à utilização do sistema EPROC, é correto afirmar:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Como Tom é estagiário, não tem direito a ser cadastrado como usuário do sistema. Havendo necessidade, deve utilizar usuário e senha temporários fornecido por seu superior hierárquico."
+   },
+   {
+    "letra": "B",
+    "texto": "Ao operar o sistema EPROC, os documentos e atos praticados por Tom serão assinados e certificados com assinatura digital baseada em certificado digital ou, ainda, assinatura eletrônica, com login e senha."
+   },
+   {
+    "letra": "C",
+    "texto": "O gerenciamento e eventual interrupção do acesso de Tom ao sistema EPROC é de responsabilidade da Seção de Cadastro de Estagiários do TJSP."
+   },
+   {
+    "letra": "D",
+    "texto": "Nas hipóteses de integração do sistema EPROC com sistemas próprios de gestão de processos de outros órgãos, Tom deverá realizar atividades de digitação de dados ou outra atividade manual similar, desde que haja determinação do juiz de direito."
+   },
+   {
+    "letra": "E",
+    "texto": "Em nenhuma hipótese Tom deve receber petição e protocolizá-la em meio físico, por ausência de previsão regulamentar."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 23,
+  "tecId": "Q5288",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Gina, advogada, precisa peticionar no sistema EPROC do TJSP. Sendo assim, é correto afirmar que, em relação a tal peticionamento:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Para peticionar, Gina deve solicitar, ao juízo responsável, seu cadastramento para acesso, na qualidade de usuária interna."
+   },
+   {
+    "letra": "B",
+    "texto": "Para não sofrer nenhuma consequência processual, Gina deve observar, ao juntar as peças eletrônicas, as especificações técnicas regulamentadas, a juntada na ordem em que as peças devem aparecem no processo e nomeá-las conforme listagem disponibilizada."
+   },
+   {
+    "letra": "C",
+    "texto": "Para que o ato praticado seja considerado tempestivo, Gina deve peticionar e transmitir os arquivos até as 19 horas do último dia do prazo."
+   },
+   {
+    "letra": "D",
+    "texto": "Para fins de aferição da tempestividade, será considerado tanto o horário inicial da conexão do equipamento de Gina à rede mundial de computadores quanto o horário inicial de seu acesso ao sistema EPROC."
+   },
+   {
+    "letra": "E",
+    "texto": "Nos casos em que a petição ou quaisquer outros documentos devam ser firmados por mais de um signatário, basta que Gina anexe, junto à sua assinatura eletrônica, o arquivo com o texto do documento"
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 24,
+  "tecId": "Q5287",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Dobby foi lotado em uma vara única do TJSP, onde tramitam processos cíveis e criminais. Conforme cronograma divulgado pela Presidência, a competência cível da vara tramita no EPROC, enquanto a competência criminal tramita no sistema legado.",
+   "Dadas as condições, é correto afirmar que:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Na hipótese de Cumprimento de Sentença, a petição será inserida como petição intermediária no processo de origem, devendo Dobby certificar a providência nos autos."
+   },
+   {
+    "letra": "B",
+    "texto": "Na hipótese de Apelação Criminal, Dobby deve providenciar o processamento nos mesmos autos, realizar as anotações necessárias nos registros e proceder com a remessa eletrônica ao tribunal competente."
+   },
+   {
+    "letra": "C",
+    "texto": "Na hipótese de interposição de Agravo de Instrumento, o envio ao sistema de segundo grau se dará de forma automática, sendo o agravo processado em autos apartados com nova numeração. Dobby não precisa, em princípio, certificar no processo que tramita na vara tal informação, uma vez que a interposição do agravo é registrada de forma automática."
+   },
+   {
+    "letra": "D",
+    "texto": "Um advogado compareceu ao balcão da vara, questionando as razões pela qual teve seu usuário do EPROC bloqueado. Dobby deverá verificar se houve uso inadequado do sistema pelo advogado, e então enviar email ao causídico com as orientações necessárias."
+   },
+   {
+    "letra": "E",
+    "texto": "Caso alguma parte solicite documento comprobatório de qualquer evento de processo eletrônico que tramita no EPROC, Dobby deve expedir uma certidão narratória, contendo as informações solicitadas. Tal certidão terá a mesma validade da certidão de objeto e pé."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 25,
+  "tecId": "Q5286",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "À luz da Resolução 963/2025, analise as afirmativas abaixo:",
+   "I – O sistema EPROC, em razão do princípio da aderência à versão nacional, deve preservar o módulo base e prevenir fragmentações que comprometam sua estabilidade, segurança e interoperabilidade.",
+   "II – Na definição das regras e evoluções do sistema EPROC, será priorizada a lógica do impacto amplo, ou seja, a adoção de soluções aplicáveis à maioria dos casos, em linha com os princípios do pragmatismo e efetividade.",
+   "III – A governança do sistema EPROC no âmbito do TJSP tem como um dos objetivos zelar pelo caráter colaborativo de gestão e evolução do sistema.",
+   "IV – Até a completa implantação do sistema EPROC, haverá a convivência entre este sistema e o sistema legado, inclusive quanto ao peticionamento.",
+   "Está(ão) correta(s) a(s) afirmativa(s"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "I, somente"
+   },
+   {
+    "letra": "B",
+    "texto": "I e III, somente."
+   },
+   {
+    "letra": "C",
+    "texto": "II e III, somente."
+   },
+   {
+    "letra": "D",
+    "texto": "II, III e IV, somente."
+   },
+   {
+    "letra": "E",
+    "texto": "I, II, III e IV."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 26,
+  "tecId": "Q5285",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Tendo em vista os princípios para utilização, implementação, sustentação, desenvolvimento e evolução do sistema eproc no Tribunal de Justiça do Estado de São Paulo, analise a alternativa errada."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Denomina-se desenvolvimento colaborativo a priorização de soluções que atendam às necessidades comuns da Justiça Estadual e Federal, favorecendo a sustentação e evolução do sistema de forma integrada e compartilhada."
+   },
+   {
+    "letra": "B",
+    "texto": "Em atenção a princípio da aderência à versão nacional, o sistema será mantido em conformidade com a versão nacional, preservando o módulo base, realizando o TJSP todas as modificações necessárias para atender suas particularidades."
+   },
+   {
+    "letra": "C",
+    "texto": "As definições de regras e evoluções seguirão a lógica do impacto amplo, priorizando soluções aplicáveis à maioria dos casos, atendendo assim aos princípios do pragmatismo e da efetividade."
+   },
+   {
+    "letra": "D",
+    "texto": "Sempre que possível, atendendo à automação e simplificação, as atividades serão automatizadas para aumentar a produtividade, com revisão e eliminação de rotinas que não agreguem valor ao fluxo processual."
+   },
+   {
+    "letra": "E",
+    "texto": "A implementação e normatização do sistema eproc devem favorecer a flexibilidade e autonomia, priorizando eficiência e alta produtividade, assegurada a rastreabilidade das ações dos usuários."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 27,
+  "tecId": "Q5284",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Considerando as regulamentações pertinentes à governança do sistema EPROC, conforme a resolução 963/2025, é correto afirmar:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A governança do sistema é exercida, em conjunto, pelo Comitê Gestor do eproc, pelo Núcleo de Gestão Negocial, pelo Núcleo de Gestão Técnica, por comissão designada pelo Órgão Especial e por equipe da Corregedoria do Tribunal."
+   },
+   {
+    "letra": "B",
+    "texto": "Incumbirá ao NGT subsidiar o CGe com as informações necessárias sobre as demandas levadas à decisão daquele, pela ótica negocial do sistema eproc."
+   },
+   {
+    "letra": "C",
+    "texto": "O CGe será o órgão coordenador da governança do sistema eproc e atuará como executor das demandas locais incorporadas à versão nacional."
+   },
+   {
+    "letra": "D",
+    "texto": "A governança do sistema eproc no âmbito do Tribunal de Justiça do Estado de São Paulo objetivará, entre outros, o pragmatismo, a eficiência, a instrumentalidade e a autonomia."
+   },
+   {
+    "letra": "E",
+    "texto": "O CGe será composto por, no mínimo, um Juiz assessor da Presidência, um Juiz assessor da Vice-Presidência e um juiz Assessor da Corregedoria Geral da Justiça, sendo que sua composição, atribuições e funcionamento serão regulados por Provimento do Conselho Superior da Magistratura."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 28,
+  "tecId": "Q5283",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "O TJSP, ao implementar o sistema eproc, expediu ato normativo disciplinando a utilização obrigatória da nova plataforma em determinada competência, substituindo gradualmente o sistema processual anterior. Um advogado, ao tentar peticionar em processo que tramita pelo eproc, insistiu em protocolar sua manifestação pelo sistema legado (antigo), alegando que a Resolução 963/2025 não poderia obrigá-lo a utilizar exclusivamente o novo sistema antes de lei formal que determinasse a mudança.",
+   "À luz da Resolução nº 963/2025 do TJSP, assinale a alternativa correta:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "O advogado tem razão, pois a mudança de sistema processual eletrônico depende de previsão em lei formal, não sendo suficiente ato normativo interno do Tribunal."
+   },
+   {
+    "letra": "B",
+    "texto": "A implantação do eproc é gradual e pode ocorrer por competências ou circunscrições específicas, de acordo com os atos de implantação editados pelo TJSP, sendo obrigatória a utilização exclusiva do novo sistema nos casos definidos."
+   },
+   {
+    "letra": "C",
+    "texto": "O advogado pode escolher entre o sistema antigo e o eproc enquanto ambos estiverem em funcionamento, até que o CNJ homologue a substituição."
+   },
+   {
+    "letra": "D",
+    "texto": "A utilização do eproc é facultativa, cabendo ao advogado optar pela plataforma que considerar mais adequada, em respeito ao princípio da ampla defesa."
+   },
+   {
+    "letra": "E",
+    "texto": "A implantação do eproc só produzirá efeitos após regulamentação conjunta do TJSP e do CNJ, não sendo obrigatória até então."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 29,
+  "tecId": "Q5282",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Um servidor público recém-nomeado para cargo de escrevente judiciário no TJSP tentou acessar o sistema eproc utilizando a senha institucional de um colega. Posteriormente, alegou que não havia necessidade de realizar credenciamento próprio, pois, segundo ele, apenas magistrados e advogados deveriam possuir credenciais pessoais.",
+   "À luz do que dispõe a Resolução nº 963/2025 do TJSP, assinale a alternativa correta:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Apenas magistrados e advogados devem possuir credenciamento individual no sistema eproc, não se exigindo credencial própria de servidores ou membros do Ministério Público."
+   },
+   {
+    "letra": "B",
+    "texto": "Somente advogados e defensores públicos necessitam de credenciamento pessoal, já que sua atuação depende de procuração nos autos."
+   },
+   {
+    "letra": "C",
+    "texto": "Todos os usuários do sistema — magistrados, servidores, membros do Ministério Público, defensores públicos, advogados e auxiliares da Justiça — devem realizar credenciamento individual, sendo vedado o uso de senha de terceiros."
+   },
+   {
+    "letra": "D",
+    "texto": "O uso da senha de colega é aceitável, desde que não haja prejuízo à parte ou violação ao sigilo processual."
+   },
+   {
+    "letra": "E",
+    "texto": "Servidores do Judiciário não precisam de credenciamento individual, pois o acesso pode ser realizado por meio de login institucional único."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 30,
+  "tecId": "Q5281",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Em determinado processo que tramita pelo sistema eproc/TJSP, o advogado da parte ré deixou para protocolar sua contestação no último dia do prazo, às 23h40. No entanto, ao tentar acessar o sistema, verificou que, desde as 22h, o eproc estava fora do ar por falha técnica reconhecida e certificada pelo TJSP. O sistema voltou a funcionar apenas às 10h do dia seguinte. Diante dessa situação, assinale a alternativa correta, de acordo com a Resolução nº 963/2025 do TJSP:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "O prazo da contestação estava perdido, pois a Resolução prevê disponibilidade ininterrupta, de modo que o advogado deveria ter protocolado antes da falha."
+   },
+   {
+    "letra": "B",
+    "texto": "O prazo foi prorrogado automaticamente para o primeiro dia útil seguinte ao restabelecimento do sistema, sem prejuízo para a parte."
+   },
+   {
+    "letra": "C",
+    "texto": "O protocolo poderia ter sido realizado em meio físico durante a indisponibilidade, sob pena de preclusão."
+   },
+   {
+    "letra": "D",
+    "texto": "A falha não justifica a prorrogação, pois o advogado não comprovou ter tentado protocolar antes das 23h59."
+   },
+   {
+    "letra": "E",
+    "texto": "A indisponibilidade só teria efeito se tivesse ocorrido durante o expediente forense, não após as 19h."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 31,
+  "tecId": "Q5280",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "A respeito da prática de atos processuais, sua consulta e sigilo, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Cabe ao peticionante preencher corretamente os campos obrigatórios do formulário eletrônico e qualificar corretamente todas as partes e seus representantes indicadas na petição, com as informações que dispuser."
+   },
+   {
+    "letra": "B",
+    "texto": "Ao juntar arquivos de áudio e vídeo, estes devem ser acompanhados da respectiva transcrição."
+   },
+   {
+    "letra": "C",
+    "texto": "Sendo necessária a redistribuição em primeiro grau, por razões de prevenção, o juízo notificará a parte autora para que providencie a medida."
+   },
+   {
+    "letra": "D",
+    "texto": "Para a obtenção de documentos comprobatórios dos eventos havidos no processo eletrônico, a parte interessada deve utilizar a funcionalidade certidão de objeto e pé, disponível no sistema."
+   },
+   {
+    "letra": "E",
+    "texto": "A indicação de sigilo em processos ou documentos deve ser feita pela parte, vedada a indicação de ofício."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 32,
+  "tecId": "Q5279",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Em determinado processo eletrônico em trâmite pelo eproc/TJSP, uma advogada que não possui procuração nos autos, mas que atua em outro processo contra a mesma parte, decide acessar os documentos juntados em uma ação que tramita em segredo de justiça. O sistema permitiu a visualização apenas das movimentações públicas, sem exibir o conteúdo das peças processuais. Inconformada, a advogada alegou, em petição ao juiz, que o princípio da publicidade deveria prevalecer sobre o sigilo, e que a Resolução 963/2025 não poderia limitar seu direito de acesso. À luz da Resolução nº 963/2025 do TJSP, assinale a alternativa correta:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A advogada tem direito de acessar integralmente os autos, pois a publicidade é a regra e o sigilo somente pode ser decretado por lei formal."
+   },
+   {
+    "letra": "B",
+    "texto": "O acesso restrito foi correto, pois em processos sob segredo de justiça apenas as partes e seus procuradores podem consultar o inteiro teor dos autos."
+   },
+   {
+    "letra": "C",
+    "texto": "O sistema deveria ter liberado o acesso, cabendo ao juiz, posteriormente, restringir a visualização caso entendesse necessário."
+   },
+   {
+    "letra": "D",
+    "texto": "A advogada pode visualizar integralmente os autos por ser advogada regularmente inscrita na OAB, independentemente de mandato."
+   },
+   {
+    "letra": "E",
+    "texto": "O acesso integral é permitido apenas se houver anuência expressa da parte autora, ainda que o processo esteja em segredo de justiça."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 33,
+  "tecId": "Q5278",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Durante a tramitação de um processo eletrônico no sistema eproc, o advogado de uma das partes, ao peticionar, realiza as seguintes condutas:",
+   "I – protocola duas vezes a mesma petição de agravo de instrumento, na tentativa de “garantir” que o recurso fosse processado;",
+   "II – compartilha sua senha pessoal com o estagiário do escritório, que acessa o sistema em seu nome;",
+   "III – utiliza o espaço destinado a “petição de juntada de documentos” para apresentar, na verdade, embargos de declaração;",
+   "IV – inclui nos autos arquivo audiovisual contendo propaganda de seus serviços advocatícios. De acordo com a Resolução nº 963/2025 do TJSP, assinale a alternativa correta:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Apenas as condutas I e III configuram uso inadequado do sistema, sujeitando o advogado às sanções previstas."
+   },
+   {
+    "letra": "B",
+    "texto": "Apenas as condutas II e IV configuram uso inadequado do sistema, sendo admitida a repetição do protocolo por cautela."
+   },
+   {
+    "letra": "C",
+    "texto": "As condutas I, II, III e IV configuram uso inadequado do sistema, sujeitando o responsável às sanções, sem prejuízo da comunicação à OAB, quando cabível."
+   },
+   {
+    "letra": "D",
+    "texto": "Somente a conduta IV configura uso inadequado, pois publicidade profissional é vedada em qualquer ambiente do processo judicial."
+   },
+   {
+    "letra": "E",
+    "texto": "Nenhuma das condutas caracteriza irregularidade grave, pois o sistema deve privilegiar a instrumentalidade das formas."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 34,
+  "tecId": "Q5277",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "O advogado de determinada parte ficou em dúvida quanto aos regulamentos necessários para a utilização do sistema eproc no segundo grau de jurisdição. Ao consultar a Resolução 963/2025 do TJSP, verificou corretamente que:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Um recurso em sentido estrito, relativo a processo criminal, tramitará nos mesmos autos da ação penal de primeira instância."
+   },
+   {
+    "letra": "B",
+    "texto": "Em caso de agravo de instrumento tirado de processo que tramita pelo sistema EPROC, a parte deve comprovar, no processo de origem, a interposição do agravo, com indicação do número de processo na segunda instância."
+   },
+   {
+    "letra": "C",
+    "texto": "As apelações interpostas em processos eletrônicos que tramitam no sistema eproc serão processadas nos próprios autos. Incumbe ao juízo de origem proceder à remessa eletrônica ao tribunal competente."
+   },
+   {
+    "letra": "D",
+    "texto": "O processamento de feitos no Tribunal poderá ser regulamentado, mediante ato do Corregedor Geral, observadas as peculiaridades das diferentes matérias."
+   },
+   {
+    "letra": "E",
+    "texto": "Cabe ao Colégio Recursal estabelecer, em ato aprovado por maioria qualificada, as regras para tramitação dos recursos interpostos e ações autônomas que por lá tramitarão."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 35,
+  "tecId": "Q5276",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "O sistema EPROC, a ser implementado nas unidades do Poder Judiciário do Estado de São Paulo, com sistemática própria para tramitação, desenvolvimento e sustentação, foi regulamentado pela Resolução 963/2025. A respeito do tema, analise os itens abaixo.",
+   "I - Em caso de indisponibilidade absoluta do sistema eproc, devidamente certificada, e para o fim de evitar perecimento de direito ou ofensa à liberdade de locomoção, a petição poderá ser protocolizada em meio físico para distribuição manual, com posterior digitalização e inserção no sistema pela parte responsável pela elaboração da petição.",
+   "II – Enquanto inexistirem manuais e informativos específicos para o EPROC, as unidades poderão utilizar os documentos respectivos do sistema SAJ como referência",
+   "III – Não há previsão, na Resolução, sobre a possibilidade de cobrança em razão de acesso massificado aos dados existentes no EPROC.",
+   "IV - Identificada utilização inadequada do sistema por qualquer usuário, proceder-se-á ao bloqueio preventivo do usuário, temporário e total.",
+   "Está(ão) correta(s) a(s) afirmativa(s)"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "I e II, somente"
+   },
+   {
+    "letra": "B",
+    "texto": "I, somente"
+   },
+   {
+    "letra": "C",
+    "texto": "III e IV, somente."
+   },
+   {
+    "letra": "D",
+    "texto": "II e IV, somente."
+   },
+   {
+    "letra": "E",
+    "texto": "I e IV, somente."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 36,
+  "tecId": "Q5273",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Na Comarca de Votuporanga, o servidor João, habilitado como usuário interno do sistema e-proc, compartilhou sua senha de acesso com um estagiário para acelerar o trabalho na vara criminal. Além disso, ele utilizou esses dados de maneira inadequada para alterar registros processuais sem autorização formal e, por fim, ignorou uma falha de desempenho que precisou ser reportada ao suporte técnico.",
+   "Com base na Resolução nº 963/2025, assinale a alternativa que traduz, corretamente, as infrações cometidas pelo servidor e a responsabilização cabível:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "João comprometeu a segurança ao compartilhar sua senha, ao manipular registros indevidamente e ao não comunicar a falha de desempenho; tais condutas configuram infrações capituladas na Resolução, sujeitando-o às sanções administrativas, civis, criminais e processuais."
+   },
+   {
+    "letra": "B",
+    "texto": "João infringiu a Resolução apenas ao adulterar registros, devendo responder apenas no âmbito disciplinar, sem implicações civis ou criminais."
+   },
+   {
+    "letra": "C",
+    "texto": "A única irregularidade foi não comunicar falhas do sistema, portanto, João está sujeito às sanções administrativas, civis, criminais e processuais."
+   },
+   {
+    "letra": "D",
+    "texto": "Ao compartilhar a senha, João incorre em infração, mas não há previsão de responsabilidade civil ou criminal, apenas sanções processuais internas."
+   },
+   {
+    "letra": "E",
+    "texto": "As condutas não se enquadram nas hipóteses de infração previstas na Resolução e, portanto, não ensejam responsabilização, pois o compartilhamento pode ser justificado como medida de eficiência e desburocratização."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 37,
+  "tecId": "Q5246",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "À luz da Resolução 963/2025, analise as afirmativas abaixo:",
+   "I – O sistema EPROC, em razão do princípio da aderência à versão nacional, deve preservar o módulo base e prevenir fragmentações que comprometam sua estabilidade, segurança e interoperabilidade.",
+   "II – Enquanto órgão de governança do EPROC, o Núcleo de Gestão Negocial (NGN) é o órgão coordenador da governança, a ele cabendo subsidiar o Comitê Gestor com informações sob a ótica negocial.",
+   "III - Com a implantação do eproc em uma vara criminal, os processos que estiverem em tramitação no sistema legado devem ser migrados para o EPROC no prazo máximo de sessenta dias.",
+   "IV – A indisponibilidade ocorrida por 30 minutos consecutivos, iniciada às 23h10min de um dia útil, justifica a prorrogação do prazo final para a prática de ato processual para o primeiro dia útil seguinte à retomada do funcionamento do EPROC.",
+   "V – Os órgãos e instituições públicas poderão submeter à análise do TJSP pedido de integração do EPROC com sistemas próprios, por meio de modelo nacional de interoperabilidade – MNI, ou outro padrão técnico que venha a ser adotado.",
+   "Está(ão) correta(s) a(s) afirmativa(s)"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "I e IV, somente"
+   },
+   {
+    "letra": "B",
+    "texto": "I, III e V, somente."
+   },
+   {
+    "letra": "C",
+    "texto": "I, II e IV, somente."
+   },
+   {
+    "letra": "D",
+    "texto": "I, IV e V, somente."
+   },
+   {
+    "letra": "E",
+    "texto": "I, II, III e IV."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 38,
+  "tecId": "Q4935",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2025",
+  "ano": 2025,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Têmis, advogada em Porto Alegre, ao peticionar pelo sistema eproc TJSP, iniciou o envio de uma petição às 23h59 do último dia de prazo, mas o sistema concluiu a transmissão integralmente às 00h02, horário oficial de Brasília. Rui, advogado em São Paulo, não conseguir peticionar pelo sistema eproc, pois há uma informação de indisponibilidade, por conta de manutenção nos equipamentos e programas do Tribunal de Justiça do Estado de São Paulo, tudo devidamente certificado pelo administrador do sistema eproc. Tal indisponibilidade se deu entre 19h00min e 20h30min e durou 01h30.",
+   "À luz da Resolução TJSP nº 963/2025, é correto afirmar que:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Têmis e Rui perderam o prazo para praticar o ato processual."
+   },
+   {
+    "letra": "B",
+    "texto": "Têmis não será prejudicada, pois o envio se deu antes de 24h00"
+   },
+   {
+    "letra": "C",
+    "texto": "Rui terá o prazo prorrogado para o dia útil seguinte ao que ocorreu o problema no sistema."
+   },
+   {
+    "letra": "D",
+    "texto": "Têmis não praticou o ato de forma tempestiva e Rui terá o prazo prorrogado para o dia útil seguinte à retomada do funcionamento."
+   },
+   {
+    "letra": "E",
+    "texto": "Rui e Têmis foram prejudicados pelo sistema e terão prazo para praticar novamente o ato."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 39,
+  "tecId": "Q4781",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2025",
+  "ano": 2025,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Durante um plantão judicial, um servidor foi orientado a receber uma petição em papel devido a problemas no sistema eproc. Considerando as regras vigentes sobre tramitação processual, as hipóteses de protocolo físico e as regras de transição do sistema legado, assinale a alternativa correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "A tramitação dos processos eletrônicos no Sistema de Automação da Justiça – SAJ estará sujeita às regras aplicáveis ao eproc, até a sua descontinuidade definitiva."
+   },
+   {
+    "letra": "B",
+    "texto": "As unidades judiciais não podem utilizar, em nenhuma hipótese, manuais ou informativos do SAJ como referência para o uso do eproc."
+   },
+   {
+    "letra": "C",
+    "texto": "O protocolo físico pode ocorrer em casos de indisponibilidade parcial do eproc, mesmo que não haja prejuízo processual e qualquer que seja o direito envolvido."
+   },
+   {
+    "letra": "D",
+    "texto": "O protocolo físico é permitido quando houver indisponibilidade absoluta do eproc, devidamente certificada, para evitar perecimento de direito ou ofensa à liberdade de locomoção."
+   },
+   {
+    "letra": "E",
+    "texto": "A indisponibilidade absoluta do eproc autoriza a realização de protocolo físico, sendo dispensada a certificação."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 40,
+  "tecId": "Q4770",
+  "banca": "NEAF",
+  "prova": "Escrevente Técnico Judiciário/2025",
+  "ano": 2025,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Em determinado cartório judicial, um servidor recém-credenciado questiona como deve acessar o sistema eproc e de que forma poderá assinar atos processuais eletrônicos. Segundo a Resolução TJSP nº 963/2025, é correto afirmar que:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "O sistema eproc será acessado por meio da rede mundial de computadores, no endereço eletrônico do Tribunal de Justiça do Estado de São Paulo. Os atos poderão ser assinados com assinatura digital baseada em certificado digital ou com assinatura eletrônica mediante login e senha fornecidos no credenciamento."
+   },
+   {
+    "letra": "B",
+    "texto": "O sistema eproc será acessado por meio de rede interna do Tribunal, e os atos só poderão ser assinados com certificado digital emitido pela própria instituição."
+   },
+   {
+    "letra": "C",
+    "texto": "O acesso ao sistema eproc poderá ser feito por qualquer endereço eletrônico, desde que seja utilizado certificado digital."
+   },
+   {
+    "letra": "D",
+    "texto": "O sistema eproc será acessado por meio da rede mundial de computadores, mas é vedada a utilização de login e senha para assinatura eletrônica."
+   },
+   {
+    "letra": "E",
+    "texto": "O acesso ao sistema eproc dependerá de autorização judicial específica para cada ato praticado."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 41,
+  "tecId": "Q5275",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "A advogada Clara, atuando em processo digital no TJSP, tentou protocolar um recurso em segundo grau no último dia do prazo, 08/09/2025 às 22h30, mas o sistema eproc estava intermitente. Ela somente conseguiu enviar a peça às 00h15 do dia seguinte, quando o sistema voltou a funcionar. No protocolo:",
+   "1. Clara anexou um PDF que apresenta distorção quando da visualização;",
+   "2. Nomeou os arquivos com títulos genéricos (“documento1”, “anexo2”), embora tenha preenchido todos os campos obrigatórios;",
+   "3.O sistema registrou a data de envio como 00h15 do dia 09/09/2025, e não havia certidão de indisponibilidade emitida automaticamente.",
+   "Considerando a Resolução nº 963/2025, é correto afirmar que:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Clara praticou o ato processual fora do prazo, e tem direito à prorrogação do prazo em razão da intermitência"
+   },
+   {
+    "letra": "B",
+    "texto": "O prazo recursal será prorrogado automaticamente, pois a Resolução considera indisponibilidade qualquer instabilidade que impeça o envio; logo, o recurso deverá ser considerado tempestivo."
+   },
+   {
+    "letra": "C",
+    "texto": "A nomeação dos anexos deve observar, em essência, a listagem previamente disponibilizada."
+   },
+   {
+    "letra": "D",
+    "texto": "Apesar da nomeação genérica dos documentos, o ato é válido e tempestivo, pois a resolução prevê que toda indisponibilidade do sistema, ainda que parcial, produz o efeito de prorrogar o prazo para o próximo dia útil."
+   },
+   {
+    "letra": "E",
+    "texto": "A distorção na visualização torna inválida a juntada; todos os documentos deveriam ser compactados em um único arquivo."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 42,
+  "tecId": "Q5274",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "O Tribunal de Justiça de São Paulo aprovou um pedido de integração do sistema de gestão interno da Vara ao sistema eproc por meio do Modelo Nacional de Interoperabilidade (MNI). Em seguida, um servidor precisou encaminhar uma comunicação processual urgente a um órgão público externo. Por medida de contingência e na ausência momentânea da integração, ele acessou um portal externo, inseriu manualmente os dados processuais e enviou a comunicação por esse meio. Após a situação ser normalizada, a Presidência do Tribunal orientou que se adotasse procedimento específico para formalizar permanentemente essa integração e, enquanto isso, fossem realizasse revisões anuais em portais utilizados para tramitar ou acessar dados automaticamente em sistemas de terceiros. Com base na Resolução 963/2025, aponte a alternativa INCORRETA."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "O pedido de integração via MNI realizado pelo órgão externo atende às disposições da Resolução."
+   },
+   {
+    "letra": "B",
+    "texto": "O uso de portal externo com digitação manual é permitido apenas em situações excepcionais."
+   },
+   {
+    "letra": "C",
+    "texto": "Incumbe à Presidência promover convênios ou termos de cooperação para viabilizar integrações com sistemas próprios de gestão processual de outros órgãos."
+   },
+   {
+    "letra": "D",
+    "texto": "A inserção manual de dados em portal externo, mesmo que provisória, exige revisão anual para buscar sua substituição por plena integração."
+   },
+   {
+    "letra": "E",
+    "texto": "A Resolução não permite, em nenhuma hipótese, a utilização de portais externos com digitação manual para tramitação ou comunicação de atos processuais."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 43,
+  "tecId": "Q5272",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Na Comarca de Campinas, foi iniciada a utilização do sistema e-proc em setembro de 2025. Durante uma sessão de capacitação, o facilitador explicou os tipos de usuários do sistema e seus respectivos processos de credenciamento e responsabilidades.",
+   "• O facilitador destacou que usuários internos, como estagiários e servidores cedidos por outros órgãos, são habilitados por meio da Secretaria de Governança de Sistemas (SGS) ou pela chefia local, com obrigações específicas, como desativar o acesso em até 24 horas após o término do vínculo funcional.",
+   "• Também explicou que os usuários externos, como advogados, procuradores e peritos, são habilitados mediante ato específico da Presidência, e que seu acesso pode ser desabilitado por solicitação própria, por decisão judicial ou por autoridade competente.",
+   "• Por fim, enfatizou que todos os usuários devem resguardar suas credenciais de acesso e usar o sistema com responsabilidade, preservando a segurança, integridade e desempenho da plataforma. Com base na Resolução nº 963/2025 do TJSP, assinale a alternativa CORRETA:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "Os usuários internos, como magistrados e voluntários, são credenciados exclusivamente pela chefia local e devem desabilitar o acesso dos servidores subordinados após 48 horas do término do vínculo."
+   },
+   {
+    "letra": "B",
+    "texto": "O credenciamento dos usuários internos com perfil de gestor do sistema é responsabilidade da Secretaria de Governança de Sistemas (SGS), enquanto os demais internos são credenciados pela chefia; e os usuários externos são habilitados conforme ato da Presidência, sendo possível desabilitar seu acesso por solicitação ou determinação de autoridade competente."
+   },
+   {
+    "letra": "C",
+    "texto": "Usuários externos, como advogados e peritos, são habilitados diretamente pela chefia local, e o desligamento do acesso desses usuários depende exclusivamente de sua solicitação ao sistema."
+   },
+   {
+    "letra": "D",
+    "texto": "Os usuários internos são credenciados somente pela SGS, sem intervenção da chefia local, e os externos são habilitados pelo Núcleo de Gestão Técnica, sendo sua desativação vinculada à descontinuidade do uso processual."
+   },
+   {
+    "letra": "E",
+    "texto": "O credenciamento dos usuários internos é realizado exclusivamente pela chefia local, enquanto os usuários externos são automaticamente habilitados mediante cadastro na OAB ou outro órgão de classe, sem necessidade de ato da Presidência."
+   }
+  ],
+  "destaques": []
+ },
+ {
+  "numero": 44,
+  "tecId": "Q5271",
+  "banca": "NEAF",
+  "prova": "PMESP - Aluno Soldado/2026",
+  "ano": 2026,
+  "assunto": "Legislação",
+  "enunciado": [
+   "Com fundamento na Resolução nº 963/2025, do Tribunal de Justiça do Estado de São Paulo, que disciplina a governança e a utilização do sistema eproc, assinale a alternativa CORRETA acerca das competências atribuídas aos órgãos de governança:"
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "texto": "O Comitê Gestor (CGe) é responsável exclusivamente pela sustentação técnica e infraestrutura do sistema eproc, enquanto o Núcleo de Gestão Negocial (NGN) exerce a interlocução com a versão nacional."
+   },
+   {
+    "letra": "B",
+    "texto": "O Núcleo de Gestão Técnica (NGT) é responsável por representar as demandas locais junto ao desenvolvimento nacional do eproc, de modo similar ao Comitê Gestor."
+   },
+   {
+    "letra": "C",
+    "texto": "O Comitê Gestor (CGe) representa as demandas locais junto à versão nacional do eproc, o Núcleo de Gestão Negocial (NGN) cuida das adaptações dos fluxos e necessidades operacionais, e o Núcleo de Gestão Técnica (NGT) é responsável pela infraestrutura e suporte tecnológico."
+   },
+   {
+    "letra": "D",
+    "texto": "O Comitê Gestor (CGe) tem a função de ouvir demandas externas por meio de um comitê interinstitucional, enquanto o NGN e o NGT cuidam apenas da implantação gradual do sistema sem outras atribuições."
+   },
+   {
+    "letra": "E",
+    "texto": "O Núcleo de Gestão Negocial (NGN) detém atribuição para definir os perfis de usuários internos e externos do sistema eproc, ao passo que o Comitê Gestor (CGe) só regula a indisponibilidade do sistema."
+   }
+  ],
+  "destaques": []
+ }
+]
