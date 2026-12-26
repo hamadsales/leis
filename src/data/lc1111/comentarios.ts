@@ -1,0 +1,37 @@
+import { lei } from '../montagem'
+import type { Comentario } from '../tipos'
+
+/** Explicações escritas para o app com base na lei. Não são comentários do NEAF. */
+export const COMENTARIOS_1111: Record<number, Comentario> = {
+  1: lei([37.2], 'O art. 37-B fixa 7,5% para graduação, 10% para especialização, 15% para mestrado e 20% para doutorado. Os percentuais não se somam (§ 1º).',
+    'A alternativa A traz os percentuais anteriores à Lei Complementar nº 1.441, de 05/05/2026.'),
+  2: lei([41], 'O art. 41, § 1º, exige diploma de nível superior ou habilitação legal correspondente, e o § 2º permite que a Presidência dispense a exigência em casos excepcionais. A regra vale só para Diretor, Coordenador e Supervisor de Serviço. As descrições do Anexo VII admitem outras atribuições (caput).'),
+  3: lei([40], 'O art. 40 dispensa o estágio probatório de quem, por concurso, passa a ocupar outro cargo efetivo do Anexo I e já o cumpriu no cargo efetivo anterior. A lei não exige requerimento ao Comitê nem que os cargos sejam da mesma classe.'),
+  4: lei([36], 'O art. 36 fixa 75% para o Pesquisador e 158% para o Estenotipista, sobre o Padrão 1-A, na jornada de 40 horas. As gratificações substituem o percentual da Gratificação Judiciária antes atribuído a essas funções (§ 1º).'),
+  5: lei([31, 33], 'É a regra do art. 31. O exercício em substituição conta, e os critérios de experiência são do Comitê de Recursos Humanos, não da Presidência. O processamento do Acesso cabe à Secretaria de Recursos Humanos (art. 33).'),
+  6: lei([26, 28], 'O recurso vai ao Comitê de Recursos Humanos, em até 30 dias corridos da publicação do resultado (art. 26). A execução dos procedimentos anuais é da Secretaria de Recursos Humanos (art. 28).'),
+  7: lei([22, 25], 'O art. 22 exige 1 ano de efetivo exercício no último grau do nível. O art. 25 manda apurar esse tempo como na Progressão, inclusive com as hipóteses de interrupção.',
+    'A alternativa D traz o prazo de 2 anos, anterior à Lei Complementar nº 1.217/2013.'),
+  8: lei([19, 27], 'Quem passa a ocupar outro cargo efetivo por concurso cumpre novo interstício para a Progressão (art. 19) e para a Promoção (art. 27).'),
+  9: lei([17], 'A nomeação para cargo em comissão é uma das exceções do art. 17 (inciso II): o interstício continua. Também são exceções a função com “pro labore” (I), a substituição e a resposta por cargo vago de comando (III) e os congressos da área, mas só por até 90 dias (V).'),
+  10: lei([15, 20], 'O art. 15 garante o conhecimento prévio dos critérios, normas e padrões. O art. 20 dá à Secretaria de Recursos Humanos a execução dos procedimentos, que são anuais.'),
+  11: lei([12], 'O art. 12 traz os três institutos: Progressão, Promoção e Acesso.'),
+  12: lei([37.1, 37.2], 'O art. 37-B, I, fixa 20% para o título de Doutor. O AQ não é pago quando o curso é requisito do cargo (art. 37-A, § 1º), não se incorpora (art. 37-A, § 4º), não se acumula (art. 37-B, § 1º) e, em regra, não é pago ao servidor cedido (art. 37-B, § 3º).',
+    'A alternativa B resume a base de cálculo. O texto do art. 37-B fala em vencimentos brutos equivalentes à base de contribuição previdenciária do cargo em exercício.'),
+  13: lei([21, 16, 29, 17, 30], 'É o conceito do art. 21. A Progressão exige resultado positivo (art. 16); o Acesso é provimento vertical (art. 29); a nomeação para cargo em comissão não interrompe o interstício (art. 17, II); e a reserva só é total para os cargos de Chefe de Seção (art. 30).'),
+  14: lei([11, 8, 9, 10], 'É o art. 11: 36 meses e cinco fatores de avaliação. O ingresso é por concurso público (art. 8º), no padrão inicial (art. 9º), e o art. 10 ressalva o caso de quem já cumpriu o estágio em outro cargo efetivo.'),
+  15: lei([4, 3], 'É o art. 4º, § 1º. Há três escalas de vencimentos, e a dos cargos em comissão usa algarismos romanos (art. 3º). As jornadas variam: 40, 30 ou 20 horas. A do Psicólogo Judiciário é de 30 (art. 4º, § 4º).',
+    'O texto do art. 4º continua o mesmo, mas a Lei nº 18.373, de 23/12/2025, extinguiu os cargos de Auxiliar de Saúde Judiciário, Enfermeiro Judiciário e Médico Judiciário.'),
+  16: lei([39, 40], 'Mário já cumpriu o estágio no cargo efetivo anterior, por isso é dispensado dele (art. 40). O novo cargo é enquadrado em grau com vencimento igual ou imediatamente superior ao do padrão anterior (art. 39).'),
+  17: lei([13, 29, 21], 'I é o conceito de Progressão (art. 13: muda o grau). II é o de Acesso (art. 29: cargo em comissão). III é o de Promoção (art. 21: mudam nível e grau).'),
+  18: lei([32], 'O art. 32, III, pede resultados positivos nos últimos 3 processos anuais, e não em toda a carreira. O caput acrescenta que o regulamento pode trazer outras exigências.'),
+  19: lei([18], 'O art. 18 fixa 30 dias corridos, contados da publicação do resultado do processo da Progressão.'),
+  20: lei([11], 'O art. 11 lista assiduidade, pontualidade, aptidão, capacidade e eficiência. Proatividade não está na lista.'),
+  21: lei([14, 10, 11], 'É o art. 14, II. O interstício de 1 ano conta o efetivo exercício no mesmo cargo e grau (art. 14, I), não o tempo desde a posse ou a nomeação. O estágio probatório é para cargo efetivo (art. 11), e o art. 10 traz uma ressalva, o que afasta o “todo servidor” da alternativa B.'),
+  22: lei([5, 6, 11, 13, 23], 'É o art. 5º. O servidor pode optar pelo vencimento do cargo efetivo (art. 6º); o estágio dura 36 meses (art. 11); a definição da alternativa D é a da Promoção, não a da Progressão (art. 13); e a Promoção combina cursos com avaliação de desempenho (art. 23).'),
+  23: lei([30], 'O art. 30, II, reserva “no mínimo 90%” dos cargos de Supervisor de Serviço.',
+    'A alternativa D omite o “no mínimo” e escreve “90% (noventa e cinco por cento)”. O erro é do caderno original.'),
+  24: lei([4, 37.2, 3, 13, 18], 'É o art. 4º, § 1º. O título de Doutor vale 20% (art. 37-B, I); a escala dos cargos efetivos tem 18 graus, não níveis (art. 3º, I); a Progressão é de um grau para outro (art. 13); e o recurso tem prazo de 30 dias corridos (art. 18).',
+    'A Lei nº 18.373, de 23/12/2025, extinguiu os cargos de Auxiliar de Saúde Judiciário e de Enfermeiro Judiciário. O texto do art. 4º não foi alterado.'),
+  25: lei([22, 13, 14, 21], 'É o art. 22. As alternativas B e E trocam os conceitos de Progressão (art. 13) e Promoção (art. 21). O interstício conta o efetivo exercício no cargo e grau, não o tempo desde a posse, e a avaliação é anual (art. 14).'),
+}
