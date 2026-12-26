@@ -1,7 +1,7 @@
 import { LACUNAS_12153, respostasDe, textoCompleto, textoVisivel } from './lacunas'
 import { TRILHAS, type Trilha } from './trilhas'
 
-/** Quantidade de itens de cada fase de artigo no PDF de planejamento da Lei nº 12.153/2009. A Lei nº 9.099/1995 não teve planejamento em PDF. */
+/** Quantidade de itens de cada fase de artigo no PDF de planejamento da Lei nº 12.153/2009. As outras trilhas não tiveram planejamento em PDF. */
 export const ITENS_NA_TRILHA: Record<number, number> = {
   1: 4, 2: 11, 3: 4, 4: 3, 5: 7, 6: 2, 7: 5, 8: 3, 9: 4, 10: 5, 11: 3, 12: 5, 13: 16, 14: 4, 15: 6, 16: 7, 17: 5,
   18: 6, 19: 12, 20: 3, 21: 2, 22: 2, 23: 3, 24: 2, 25: 2, 26: 2, 27: 3, 28: 2,
@@ -13,6 +13,9 @@ const sequencia = (de: number, ate: number) => Array.from({ length: ate - de + 1
 export const ESPERADO: Record<string, { modulos: number; fases: number; artigos: number[]; deQuestoes: number; questoes: number }> = {
   12153: { modulos: 8, fases: 33, artigos: sequencia(1, 28), deQuestoes: 5, questoes: 68 },
   9099: { modulos: 11, fases: 62, artigos: [...sequencia(3, 12), 12.1, ...sequencia(13, 19), ...sequencia(60, 83), 88, 89], deQuestoes: 18, questoes: 72 },
+  1111: { modulos: 8, fases: 66, artigos: [...sequencia(1, 37), 37.1, 37.2, ...sequencia(38, 51), ...sequencia(1001, 1003)], deQuestoes: 10, questoes: 25 },
+  963: { modulos: 7, fases: 59, artigos: sequencia(1, 43), deQuestoes: 16, questoes: 44 },
+  850: { modulos: 7, fases: 54, artigos: sequencia(1, 40), deQuestoes: 14, questoes: 42 },
 }
 
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

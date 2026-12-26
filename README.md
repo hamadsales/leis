@@ -1,13 +1,16 @@
 # Trilha dos Juizados
 
-Aplicativo de estudos gamificado, com duas trilhas:
+Aplicativo de estudos gamificado, com cinco trilhas:
 
 | Trilha | Módulos | Fases | Lacunas | Questões |
 |---|---|---|---|---|
 | Lei nº 12.153/2009, Juizados Especiais da Fazenda Pública | 8 | 33 | 145 | 68 |
 | Lei nº 9.099/1995, Juizados Especiais Cíveis e Criminais (arts. 3º a 19, 60 a 83, 88 e 89) | 11 | 62 | 179 | 70 |
+| Lei Complementar paulista nº 1.111/2010, Plano de Cargos e Carreiras do TJSP | 8 | 66 | 161 | 25 |
+| Resolução TJSP nº 963/2025, eproc | 7 | 59 | 148 | 44 |
+| Resolução TJSP nº 850/2021, teletrabalho | 7 | 54 | 153 | 42 |
 
-O progresso de cada trilha é separado. XP, corações, dias seguidos e revisão valem para as duas.
+O progresso de cada trilha é separado. XP, corações, dias seguidos e revisão valem para todas.
 
 ## Rodar
 
@@ -56,6 +59,7 @@ Em **Perfil → Ajustes → Salvar no GitHub**, crie um token do GitHub (o botã
 | Lista de trilhas | `src/data/trilhas.ts` |
 | Conteúdo da Lei nº 12.153/2009 | `src/data/`: `modulos.ts`, `fases.ts`, `lei.json`, `lacunas/`, `questoes.json`, `gabarito.json`, `comentarios.ts`, `mensagens.ts` |
 | Conteúdo da Lei nº 9.099/1995 | `src/data/lei9099/`, com os mesmos arquivos |
+| Conteúdo das normas do TJSP | `src/data/lc1111/`, `src/data/res963/` e `src/data/res850/`: `artigos.ts` (título, dica e lacunas de cada artigo), `trilha.ts` (módulos, fases, dicas e notas), `comentarios.ts`, `lei.json`, `questoes.json`, `gabarito.json` |
 | Lacunas | `[[resposta]]` marca a palavra oculta |
 | Regras do jogo, sem interface | `src/dominio/` |
 | Gravação no aparelho | `src/estado/` |
@@ -63,13 +67,13 @@ Em **Perfil → Ajustes → Salvar no GitHub**, crie um token do GitHub (o botã
 | Telas e componentes | `src/paginas/`, `src/componentes/`, `src/estilos/` |
 
 Rode `npm test` depois de mexer no conteúdo: ele acusa questão repetida ou faltando, lacuna diferente da lei e resposta exposta.
-Para atualizar os registros: `node scripts/gerar-registro.ts` e `npx vite-node scripts/gerar-registro-9099.ts`.
+Para atualizar os registros: `node scripts/gerar-registro.ts`, `npx vite-node scripts/gerar-registro-9099.ts` e `npx vite-node scripts/gerar-registro-tjsp.ts`.
 
 ### Criar outra trilha
 
-1. `python3 scripts/extrair-questoes.py <caderno.pdf> <pasta>` gera `questoes.json` e `gabarito.json`.
-2. `python3 scripts/extrair-lei-planalto.py <planalto.htm> <camara.htm> 3-19,60-83,88-89 <lei.json>` gera o texto da lei e compara as duas fontes.
-3. Escreva módulos, fases, lacunas, dicas e explicações em uma pasta nova, como `src/data/lei9099/`, com ids na próxima faixa (201 em diante) e prefixo próprio.
+1. `python3 scripts/extrair-questoes.py <caderno.pdf> <pasta>` gera `questoes.json` e `gabarito.json` de um caderno TEC Concursos. Para um caderno NEAF Questões, use `scripts/extrair-questoes-neaf.py`, que também retira os dados da conta impressos nas páginas.
+2. `python3 scripts/extrair-lei-planalto.py <planalto.htm> <camara.htm> 3-19,60-83,88-89 <lei.json>` gera o texto da lei e compara as duas fontes. As normas do TJSP vieram de PDF, com `scripts/extrair-normas.py`.
+3. Escreva módulos, fases, lacunas, dicas e explicações em uma pasta nova, como `src/data/res850/`, que usa os auxiliares de `src/data/montagem.ts`. Os ids ficam na próxima faixa (501 em diante, até 99 por trilha), com prefixo próprio. Artigo com letra usa casa decimal (37.1 é o 37-A), e artigo das Disposições Transitórias soma 1000 (1001 é o 1º).
 4. Some a trilha em `src/data/trilhas.ts`, os totais em `src/data/validacao.ts` e as conquistas em `src/dominio/conquistas.ts`.
 
 ### Telas pequenas
@@ -89,4 +93,4 @@ Os ids ficam gravados no progresso de quem estuda. Não mude nem reaproveite os 
 - Não há servidor próprio. O progresso só vai para o GitHub depois que a pessoa conecta a conta; antes disso, fica só no navegador. Cada aparelho sincroniza um perfil.
 - A foto, os sons e as animações são de cada aparelho.
 - O ranking compara só os perfis do mesmo aparelho. Um servidor entraria pela interface `FonteRanking`, em `src/estado/ranking.ts`.
-- As fontes e correções jurídicas estão em [docs/REGISTRO_JURIDICO.md](docs/REGISTRO_JURIDICO.md) e [docs/REGISTRO_JURIDICO_9099.md](docs/REGISTRO_JURIDICO_9099.md).
+- As fontes e correções jurídicas estão em [docs/](docs/), um arquivo por trilha.

@@ -122,7 +122,7 @@ export function Atividade({ chave }: { chave: string }) {
       <main className="atividade-corpo" ref={corpo}>
         <div className="atividade-titulo">
           <h1>{lacuna ? 'COMPLETE AS LACUNAS' : 'RESOLVA A QUESTÃO'}</h1>
-          <p className="apagado">{etapa && <span className="etapa">{etapa}</span>}<span className="instrucao">{lacuna ? 'Arraste ou toque nas palavras corretas para preencher a lei:' : 'Marque uma alternativa e confirme.'}</span></p>
+          <p className="apagado">{etapa && <span className="etapa">{etapa}</span>}<span className="instrucao">{lacuna ? 'Arraste ou toque nas palavras corretas para completar o texto:' : 'Marque uma alternativa e confirme.'}</span></p>
         </div>
         <div className="fala"><Balao lado="direita">{fala}</Balao><Coruja humor={c ? (c.certo ? 'feliz' : 'triste') : 'normal'} tamanho={80} /></div>
         {lacuna

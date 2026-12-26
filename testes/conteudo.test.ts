@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { APK } from '../src/data/apk'
-import { lerArtigo, ordinal } from '../src/data/artigos'
+import { codigoDoArtigo, lerArtigo, ordinal } from '../src/data/artigos'
 import { FASES, intervaloDeArtigos, numeroDaFase, numeroDoModulo, TRILHAS, trilhaPorId } from '../src/data/trilhas'
 import { conferirEstrutura, conferirLacunas, conferirProgressao, conferirQuestoes } from '../src/data/validacao'
 import { CONQUISTAS } from '../src/dominio/conquistas'
@@ -29,7 +29,7 @@ describe('trilhas juntas', () => {
     expect(antigos.conquistas.filter((c) => !CONQUISTAS.some((x) => x.id === c))).toEqual([])
   })
   it('numeram pela posição, não pelo id', () => {
-    expect([1, 33, 143, 101, 178].map(numeroDaFase)).toEqual([1, 33, 1, 19, 62])
+    expect([1, 33, 143, 101, 178, 201, 301, 401, 454].map(numeroDaFase)).toEqual([1, 33, 1, 19, 62, 1, 1, 1, 54])
     expect([8, 110, 120].map(numeroDoModulo)).toEqual([8, 1, 11])
   })
   it('a acusação de progressão funciona', () => {
@@ -39,6 +39,9 @@ describe('trilhas juntas', () => {
   it('escrevem e leem o artigo com letra', () => {
     expect([ordinal(7), ordinal(13), ordinal(90.1)]).toEqual(['7º', '13', '90-A'])
     expect([lerArtigo('90-A'), lerArtigo('13')]).toEqual([90.1, 13])
+    expect([ordinal(1003), codigoDoArtigo(1003), codigoDoArtigo(37.1)]).toEqual(['3º das DT', 'DT3', '37-A'])
+    for (const t of TRILHAS) for (const a of t.texto) expect(lerArtigo(codigoDoArtigo(a.artigo))).toBe(a.artigo)
+    console.log(TRILHAS.slice(2).flatMap((t) => t.modulos.map((m) => `${m.id} ${intervaloDeArtigos(m.id)}`)).join('\n'))
     expect([119, 120].map(intervaloDeArtigos)).toEqual(['Art.\u00a088\u00a0e\u00a089', 'Arts. 3º a 19, 60 a 83, 88 e 89'])
   })
 })
